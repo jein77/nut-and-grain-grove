@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as HranenieRouteImport } from './routes/hranenie'
+import { Route as KontaktyRouteImport } from './routes/kontakty'
+import { Route as PriceRouteImport } from './routes/price'
+import { Route as ProdukciyaRouteImport } from './routes/produkciya'
+import { Route as ProizvodstvoRouteImport } from './routes/proizvodstvo'
+import { Route as StmRouteImport } from './routes/stm'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HranenieRoute = HranenieRouteImport.update({
+  id: '/hranenie',
+  path: '/hranenie',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KontaktyRoute = KontaktyRouteImport.update({
+  id: '/kontakty',
+  path: '/kontakty',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PriceRoute = PriceRouteImport.update({
+  id: '/price',
+  path: '/price',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProdukciyaRoute = ProdukciyaRouteImport.update({
+  id: '/produkciya',
+  path: '/produkciya',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProizvodstvoRoute = ProizvodstvoRouteImport.update({
+  id: '/proizvodstvo',
+  path: '/proizvodstvo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StmRoute = StmRouteImport.update({
+  id: '/stm',
+  path: '/stm',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/hranenie': typeof HranenieRoute
+  '/kontakty': typeof KontaktyRoute
+  '/price': typeof PriceRoute
+  '/produkciya': typeof ProdukciyaRoute
+  '/proizvodstvo': typeof ProizvodstvoRoute
+  '/stm': typeof StmRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/hranenie': typeof HranenieRoute
+  '/kontakty': typeof KontaktyRoute
+  '/price': typeof PriceRoute
+  '/produkciya': typeof ProdukciyaRoute
+  '/proizvodstvo': typeof ProizvodstvoRoute
+  '/stm': typeof StmRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/hranenie': typeof HranenieRoute
+  '/kontakty': typeof KontaktyRoute
+  '/price': typeof PriceRoute
+  '/produkciya': typeof ProdukciyaRoute
+  '/proizvodstvo': typeof ProizvodstvoRoute
+  '/stm': typeof StmRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/hranenie'
+    | '/kontakty'
+    | '/price'
+    | '/produkciya'
+    | '/proizvodstvo'
+    | '/stm'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/hranenie'
+    | '/kontakty'
+    | '/price'
+    | '/produkciya'
+    | '/proizvodstvo'
+    | '/stm'
+  id:
+    | '__root__'
+    | '/'
+    | '/hranenie'
+    | '/kontakty'
+    | '/price'
+    | '/produkciya'
+    | '/proizvodstvo'
+    | '/stm'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  HranenieRoute: typeof HranenieRoute
+  KontaktyRoute: typeof KontaktyRoute
+  PriceRoute: typeof PriceRoute
+  ProdukciyaRoute: typeof ProdukciyaRoute
+  ProizvodstvoRoute: typeof ProizvodstvoRoute
+  StmRoute: typeof StmRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/hranenie': {
+      id: '/hranenie'
+      path: '/hranenie'
+      fullPath: '/hranenie'
+      preLoaderRoute: typeof HranenieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kontakty': {
+      id: '/kontakty'
+      path: '/kontakty'
+      fullPath: '/kontakty'
+      preLoaderRoute: typeof KontaktyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/price': {
+      id: '/price'
+      path: '/price'
+      fullPath: '/price'
+      preLoaderRoute: typeof PriceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/produkciya': {
+      id: '/produkciya'
+      path: '/produkciya'
+      fullPath: '/produkciya'
+      preLoaderRoute: typeof ProdukciyaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/proizvodstvo': {
+      id: '/proizvodstvo'
+      path: '/proizvodstvo'
+      fullPath: '/proizvodstvo'
+      preLoaderRoute: typeof ProizvodstvoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stm': {
+      id: '/stm'
+      path: '/stm'
+      fullPath: '/stm'
+      preLoaderRoute: typeof StmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  HranenieRoute: HranenieRoute,
+  KontaktyRoute: KontaktyRoute,
+  PriceRoute: PriceRoute,
+  ProdukciyaRoute: ProdukciyaRoute,
+  ProizvodstvoRoute: ProizvodstvoRoute,
+  StmRoute: StmRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
