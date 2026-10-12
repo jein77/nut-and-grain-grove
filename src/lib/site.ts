@@ -1,10 +1,10 @@
-import spices from "@/assets/cat-spices.jpg";
-import nuts from "@/assets/cat-nuts.jpg";
-import dried from "@/assets/cat-dried.jpg";
-import berries from "@/assets/cat-berries.jpg";
-import grocery from "@/assets/cat-grocery.jpg";
-import bakery from "@/assets/cat-bakery.jpg";
-import beer from "@/assets/cat-beer.jpg";
+import spices from "@/assets/cat-spices-rmk.jpg";
+import nuts from "@/assets/cat-nuts-rmk.jpg";
+import dried from "@/assets/cat-dried-final.jpg";
+import berries from "@/assets/cat-berries-final.jpg";
+import grocery from "@/assets/cat-grocery-rmk.jpg";
+import bakery from "@/assets/cat-bakery-rmk.jpg";
+import beer from "@/assets/cat-beer-rmk.jpg";
 
 export const COMPANY = {
   name: "Органик Опт",
