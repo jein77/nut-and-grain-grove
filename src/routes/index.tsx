@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Leaf, PackageCheck, Truck, Tag } from "lucide-react";
+import { ArrowRight, Leaf, PackageCheck, Truck, Tag, CalendarClock } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import hero from "@/assets/hero.jpg";
+import hero from "@/assets/hero-rmk.jpg";
 import { CATEGORIES } from "@/lib/site";
 import { LeadForm } from "@/components/site/LeadForm";
 
@@ -12,6 +12,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Собственное производство: фасуем орехи, семечки, крупы, сахар, специи и закуски к пиву в прозрачные банки. Опт и СТМ." },
       { property: "og:title", content: "Органик Опт — фасовка в прозрачные банки" },
       { property: "og:description", content: "Орехи, семечки, крупы, специи и закуски к пиву оптом в прозрачной таре." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Index,
@@ -39,6 +41,7 @@ function Index() {
             <p className="mt-5 max-w-lg text-lg text-muted-foreground">
               Фасуем орехи, семечки, сухофрукты, крупы, сахар, специи и закуски к пиву. Оптом — для магазинов, сетей и маркетплейсов.
             </p>
+            <p className="mt-4 flex items-center gap-2 font-semibold text-primary"><CalendarClock className="h-5 w-5 shrink-0" /> Предоставляем отсрочку платежа</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg" className="rounded-full px-7">
                 <Link to="/price">Получить прайс <ArrowRight /></Link>

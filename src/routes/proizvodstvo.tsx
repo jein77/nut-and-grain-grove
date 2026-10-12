@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import img from "@/assets/production.jpg";
+import img from "@/assets/production-rmk.jpg";
 import { PageShell } from "@/components/site/SiteChrome";
 
 export const Route = createFileRoute("/proizvodstvo")({
@@ -9,6 +9,8 @@ export const Route = createFileRoute("/proizvodstvo")({
       { name: "description", content: "Фасовочное производство Органик Опт: автоматические линии, контроль качества, прозрачные банки." },
       { property: "og:title", content: "Производство Органик Опт" },
       { property: "og:description", content: "Как мы фасуем орехи, крупы и специи в прозрачные банки." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Page,

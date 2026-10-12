@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Define all site corner radii centrally through semantic Tailwind radius tokens so every element follows the same corner treatment.
+- Use reference-edited product photography through shared category data so the homepage and catalog always show the same packaging.

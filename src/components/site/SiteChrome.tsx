@@ -4,6 +4,7 @@ import { Leaf, Mail, Menu, Phone, X } from "lucide-react";
 import { COMPANY, NAV } from "@/lib/site";
 import { SearchBox } from "./SearchBox";
 import { LeadForm } from "./LeadForm";
+import { Button } from "@/components/ui/button";
 
 function Logo() {
   return (
@@ -32,9 +33,9 @@ export function SiteHeader() {
         <a href={COMPANY.phoneHref} aria-label="Позвонить" className="ml-auto flex h-10 w-10 items-center justify-center rounded-full bg-accent text-accent-foreground md:hidden">
           <Phone className="h-4 w-4" />
         </a>
-        <button onClick={() => setOpen(!open)} aria-label="Меню" className="flex h-10 w-10 items-center justify-center rounded-full border md:hidden">
+        <Button variant="outline" size="icon" onClick={() => setOpen(!open)} aria-label="Меню" className="md:hidden">
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        </Button>
       </div>
       <nav className="hidden border-t md:block">
         <ul className="container-site flex justify-center gap-1 py-2">
@@ -70,6 +71,7 @@ export function SiteFooter() {
         <div className="space-y-5">
           <p className="font-display text-2xl font-semibold">Органик Опт</p>
           <p className="max-w-sm text-sm text-ink-foreground/70">Фасуем орехи, семечки, крупы, сахар, специи и закуски к пиву в прозрачные банки. Опт, СТМ, хранение.</p>
+          <p className="font-semibold">Предоставляем отсрочку платежа</p>
           <div className="space-y-2 text-sm">
             {COMPANY.phones.map((p) => (
               <a key={p} href={COMPANY.phoneHref} className="flex items-center gap-2 hover:text-cream"><Phone className="h-4 w-4" /> {p}</a>
