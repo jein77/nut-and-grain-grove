@@ -10,6 +10,8 @@ export const Route = createFileRoute("/hranenie")({
       { name: "description", content: "Ответственное хранение продуктов питания на складе во Владимирской области." },
       { property: "og:title", content: "Ответственное хранение — Органик Опт" },
       { property: "og:description", content: "Склад с контролем температуры и влажности." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Page,

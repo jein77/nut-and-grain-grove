@@ -9,6 +9,8 @@ export const Route = createFileRoute("/produkciya")({
       { name: "description", content: "Специи, орехи, семечки, сухофрукты, сублимированные ягоды, бакалея, товары для кондитеров и закуски к пиву." },
       { property: "og:title", content: "Каталог продукции Органик Опт" },
       { property: "og:description", content: "Семь направлений продукции в прозрачных банках оптом." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Page,

@@ -13,6 +13,8 @@ export const Route = createFileRoute("/price")({
       { name: "description", content: "Скачайте оптовый прайс-лист Органик Опт на орехи, специи, крупы и сухофрукты в банках." },
       { property: "og:title", content: "Оптовый прайс Органик Опт" },
       { property: "og:description", content: "Актуальные оптовые цены на продукцию в прозрачных банках." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Page,
@@ -31,6 +33,7 @@ function Page() {
             <FileText className="h-10 w-10 text-brown" />
             <p className="mt-4 font-display text-xl font-semibold">Прайс-лист, PDF</p>
             <p className="mt-1 text-sm text-muted-foreground">Специи, орехи, сухофрукты, крупы — все граммовки и цены за блок.</p>
+            <p className="mt-4 font-semibold text-primary">Предоставляем отсрочку платежа</p>
           </div>
           {ready ? (
             <Button asChild size="lg" className="rounded-xl">

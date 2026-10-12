@@ -11,6 +11,8 @@ export const Route = createFileRoute("/kontakty")({
       { name: "description", content: "Телефон +7 967 005-88-12, mail@rmkorganic.ru, склад в пос. Боголюбово. Схема проезда." },
       { property: "og:title", content: "Контакты Органик Опт" },
       { property: "og:description", content: "Как связаться и как доехать до склада." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Page,

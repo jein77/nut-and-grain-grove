@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BadgeCheck, Boxes, Palette, Timer } from "lucide-react";
-import img from "@/assets/stm.jpg";
+import img from "@/assets/stm-clean.jpg";
 import { LeadForm } from "@/components/site/LeadForm";
 import { PageShell } from "@/components/site/SiteChrome";
 
@@ -11,6 +11,8 @@ export const Route = createFileRoute("/stm")({
       { name: "description", content: "Производство под собственной торговой маркой: орехи, специи, крупы в прозрачных банках с вашей этикеткой." },
       { property: "og:title", content: "Собственная торговая марка — Органик Опт" },
       { property: "og:description", content: "Фасуем продукцию под ваш бренд." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Page,
