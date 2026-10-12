@@ -1,24 +1,94 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Leaf, PackageCheck, Truck, Tag } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import hero from "@/assets/hero.jpg";
+import { CATEGORIES } from "@/lib/site";
+import { LeadForm } from "@/components/site/LeadForm";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Органик Опт — орехи, семечки, крупы в прозрачных банках оптом" },
+      { name: "description", content: "Собственное производство: фасуем орехи, семечки, крупы, сахар, специи и закуски к пиву в прозрачные банки. Опт и СТМ." },
+      { property: "og:title", content: "Органик Опт — фасовка в прозрачные банки" },
+      { property: "og:description", content: "Орехи, семечки, крупы, специи и закуски к пиву оптом в прозрачной таре." },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const PERKS = [
+  { icon: Leaf, t: "Натуральный продукт", d: "Отбираем сырьё у проверенных поставщиков" },
+  { icon: PackageCheck, t: "Прозрачная тара", d: "Покупатель видит продукт — продаётся лучше" },
+  { icon: Tag, t: "Своя марка (СТМ)", d: "Фасуем под ваш бренд и этикетку" },
+  { icon: Truck, t: "Доставка в сети", d: "Работаем с РЦ и маркетплейсами" },
+];
+
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <section className="bg-cream">
+        <div className="container-site grid items-center gap-10 py-12 md:grid-cols-2 md:py-20">
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent-foreground">
+              <Leaf className="h-3.5 w-3.5" /> Собственное производство
+            </span>
+            <h1 className="mt-5 text-4xl font-semibold leading-tight md:text-6xl">
+              Вкусные орехи и крупы <span className="text-primary">в прозрачных банках</span>
+            </h1>
+            <p className="mt-5 max-w-lg text-lg text-muted-foreground">
+              Фасуем орехи, семечки, сухофрукты, крупы, сахар, специи и закуски к пиву. Оптом — для магазинов, сетей и маркетплейсов.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild size="lg" className="rounded-full px-7">
+                <Link to="/price">Получить прайс <ArrowRight /></Link>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="rounded-full px-7">
+                <Link to="/produkciya">Смотреть каталог</Link>
+              </Button>
+            </div>
+          </div>
+          <img src={hero} alt="Орехи, семечки и сухофрукты в прозрачных банках" width={1200} height={1008} className="w-full rounded-3xl object-cover shadow-soft" />
+        </div>
+      </section>
+
+      <section className="container-site grid gap-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
+        {PERKS.map(({ icon: I, t, d }) => (
+          <div key={t} className="rounded-2xl border bg-card p-5">
+            <I className="h-6 w-6 text-primary" />
+            <p className="mt-3 font-bold">{t}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{d}</p>
+          </div>
+        ))}
+      </section>
+
+      <section className="container-site py-8">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <h2 className="text-3xl font-semibold md:text-4xl">Наша продукция</h2>
+          <Link to="/produkciya" className="font-semibold text-primary">Весь каталог →</Link>
+        </div>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {CATEGORIES.map((c) => (
+            <Link key={c.id} to="/produkciya" className="group overflow-hidden rounded-2xl border bg-card transition hover:shadow-soft">
+              <img src={c.image} alt={c.title} loading="lazy" width={816} height={816} className="aspect-square w-full object-cover transition duration-500 group-hover:scale-105" />
+              <div className="p-4">
+                <p className="font-display text-lg font-semibold">{c.title}</p>
+                <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{c.text}</p>
+              </div>
+            </Link>
+          ))}
+          <div className="flex flex-col justify-between rounded-2xl bg-brown p-6 text-brown-foreground">
+            <p className="font-display text-2xl font-semibold">Нужна своя упаковка?</p>
+            <Link to="/stm" className="mt-6 font-semibold underline underline-offset-4">Узнать про СТМ →</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="container-site py-16">
+        <div className="rounded-3xl bg-secondary p-6 md:p-12">
+          <LeadForm title="Подберём ассортимент под ваш магазин" />
+        </div>
+      </section>
+    </>
   );
 }
