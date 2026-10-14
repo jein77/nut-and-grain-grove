@@ -20,13 +20,13 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const PERKS: { icon: LucideIcon; t: string }[] = [
-  { icon: ShieldCheck, t: "Качество" },
-  { icon: Factory, t: "Производство" },
-  { icon: PackageCheck, t: "Продукция" },
-  { icon: Package, t: "Упаковка" },
-  { icon: Tag, t: "Торговая марка" },
-  { icon: Truck, t: "Доставка" },
+const PERKS: { icon: LucideIcon; t: string; d: string }[] = [
+  { icon: ShieldCheck, t: "Качество", d: "Проверяем каждую партию товара" },
+  { icon: Factory, t: "Производство", d: "Фасовка на собственных линиях" },
+  { icon: PackageCheck, t: "Продукция", d: "7 групп: от специй до закусок" },
+  { icon: Package, t: "Упаковка", d: "Прозрачные банки разного объёма" },
+  { icon: Tag, t: "Торговая марка", d: "Фасуем под маркой покупателя" },
+  { icon: Truck, t: "Доставка", d: "Отгружаем по России и в регионы" },
 ];
 
 function Index() {
