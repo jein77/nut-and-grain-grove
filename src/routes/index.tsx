@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Beer, Leaf, PackageCheck, Truck, Tag, type LucideIcon } from "lucide-react";
+import { ArrowRight, Beer, Leaf, ShieldCheck, Factory, PackageCheck, Package, Tag, Truck, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import hero from "@/assets/hero-rmk.jpg";
 import beerHome from "@/assets/beer-snacks-home-v2.jpg";
@@ -20,11 +20,13 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const PERKS: { icon: LucideIcon; t: string; d?: string }[] = [
-  { icon: Leaf, t: "Натуральный продукт" },
-  { icon: PackageCheck, t: "Прозрачная тара", d: "Покупатель видит продукт — продаётся лучше" },
-  { icon: Tag, t: "Своя марка (СТМ)", d: "Фасуем под ваш бренд и этикетку" },
-  { icon: Truck, t: "Доставка в сети", d: "Работаем с РЦ и маркетплейсами" },
+const PERKS: { icon: LucideIcon; t: string }[] = [
+  { icon: ShieldCheck, t: "Качество" },
+  { icon: Factory, t: "Производство" },
+  { icon: PackageCheck, t: "Продукция" },
+  { icon: Package, t: "Упаковка" },
+  { icon: Tag, t: "Торговая марка" },
+  { icon: Truck, t: "Доставка" },
 ];
 
 function Index() {
