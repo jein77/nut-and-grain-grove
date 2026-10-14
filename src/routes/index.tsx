@@ -36,7 +36,7 @@ function Index() {
         <div className="container-site grid items-center gap-10 py-12 md:grid-cols-2 md:py-20">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent-foreground">
-              <Leaf className="h-3.5 w-3.5" /> Любая сыпучка в банки
+              <Leaf className="h-3.5 w-3.5" /> Сыпучка в банках
             </span>
             <h1 className="mt-5 text-4xl font-semibold leading-tight md:text-6xl">
               Производственная <span className="text-primary">компания</span>
