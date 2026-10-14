@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-display: "Lora", Georgia, serif;
+  --font-display: "Nunito Sans", system-ui, sans-serif;
   --font-sans: "Nunito Sans", system-ui, sans-serif;
   --radius-sm: 2px;
   --radius-md: 3px;
