@@ -14,7 +14,7 @@ function Logo() {
       </span>
       <span className="inline-block">
         <span className="block font-display text-xl font-semibold leading-none">Органик Опт</span>
-        <span className="block text-justify pt-[3px] text-[11px] font-semibold uppercase leading-none text-muted-foreground [text-align-last:justify]">
+        <span className="block text-justify pt-[3px] text-[11px] font-semibold uppercase leading-none text-muted-foreground [text-align-last:justify] [text-justify:inter-character]">
           фасовка в банки
         </span>
       </span>
