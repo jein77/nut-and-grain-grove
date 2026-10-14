@@ -38,6 +38,17 @@ function Block({ n, tag, title, items, image, alt, reverse }: { n: number; tag: 
   );
 }
 
+const JARS: { ml: string; size: string; name: string }[] = [
+  { ml: "225 мл", size: "ø70 × 83 мм", name: "Банка №7" },
+  { ml: "300 мл", size: "ø88 × 68 мм", name: "Банка №1" },
+  { ml: "400 мл", size: "ø70 × 125 мм", name: "Автобанка №0" },
+  { ml: "400 мл", size: "ø88 × 86 мм", name: "Банка №2" },
+  { ml: "500 мл", size: "ø88 × 106 мм", name: "Банка №3" },
+  { ml: "500 мл", size: "ø104 × 87 мм", name: "Банка №4" },
+  { ml: "1000 мл", size: "ø104 × 143 мм", name: "Банка №5" },
+  { ml: "1550 мл", size: "ø104 × 208 мм", name: "Банка №6" },
+];
+
 function Page() {
   return (
     <PageShell title="Производство" lead="Упаковываем продукты бережно, аккуратно и с заботой о каждом грамме.">
