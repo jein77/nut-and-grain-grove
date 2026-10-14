@@ -20,9 +20,9 @@ function JarMark({ className }: { className?: string }) {
       aria-hidden="true"
       className={className}
     >
-      <rect x="2.6" y="2.8" width="18.8" height="4.4" rx="1.4" />
-      <path d="M4 7.2h16v9.4a3.4 3.4 0 0 1-3.4 3.4H7.4A3.4 3.4 0 0 1 4 16.6Z" />
-      <rect x="7.2" y="10.6" width="9.6" height="5.4" rx="1.2" />
+      <rect x="2.4" y="3.8" width="19.2" height="4" rx="1.3" />
+      <path d="M3.6 7.8h16.8v8.6a3.2 3.2 0 0 1-3.2 3.2H6.8a3.2 3.2 0 0 1-3.2-3.2Z" />
+      <rect x="7" y="11" width="10" height="5.4" rx="1.2" />
     </svg>
   );
 }
