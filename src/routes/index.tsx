@@ -20,13 +20,13 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const PERKS: { icon: LucideIcon; t: string }[] = [
-  { icon: ShieldCheck, t: "Качество" },
-  { icon: Factory, t: "Производство" },
-  { icon: PackageCheck, t: "Продукция" },
-  { icon: Package, t: "Упаковка" },
-  { icon: Tag, t: "Торговая марка" },
-  { icon: Truck, t: "Доставка" },
+const PERKS: { icon: LucideIcon; t: string; d: string }[] = [
+  { icon: ShieldCheck, t: "Качество", d: "Проверяем каждую партию товара" },
+  { icon: Factory, t: "Производство", d: "Фасовка на собственных линиях" },
+  { icon: PackageCheck, t: "Продукция", d: "7 групп: от специй до закусок" },
+  { icon: Package, t: "Упаковка", d: "Прозрачные банки разного объёма" },
+  { icon: Tag, t: "Торговая марка", d: "Фасуем под маркой покупателя" },
+  { icon: Truck, t: "Доставка", d: "Отгружаем по России и в регионы" },
 ];
 
 function Index() {
@@ -58,10 +58,11 @@ function Index() {
       </section>
 
       <section className="container-site grid grid-cols-2 gap-4 py-12 sm:grid-cols-3 lg:grid-cols-6">
-        {PERKS.map(({ icon: I, t }) => (
-          <div key={t} className="flex min-h-[132px] flex-col justify-center rounded-2xl border bg-card p-5">
+        {PERKS.map(({ icon: I, t, d }) => (
+          <div key={t} className="flex min-h-[148px] flex-col items-center justify-center rounded-2xl border bg-card p-5 text-center">
             <I className="h-6 w-6 text-primary" />
             <p className="mt-3 font-bold leading-snug">{t}</p>
+            <p className="mt-1 text-xs leading-snug text-muted-foreground">{d}</p>
           </div>
         ))}
       </section>
