@@ -38,6 +38,17 @@ function Block({ n, tag, title, items, image, alt, reverse }: { n: number; tag: 
   );
 }
 
+const JARS: { ml: string; size: string; name: string }[] = [
+  { ml: "225 мл", size: "ø70 × 83 мм", name: "Банка №7" },
+  { ml: "300 мл", size: "ø88 × 68 мм", name: "Банка №1" },
+  { ml: "400 мл", size: "ø70 × 125 мм", name: "Автобанка №0" },
+  { ml: "400 мл", size: "ø88 × 86 мм", name: "Банка №2" },
+  { ml: "500 мл", size: "ø88 × 106 мм", name: "Банка №3" },
+  { ml: "500 мл", size: "ø104 × 87 мм", name: "Банка №4" },
+  { ml: "1000 мл", size: "ø104 × 143 мм", name: "Банка №5" },
+  { ml: "1550 мл", size: "ø104 × 208 мм", name: "Банка №6" },
+];
+
 function Page() {
   return (
     <PageShell title="Производство" lead="Упаковываем продукты бережно, аккуратно и с заботой о каждом грамме.">
@@ -67,6 +78,21 @@ function Page() {
             "Нам доверяют лидеры рынка.",
           ]}
         />
+        <section className="rounded-3xl border bg-card p-6 md:p-8">
+          <h2 className="text-2xl font-extrabold md:text-3xl">Размеры банок</h2>
+          <p className="mt-2 max-w-2xl text-foreground/75">
+            Линейка ПЭТ-банок RMK Organic с лёгким вскрытием Easy-Open — от 225 до 1550 мл. Подберём формат под ваш продукт.
+          </p>
+          <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+            {JARS.map((j) => (
+              <div key={j.name} className="flex flex-col items-center rounded-2xl border bg-background p-5 text-center">
+                <span className="text-2xl font-extrabold text-primary">{j.ml}</span>
+                <span className="mt-1 text-sm font-semibold text-foreground/80">{j.size}</span>
+                <span className="mt-2 text-xs text-muted-foreground">{j.name}</span>
+              </div>
+            ))}
+          </div>
+        </section>
       </div>
     </PageShell>
   );
