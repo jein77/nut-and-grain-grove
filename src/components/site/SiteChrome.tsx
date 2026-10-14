@@ -14,15 +14,15 @@ function JarMark({ className }: { className?: string }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.6}
+      strokeWidth={1.5}
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
       className={className}
     >
-      <path d="M5.5 3.5h13a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Z" />
-      <path d="M6.2 7.5h11.6v10a3 3 0 0 1-3 3h-5.6a3 3 0 0 1-3-3Z" />
-      <path d="M6.2 11.5h11.6M6.2 16.5h11.6" />
+      <rect x="2.6" y="2.8" width="18.8" height="4.4" rx="1.4" />
+      <path d="M4 7.2h16v9.4a3.4 3.4 0 0 1-3.4 3.4H7.4A3.4 3.4 0 0 1 4 16.6Z" />
+      <rect x="7.2" y="10.6" width="9.6" height="5.4" rx="1.2" />
     </svg>
   );
 }
