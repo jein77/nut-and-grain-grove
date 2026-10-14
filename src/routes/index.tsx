@@ -57,12 +57,11 @@ function Index() {
         </div>
       </section>
 
-      <section className="container-site grid gap-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
-        {PERKS.map(({ icon: I, t, d }) => (
+      <section className="container-site grid grid-cols-2 gap-4 py-12 sm:grid-cols-3 lg:grid-cols-6">
+        {PERKS.map(({ icon: I, t }) => (
           <div key={t} className="flex min-h-[132px] flex-col justify-center rounded-2xl border bg-card p-5">
             <I className="h-6 w-6 text-primary" />
-            <p className="mt-3 font-bold">{t}</p>
-            {d ? <p className="mt-1 text-sm text-muted-foreground">{d}</p> : null}
+            <p className="mt-3 font-bold leading-snug">{t}</p>
           </div>
         ))}
       </section>
