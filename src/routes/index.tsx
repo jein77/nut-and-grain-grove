@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Beer, Leaf, PackageCheck, Truck, Tag, CalendarClock } from "lucide-react";
+import { ArrowRight, Beer, Leaf, PackageCheck, Truck, Tag, CalendarClock, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import hero from "@/assets/hero-rmk.jpg";
 import beerHome from "@/assets/beer-snacks-home.jpg";
@@ -20,8 +20,8 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const PERKS = [
-  { icon: Leaf, t: "Натуральный продукт", d: "Отбираем сырьё у проверенных поставщиков" },
+const PERKS: { icon: LucideIcon; t: string; d?: string }[] = [
+  { icon: Leaf, t: "Натуральный продукт" },
   { icon: PackageCheck, t: "Прозрачная тара", d: "Покупатель видит продукт — продаётся лучше" },
   { icon: Tag, t: "Своя марка (СТМ)", d: "Фасуем под ваш бренд и этикетку" },
   { icon: Truck, t: "Доставка в сети", d: "Работаем с РЦ и маркетплейсами" },
@@ -61,7 +61,7 @@ function Index() {
           <div key={t} className="rounded-2xl border bg-card p-5">
             <I className="h-6 w-6 text-primary" />
             <p className="mt-3 font-bold">{t}</p>
-            <p className="mt-1 text-sm text-muted-foreground">{d}</p>
+            {d ? <p className="mt-1 text-sm text-muted-foreground">{d}</p> : null}
           </div>
         ))}
       </section>
