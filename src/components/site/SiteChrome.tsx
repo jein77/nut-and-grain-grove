@@ -8,13 +8,15 @@ import { Button } from "@/components/ui/button";
 
 function Logo() {
   return (
-    <Link to="/" className="flex shrink-0 items-center gap-2">
+    <Link to="/" className="flex shrink-0 items-center gap-2.5">
       <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground">
         <Leaf className="h-5 w-5" />
       </span>
-      <span className="leading-tight">
-        <span className="block font-display text-xl font-semibold">Органик Опт</span>
-        <span className="block text-[11px] uppercase tracking-wider text-muted-foreground">фасовка в банки</span>
+      <span>
+        <span className="block font-display text-xl font-semibold leading-none">Органик Опт</span>
+        <span className="block pt-[3px] text-[11px] font-semibold uppercase leading-none tracking-wider text-muted-foreground">
+          фасовка в банки
+        </span>
       </span>
     </Link>
   );
