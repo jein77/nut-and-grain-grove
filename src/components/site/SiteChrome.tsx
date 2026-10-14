@@ -6,16 +6,25 @@ import { SearchBox } from "./SearchBox";
 import { LeadForm } from "./LeadForm";
 import { Button } from "@/components/ui/button";
 
+const LOGO_TAGLINE = "фасовка в банки";
+
 function Logo() {
   return (
     <Link to="/" className="flex shrink-0 items-center gap-2.5">
       <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground">
         <Leaf className="h-5 w-5" />
       </span>
-      <span>
+      <span className="inline-block">
         <span className="block font-display text-xl font-semibold leading-none">Органик Опт</span>
-        <span className="block pt-[3px] text-[11px] font-semibold uppercase leading-none tracking-wider text-muted-foreground">
-          фасовка в банки
+        <span className="block pt-[3px] text-[11px] font-semibold uppercase leading-none text-muted-foreground">
+          <span className="sr-only">{LOGO_TAGLINE}</span>
+          <span aria-hidden="true" className="flex justify-between whitespace-pre">
+            {LOGO_TAGLINE.split("").map((ch, i) => (
+              <span key={i} className="flex-none">
+                {ch === " " ? "\u00A0" : ch}
+              </span>
+            ))}
+          </span>
         </span>
       </span>
     </Link>
