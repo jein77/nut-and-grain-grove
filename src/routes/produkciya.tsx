@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
 import { CATEGORIES } from "@/lib/site";
 import { PageShell } from "@/components/site/SiteChrome";
 
