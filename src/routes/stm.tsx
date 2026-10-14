@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { BadgeCheck, Boxes, Palette, Timer } from "lucide-react";
+import { BadgeCheck, Boxes, FileText, Palette, Scale, Timer, Truck, Wallet, type LucideIcon } from "lucide-react";
 import img from "@/assets/stm-clean.jpg";
 import { LeadForm } from "@/components/site/LeadForm";
 import { PageShell } from "@/components/site/SiteChrome";
@@ -24,13 +24,13 @@ const ADV = [
   { i: Timer, t: "Быстрый запуск", d: "Первая партия — от 2 недель" },
   { i: BadgeCheck, t: "Документы", d: "Декларации и маркировка «Честный знак»" },
 ];
-const TERMS = [
-  { t: "Минимальная партия", d: "от 500 кг по позиции" },
-  { t: "Срок производства", d: "10–20 рабочих дней" },
-  { t: "Дизайн упаковки", d: "разрабатываем или адаптируем — входит в стоимость" },
-  { t: "Документы", d: "декларация ЕАС, протоколы, паспорт качества" },
-  { t: "География поставки", d: "вся РФ, отгрузка с РЦ Москва" },
-  { t: "Условия оплаты", d: "индивидуально, возможна отсрочка" },
+const TERMS: { i: LucideIcon; t: string; d: string }[] = [
+  { i: Scale, t: "Минимальная партия", d: "от 500 кг по позиции" },
+  { i: Timer, t: "Срок производства", d: "10–20 рабочих дней" },
+  { i: Palette, t: "Дизайн упаковки", d: "разрабатываем или адаптируем — входит в стоимость" },
+  { i: FileText, t: "Документы", d: "декларация ЕАС, протоколы, паспорт качества" },
+  { i: Truck, t: "География поставки", d: "вся РФ, отгрузка с РЦ Москва" },
+  { i: Wallet, t: "Условия оплаты", d: "индивидуально, возможна отсрочка" },
 ];
 const CLIENTS = ["Федеральные сети", "Региональные сети", "Распределительные центры", "Маркетплейсы", "HoReCa", "Магазины у дома"];
 
@@ -58,13 +58,22 @@ function Page() {
           {CLIENTS.map((c) => <div key={c} className="rounded-2xl bg-cream p-5 text-center font-semibold text-brown">{c}</div>)}
         </div>
       </section>
-      <section>
-        <h2 className="mb-6 text-3xl font-semibold text-center">Условия сотрудничества</h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {TERMS.map(({ t, d }) => (
-            <div key={t} className="rounded-2xl border bg-card p-5">
-              <p className="text-xs font-bold uppercase tracking-wider text-primary">{t}</p>
-              <p className="mt-2 text-sm text-foreground/85">{d}</p>
+      <section className="rounded-3xl border bg-cream p-6 md:p-8">
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Условия сотрудничества</p>
+            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">Работаем прозрачно и предсказуемо</h2>
+          </div>
+          <p className="max-w-sm text-sm text-muted-foreground">Точные условия фиксируем в договоре и присылаем расчёт под ваш объём.</p>
+        </div>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {TERMS.map(({ i: I, t, d }) => (
+            <div key={t} className="flex h-full flex-col rounded-2xl border bg-card p-5 transition hover:shadow-soft">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-accent-foreground">
+                <I className="h-5 w-5" />
+              </span>
+              <p className="mt-4 font-bold">{t}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{d}</p>
             </div>
           ))}
         </div>
