@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import img from "@/assets/production-rmk.jpg";
+import pack from "@/assets/packaging-easyopen.jpg";
+import line from "@/assets/production-line.jpg";
+import { CheckCircle2 } from "lucide-react";
 import { PageShell } from "@/components/site/SiteChrome";
 
 export const Route = createFileRoute("/proizvodstvo")({
@@ -16,20 +18,55 @@ export const Route = createFileRoute("/proizvodstvo")({
   component: Page,
 });
 
+function Block({ n, tag, title, items, image, alt, reverse }: { n: number; tag: string; title: string; items: string[]; image: string; alt: string; reverse?: boolean }) {
+  return (
+    <div className="grid items-center gap-8 rounded-3xl border bg-card p-6 md:grid-cols-2 md:p-8">
+      <div className={reverse ? "md:order-2" : ""}>
+        <div className="inline-flex items-center gap-2 rounded-full bg-primary px-3 py-1 text-sm font-bold text-primary-foreground">
+          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary-foreground text-primary">{n}</span>
+          {tag}
+        </div>
+        <h2 className="mt-4 text-2xl font-extrabold md:text-3xl">{title}</h2>
+        <ul className="mt-5 grid gap-3 text-foreground/85">
+          {items.map((t) => (
+            <li key={t} className="flex gap-3"><CheckCircle2 className="mt-0.5 h-5 w-5 flex-none text-primary" />{t}</li>
+          ))}
+        </ul>
+      </div>
+      <img src={image} alt={alt} loading="lazy" width={1200} height={912} className={`w-full rounded-3xl object-cover shadow-soft ${reverse ? "md:order-1" : ""}`} />
+    </div>
+  );
+}
+
 function Page() {
   return (
     <PageShell title="Производство" lead="Упаковываем продукты бережно, аккуратно и с заботой о каждом грамме.">
-      <div className="grid items-center gap-8 md:grid-cols-2">
-        <div className="space-y-4 text-foreground/85">
-          <p>Наше производство расположено во Владимирской области. Мы принимаем сырьё, проводим входной контроль, калибруем, при необходимости обжариваем и упаковываем продукт в прозрачные пластиковые банки разного объёма — от 60 до 650 г.</p>
-          <p>Фасовка ведётся на автоматических дозаторах с точным весом. Каждая банка запечатывается, маркируется и укладывается в транспортные блоки по 6 или 12 штук.</p>
-          <ul className="grid gap-2 pt-2">
-            {["Входной контроль сырья", "Точная дозировка по весу", "Маркировка «Честный знак»", "Документы: декларации, ЕАС"].map((t) => (
-              <li key={t} className="flex items-center gap-2 font-semibold"><span className="h-2 w-2 rounded-full bg-primary" />{t}</li>
-            ))}
-          </ul>
-        </div>
-        <img src={img} alt="Линия фасовки орехов в банки" loading="lazy" width={1200} height={912} className="w-full rounded-3xl object-cover shadow-soft" />
+      <div className="grid gap-8">
+        <Block
+          n={1}
+          tag="Инновационная упаковка"
+          title="Продающий внешний вид"
+          image={pack}
+          alt="Прозрачная ПЭТ-банка с мембраной Easy-Open"
+          items={[
+            "ПЭТ-банки (225–1550 мл / от 60 до 1000 г) — не бьются и идеальны для логистики.",
+            "Easy-Open — герметичная мембрана и контроль первого вскрытия.",
+            "Прозрачность — покупатель сразу видит качество.",
+          ]}
+        />
+        <Block
+          n={2}
+          tag="Надёжность"
+          title="Мощное производство"
+          image={line}
+          alt="Производственная линия с прозрачными банками"
+          reverse
+          items={[
+            "Собственный завод полного цикла во Владимирской области.",
+            "Выпускаем более 1 000 000 банок ежемесячно.",
+            "Нам доверяют лидеры рынка.",
+          ]}
+        />
       </div>
     </PageShell>
   );
