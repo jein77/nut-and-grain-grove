@@ -10,7 +10,7 @@ export const Route = createFileRoute("/stm")({
       { title: "СТМ — фасовка под вашу марку | Органик Опт" },
       { name: "description", content: "Производство под собственной торговой маркой: орехи, специи, крупы в прозрачных банках с вашей этикеткой." },
       { property: "og:title", content: "Собственная торговая марка — Органик Опт" },
-      { property: "og:description", content: "Фасуем продукцию под ваш бренд." },
+      { property: "og:description", content: "Продукция под ваш бренд в прозрачных банках." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -28,10 +28,10 @@ const CLIENTS = ["Федеральные сети", "Региональные с
 
 function Page() {
   return (
-    <PageShell title="СТМ" lead="Фасуем продукцию под вашей собственной торговой маркой.">
+    <PageShell title="СТМ" lead="Выпускаем продукцию под вашей собственной торговой маркой.">
       <div className="grid items-center gap-8 md:grid-cols-2">
         <div className="space-y-4 text-foreground/85">
-          <p>Вы выбираете продукт, граммовку и дизайн — мы закупаем сырьё, фасуем в прозрачные банки, клеим вашу этикетку и доставляем на склад или в РЦ.</p>
+          <p>Вы выбираете продукт, граммовку и дизайн — мы закупаем сырьё, упаковываем в прозрачные банки, клеим вашу этикетку и доставляем на склад или в РЦ.</p>
           <p>Прозрачная тара показывает качество продукта и помогает ему продаваться на полке.</p>
         </div>
         <img src={img} alt="Банки с орехами и этикетками под собственную марку" loading="lazy" width={1200} height={912} className="w-full rounded-3xl object-cover shadow-soft" />

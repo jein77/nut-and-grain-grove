@@ -18,7 +18,7 @@ export const Route = createFileRoute("/produkciya")({
 
 function Page() {
   return (
-    <PageShell title="Продукция" lead="Всё фасуем в прозрачные банки разного объёма. Полные цены и граммовки — в прайсе.">
+    <PageShell title="Продукция" lead="Всё в прозрачных банках разного объёма. Полные цены и граммовки — в прайсе.">
       <div className="flex flex-wrap gap-2">
         {CATEGORIES.map((c) => (
           <a key={c.id} href={`#${c.id}`} className="rounded-full border bg-card px-4 py-2 text-sm font-semibold hover:bg-accent">{c.title}</a>

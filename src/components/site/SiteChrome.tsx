@@ -100,7 +100,7 @@ export function SiteFooter() {
       <div className="container-site grid gap-10 py-14 md:grid-cols-2">
         <div className="space-y-5">
           <p className="font-display text-2xl font-semibold">Органик Опт</p>
-          <p className="max-w-sm text-sm text-ink-foreground/70">Фасуем орехи, семечки, крупы, сахар, специи и закуски к пиву в прозрачные банки. Опт, СТМ, хранение.</p>
+          <p className="max-w-sm text-sm text-ink-foreground/70">Орехи, семечки, крупы, сахар, специи и закуски к пиву в прозрачных банках. Опт, СТМ, хранение.</p>
           <div className="space-y-2 text-sm">
             {COMPANY.phones.map((p) => (
               <a key={p} href={COMPANY.phoneHref} className="flex items-center gap-2 hover:text-cream"><Phone className="h-4 w-4" /> {p}</a>
