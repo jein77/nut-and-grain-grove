@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Beer, Leaf, PackageCheck, Truck, Tag, CalendarClock, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import hero from "@/assets/hero-rmk.jpg";
-import beerHome from "@/assets/beer-snacks-home.jpg";
+import beerHome from "@/assets/beer-snacks-home.png";
 import { CATEGORIES } from "@/lib/site";
 import { LeadForm } from "@/components/site/LeadForm";
 
