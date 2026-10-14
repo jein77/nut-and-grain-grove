@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Beer, Leaf, PackageCheck, Truck, Tag, CalendarClock, type LucideIcon } from "lucide-react";
+import { ArrowRight, Beer, Leaf, PackageCheck, Truck, Tag, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import hero from "@/assets/hero-rmk.jpg";
 import beerHome from "@/assets/beer-snacks-home-v2.jpg";
@@ -10,7 +10,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Органик Опт — орехи, семечки, крупы в прозрачных банках оптом" },
-      { name: "description", content: "Собственное производство: фасуем орехи, семечки, крупы, сахар, специи и закуски к пиву в прозрачные банки. Опт и СТМ." },
+      { name: "description", content: "Фасуем любую сыпучку в банки: орехи, семечки, крупы, сахар, специи и закуски к пиву. Опт и СТМ." },
       { property: "og:title", content: "Органик Опт — фасовка в прозрачные банки" },
       { property: "og:description", content: "Орехи, семечки, крупы, специи и закуски к пиву оптом в прозрачной таре." },
       { property: "og:type", content: "website" },
@@ -34,15 +34,14 @@ function Index() {
         <div className="container-site grid items-center gap-10 py-12 md:grid-cols-2 md:py-20">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent-foreground">
-              <Leaf className="h-3.5 w-3.5" /> Собственное производство
+              <Leaf className="h-3.5 w-3.5" /> Фасуем любую сыпучку в банки
             </span>
             <h1 className="mt-5 text-4xl font-semibold leading-tight md:text-6xl">
-              Вкусные орехи и крупы <span className="text-primary">в прозрачных банках</span>
+              Производственная <span className="text-primary">компания</span>
             </h1>
             <p className="mt-5 max-w-lg text-lg text-muted-foreground">
               Фасуем орехи, семечки, сухофрукты, крупы, сахар, специи и закуски к пиву. Оптом — для магазинов, сетей и маркетплейсов.
             </p>
-            <p className="mt-4 flex items-center gap-2 font-semibold text-primary"><CalendarClock className="h-5 w-5 shrink-0" /> Предоставляем отсрочку платежа</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg" className="rounded-full px-7">
                 <Link to="/price">Получить прайс <ArrowRight /></Link>
@@ -106,7 +105,7 @@ function Index() {
                 <li key={i} className="rounded-full bg-card px-3 py-1 text-sm border">{i}</li>
               ))}
             </ul>
-            <p className="mt-5 flex items-center gap-2 font-semibold text-primary"><CalendarClock className="h-5 w-5 shrink-0" /> Фасуем в банки разного объёма, предоставляем отсрочку платежа</p>
+            <p className="mt-5 flex items-center gap-2 font-semibold text-primary">Фасуем в банки разного объёма</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button asChild className="rounded-full px-6">
                 <Link to="/price">Запросить цены <ArrowRight /></Link>

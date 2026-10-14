@@ -33,7 +33,6 @@ function Page() {
             <FileText className="h-10 w-10 text-brown" />
             <p className="mt-4 font-display text-xl font-semibold">Прайс-лист, PDF</p>
             <p className="mt-1 text-sm text-muted-foreground">Специи, орехи, сухофрукты, крупы — все граммовки и цены за блок.</p>
-            <p className="mt-4 font-semibold text-primary">Предоставляем отсрочку платежа</p>
           </div>
           {ready ? (
             <Button asChild size="lg" className="rounded-xl">
