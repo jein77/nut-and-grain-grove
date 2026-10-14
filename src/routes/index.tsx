@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Leaf, PackageCheck, Truck, Tag, CalendarClock } from "lucide-react";
+import { ArrowRight, Beer, Leaf, PackageCheck, Truck, Tag, CalendarClock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import hero from "@/assets/hero-rmk.jpg";
+import beerHome from "@/assets/beer-snacks-home.jpg";
 import { CATEGORIES } from "@/lib/site";
 import { LeadForm } from "@/components/site/LeadForm";
 
@@ -83,6 +84,37 @@ function Index() {
           <div className="flex flex-col justify-between rounded-2xl bg-brown p-6 text-brown-foreground">
             <p className="font-display text-2xl font-semibold">Нужна своя упаковка?</p>
             <Link to="/stm" className="mt-6 font-semibold underline underline-offset-4">Узнать про СТМ →</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-cream">
+        <div className="container-site grid items-center gap-10 py-12 md:grid-cols-2 md:py-16">
+          <img src={beerHome} alt="Закуски к пиву — арахис, фисташки, сухарики и рыбка в прозрачных банках RMK Organic" loading="lazy" width={1920} height={960} className="w-full rounded-3xl object-cover shadow-soft" />
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent-foreground">
+              <Beer className="h-3.5 w-3.5" /> Закуски к пиву
+            </span>
+            <h2 className="mt-4 text-3xl font-semibold leading-tight md:text-4xl">
+              Хиты продаж к пиву — <span className="text-primary">в прозрачных банках</span>
+            </h2>
+            <p className="mt-4 text-lg text-muted-foreground">
+              Солёные орехи и фисташки, ржаные сухарики, сушёная рыбка. Покупатель видит продукт сквозь прозрачную тару — такие баночки отлично берут с полки.
+            </p>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {CATEGORIES.find((c) => c.id === "beer")!.items.map((i) => (
+                <li key={i} className="rounded-full bg-card px-3 py-1 text-sm border">{i}</li>
+              ))}
+            </ul>
+            <p className="mt-5 flex items-center gap-2 font-semibold text-primary"><CalendarClock className="h-5 w-5 shrink-0" /> Фасуем в банки разного объёма, предоставляем отсрочку платежа</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Button asChild className="rounded-full px-6">
+                <Link to="/price">Запросить цены <ArrowRight /></Link>
+              </Button>
+              <Button asChild variant="outline" className="rounded-full px-6">
+                <Link to="/produkciya">Весь каталог</Link>
+              </Button>
+            </div>
           </div>
         </div>
       </section>
