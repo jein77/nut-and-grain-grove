@@ -78,6 +78,21 @@ function Page() {
             "Нам доверяют лидеры рынка.",
           ]}
         />
+        <section className="rounded-3xl border bg-card p-6 md:p-8">
+          <h2 className="text-2xl font-extrabold md:text-3xl">Размеры банок</h2>
+          <p className="mt-2 max-w-2xl text-foreground/75">
+            Линейка ПЭТ-банок RMK Organic с лёгким вскрытием Easy-Open — от 225 до 1550 мл. Подберём формат под ваш продукт.
+          </p>
+          <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+            {JARS.map((j) => (
+              <div key={j.name} className="flex flex-col items-center rounded-2xl border bg-background p-5 text-center">
+                <span className="text-2xl font-extrabold text-primary">{j.ml}</span>
+                <span className="mt-1 text-sm font-semibold text-foreground/80">{j.size}</span>
+                <span className="mt-2 text-xs text-muted-foreground">{j.name}</span>
+              </div>
+            ))}
+          </div>
+        </section>
       </div>
     </PageShell>
   );
