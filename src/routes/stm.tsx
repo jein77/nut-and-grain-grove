@@ -60,6 +60,12 @@ function Page() {
         </div>
       </section>
       <section className="rounded-3xl border bg-cream p-6 md:p-8">
+        <h2 className="text-2xl font-extrabold md:text-3xl">Нам доверяют лидеры рынка</h2>
+        <div className="mt-6 overflow-x-auto">
+          <img src={partners} alt="Компании, с которыми мы работаем: Wildberries, Ozon, Адмиралъ, Черкизово, Магнит Маркет, Десяточка, Тесей, W’one Hotels, Экстра, Familia" width={1207} height={305} loading="lazy" className="w-full min-w-[700px]" />
+        </div>
+      </section>
+      <section className="rounded-3xl border bg-cream p-6 md:p-8">
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Условия сотрудничества</p>
