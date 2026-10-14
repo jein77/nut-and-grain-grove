@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { Leaf, Mail, Menu, Phone, X } from "lucide-react";
+import { Mail, Menu, Phone, X } from "lucide-react";
 import { COMPANY, NAV } from "@/lib/site";
 import { SearchBox } from "./SearchBox";
 import { LeadForm } from "./LeadForm";
@@ -8,11 +8,30 @@ import { Button } from "@/components/ui/button";
 
 const LOGO_TAGLINE = "фасовка в банки";
 
+function JarMark({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <rect x="2.4" y="3.8" width="19.2" height="4" rx="1.3" />
+      <path d="M3.6 7.8h16.8v8.6a3.2 3.2 0 0 1-3.2 3.2H6.8a3.2 3.2 0 0 1-3.2-3.2Z" />
+      <rect x="7" y="11" width="10" height="5.4" rx="1.2" />
+    </svg>
+  );
+}
+
 function Logo() {
   return (
     <Link to="/" className="flex shrink-0 items-center gap-2.5">
       <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground">
-        <Leaf className="h-5 w-5" />
+        <JarMark className="h-6 w-6" />
       </span>
       <span className="inline-block">
         <span className="block font-display text-xl font-semibold leading-none">Органик Опт</span>
@@ -20,7 +39,7 @@ function Logo() {
           <span className="sr-only">{LOGO_TAGLINE}</span>
           <span aria-hidden="true" className="flex justify-between whitespace-pre">
             {LOGO_TAGLINE.split("").map((ch, i) => (
-              <span key={i} className="flex-none">
+              <span key={i} className={ch === " " ? "-mx-[1.5px] flex-none" : "flex-none"}>
                 {ch === " " ? "\u00A0" : ch}
               </span>
             ))}
