@@ -25,16 +25,26 @@ function Page() {
         ))}
       </div>
       {CATEGORIES.map((c) => (
-        <section key={c.id} id={c.id} className="scroll-mt-40 grid gap-6 rounded-3xl border bg-card p-5 md:grid-cols-[240px_1fr] md:p-6">
-          <img src={c.image} alt={c.title} loading="lazy" width={816} height={816} className="aspect-square w-full rounded-2xl object-cover" />
-          <div>
-            <h2 className="text-2xl font-semibold">{c.title}</h2>
-            <p className="mt-2 text-muted-foreground">{c.text}</p>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {c.items.map((i) => <li key={i} className="rounded-full bg-cream px-3 py-1 text-sm">{i}</li>)}
-            </ul>
-            <Link to="/price" className="mt-5 inline-block font-semibold text-primary">Узнать цены →</Link>
+        <section key={c.id} id={c.id} className="scroll-mt-40 rounded-3xl border bg-card p-5 md:p-6">
+          <div className="grid gap-6 md:grid-cols-[240px_1fr]">
+            <img src={c.image} alt={c.title} loading="lazy" width={816} height={816} className="aspect-square w-full rounded-2xl object-cover" />
+            <div>
+              <h2 className="text-2xl font-semibold">{c.title}</h2>
+              <p className="mt-2 text-muted-foreground">{c.text}</p>
+              <Link to="/price" className="mt-4 inline-block font-semibold text-primary">Узнать цены →</Link>
+            </div>
           </div>
+          <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            {c.items.map((i) => (
+              <li key={i} className="flex flex-col rounded-2xl border bg-cream p-4">
+                <span className="font-semibold leading-snug">{i}</span>
+                <span className="mt-1 text-xs text-muted-foreground">Прозрачная банка, разные граммовки</span>
+                <Link to="/price" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+                  Цена в прайсе <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
       ))}
     </PageShell>
