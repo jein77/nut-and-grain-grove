@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BadgeCheck, Boxes, FileText, Palette, Scale, Timer, Truck, Wallet, type LucideIcon } from "lucide-react";
 import img from "@/assets/stm-clean.jpg";
+import partners from "@/assets/partners-mono.png";
 import { LeadForm } from "@/components/site/LeadForm";
 import { PageShell } from "@/components/site/SiteChrome";
 
@@ -56,6 +57,12 @@ function Page() {
         <h2 className="mb-6 text-3xl font-semibold">С кем работаем</h2>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
           {CLIENTS.map((c) => <div key={c} className="rounded-2xl bg-cream p-5 text-center font-semibold text-brown">{c}</div>)}
+        </div>
+      </section>
+      <section className="rounded-3xl border bg-cream p-6 md:p-8">
+        <h2 className="text-2xl font-extrabold md:text-3xl">Нам доверяют лидеры рынка</h2>
+        <div className="mt-6 overflow-x-auto">
+          <img src={partners} alt="Компании, с которыми мы работаем: Wildberries, Ozon, Адмиралъ, Черкизово, Магнит Маркет, Десяточка, Тесей, W’one Hotels, Экстра, Familia" width={983} height={286} loading="lazy" className="w-full min-w-[640px]" />
         </div>
       </section>
       <section className="rounded-3xl border bg-cream p-6 md:p-8">
