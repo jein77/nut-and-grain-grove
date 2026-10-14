@@ -24,6 +24,14 @@ const ADV = [
   { i: Timer, t: "Быстрый запуск", d: "Первая партия — от 2 недель" },
   { i: BadgeCheck, t: "Документы", d: "Декларации и маркировка «Честный знак»" },
 ];
+const TERMS = [
+  { t: "Минимальная партия", d: "от 500 кг по позиции" },
+  { t: "Срок производства", d: "10–20 рабочих дней" },
+  { t: "Дизайн упаковки", d: "разрабатываем или адаптируем — входит в стоимость" },
+  { t: "Документы", d: "декларация ЕАС, протоколы, паспорт качества" },
+  { t: "География поставки", d: "вся РФ, отгрузка с РЦ Москва" },
+  { t: "Условия оплаты", d: "индивидуально, возможна отсрочка" },
+];
 const CLIENTS = ["Федеральные сети", "Региональные сети", "Распределительные центры", "Маркетплейсы", "HoReCa", "Магазины у дома"];
 
 function Page() {
@@ -48,6 +56,17 @@ function Page() {
         <h2 className="mb-6 text-3xl font-semibold">С кем работаем</h2>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
           {CLIENTS.map((c) => <div key={c} className="rounded-2xl bg-cream p-5 text-center font-semibold text-brown">{c}</div>)}
+        </div>
+      </section>
+      <section>
+        <h2 className="mb-6 text-3xl font-semibold text-center">Условия сотрудничества</h2>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {TERMS.map(({ t, d }) => (
+            <div key={t} className="rounded-2xl border bg-card p-5">
+              <p className="text-xs font-bold uppercase tracking-wider text-primary">{t}</p>
+              <p className="mt-2 text-sm text-foreground/85">{d}</p>
+            </div>
+          ))}
         </div>
       </section>
       <div className="rounded-3xl bg-secondary p-6 md:p-8"><LeadForm title="Обсудить запуск СТМ" /></div>
