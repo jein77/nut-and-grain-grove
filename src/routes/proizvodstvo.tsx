@@ -9,8 +9,19 @@ import jar500 from "@/assets/jar-500.png";
 import jar500w from "@/assets/jar-500w.png";
 import jar1000 from "@/assets/jar-1000.png";
 import jar1550 from "@/assets/jar-1550.png";
-import { CheckCircle2 } from "lucide-react";
+import { useState } from "react";
+import { CheckCircle2, Maximize2 } from "lucide-react";
 import { PageShell } from "@/components/site/SiteChrome";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 
 export const Route = createFileRoute("/proizvodstvo")({
   head: () => ({
@@ -57,7 +68,11 @@ const JARS: { ml: string; size: string; name: string; img: string; d: number; h:
   { ml: "1550 мл", size: "ø104 × 208 мм", name: "Банка №6", img: jar1550, d: 104, h: 208 },
 ];
 
+type Jar = (typeof JARS)[number];
+
 function Page() {
+  const [jar, setJar] = useState<Jar | null>(null);
+
   return (
     <PageShell title="Производство" lead="Упаковываем продукты бережно, аккуратно и с заботой о каждом грамме.">
       <div className="grid gap-8">
