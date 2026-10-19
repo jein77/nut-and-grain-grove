@@ -66,7 +66,7 @@ const STEPS = [
 
 const FACTS = [
   { t: "Форматы банок", v: "225–1550 мл" },
-  { t: "Срок производства", v: "10–20 рабочих дней" },
+  { t: "Срок изготовления", v: "10–20 рабочих дней" },
   { t: "Минимальная партия", v: "от 500 кг" },
   { t: "Документы", v: "декларация ЕАС" },
 ];
@@ -92,7 +92,7 @@ function Page() {
       <div className="grid gap-8">
         <Block
           tag="Надёжность"
-          title="Мощное производство"
+          title="Мощности и объёмы"
           image={line}
           alt="Производственная линия с прозрачными банками"
           reverse
@@ -104,7 +104,7 @@ function Page() {
         />
         <section className="rounded-3xl border bg-card p-6 md:p-8">
           <div className="inline-flex items-center rounded-full bg-primary px-3 py-1 text-sm font-bold text-primary-foreground">
-            Производство
+            Этапы
           </div>
           <h2 className="mt-4 text-2xl font-extrabold md:text-3xl">Как устроено наше производство</h2>
           <p className="mt-2 max-w-2xl text-foreground/75">
