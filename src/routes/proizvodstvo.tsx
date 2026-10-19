@@ -94,7 +94,7 @@ function Page() {
           <div className="inline-flex items-center rounded-full bg-primary px-3 py-1 text-sm font-bold text-primary-foreground">
             Производство
           </div>
-          <h2 className="mt-4 text-2xl font-extrabold md:text-3xl">Как устроено производство</h2>
+          <h2 className="mt-4 text-2xl font-extrabold md:text-3xl">Как устроено наше производство</h2>
           <p className="mt-2 max-w-2xl text-foreground/75">
             От заявки до отгрузки продукт проходит шесть этапов — сроки и объём партии фиксируем в договоре.
           </p>
