@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import pack from "@/assets/packaging-easyopen.jpg";
 import line from "@/assets/production-line.jpg";
 import jar225 from "@/assets/jar-225.png";
 import jar300 from "@/assets/jar-300.png";
@@ -37,12 +36,11 @@ export const Route = createFileRoute("/proizvodstvo")({
   component: Page,
 });
 
-function Block({ n, tag, title, items, image, alt, reverse }: { n: number; tag: string; title: string; items: string[]; image: string; alt: string; reverse?: boolean }) {
+function Block({ tag, title, items, image, alt, reverse }: { tag: string; title: string; items: string[]; image: string; alt: string; reverse?: boolean }) {
   return (
     <div className="grid items-center gap-8 rounded-3xl border bg-card p-6 md:grid-cols-2 md:p-8">
       <div className={reverse ? "md:order-2" : ""}>
-        <div className="inline-flex items-center gap-2 rounded-full bg-primary px-3 py-1 text-sm font-bold text-primary-foreground">
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary-foreground text-primary">{n}</span>
+        <div className="inline-flex items-center rounded-full bg-primary px-3 py-1 text-sm font-bold text-primary-foreground">
           {tag}
         </div>
         <h2 className="mt-4 text-2xl font-extrabold md:text-3xl">{title}</h2>
@@ -56,6 +54,22 @@ function Block({ n, tag, title, items, image, alt, reverse }: { n: number; tag: 
     </div>
   );
 }
+
+const STEPS = [
+  { t: "Заявка и расчёт", d: "Подбираем граммовку, формат банки и объём партии." },
+  { t: "Приёмка продукта", d: "Принимаем продукт от проверенных поставщиков." },
+  { t: "Дозирование", d: "Наполняем банки на автоматических линиях." },
+  { t: "Укупорка", d: "Мембрана Easy-Open и крышка — контроль первого вскрытия." },
+  { t: "Этикетирование", d: "Печатаем и наносим этикетку: вашу или нашу." },
+  { t: "Отгрузка", d: "Собираем партию и отправляем по всей России." },
+];
+
+const FACTS = [
+  { t: "Форматы банок", v: "225–1550 мл" },
+  { t: "Срок производства", v: "10–20 рабочих дней" },
+  { t: "Минимальная партия", v: "от 500 кг" },
+  { t: "Документы", v: "декларация ЕАС" },
+];
 
 const JARS: { ml: string; size: string; name: string; img: string; d: number; h: number }[] = [
   { ml: "225 мл", size: "ø70 × 83 мм", name: "Банка №7", img: jar225, d: 70, h: 83 },
@@ -76,20 +90,35 @@ function Page() {
   return (
     <PageShell title="Производство" lead="Упаковываем продукты бережно, аккуратно и с заботой о каждом грамме.">
       <div className="grid gap-8">
+        <section className="rounded-3xl border bg-card p-6 md:p-8">
+          <div className="inline-flex items-center rounded-full bg-primary px-3 py-1 text-sm font-bold text-primary-foreground">
+            Производство
+          </div>
+          <h2 className="mt-4 text-2xl font-extrabold md:text-3xl">Как устроено производство</h2>
+          <p className="mt-2 max-w-2xl text-foreground/75">
+            От заявки до отгрузки продукт проходит шесть этапов — сроки и объём партии фиксируем в договоре.
+          </p>
+          <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {STEPS.map((s, i) => (
+              <li key={s.t} className="flex h-full flex-col rounded-2xl border bg-background p-5 transition hover:shadow-soft">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent text-sm font-extrabold text-accent-foreground">
+                  {i + 1}
+                </span>
+                <span className="mt-3 font-bold">{s.t}</span>
+                <span className="mt-1 text-sm text-muted-foreground">{s.d}</span>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-4 grid gap-4 rounded-2xl bg-cream p-5 sm:grid-cols-2 lg:grid-cols-4">
+            {FACTS.map((f) => (
+              <div key={f.t}>
+                <div className="text-xs uppercase tracking-wide text-muted-foreground">{f.t}</div>
+                <div className="mt-1 font-bold text-primary">{f.v}</div>
+              </div>
+            ))}
+          </div>
+        </section>
         <Block
-          n={1}
-          tag="Инновационная упаковка"
-          title="Продающий внешний вид"
-          image={pack}
-          alt="Прозрачная ПЭТ-банка с мембраной Easy-Open"
-          items={[
-            "ПЭТ-банки (225–1550 мл / от 60 до 1000 г) — не бьются и идеальны для логистики.",
-            "Easy-Open — герметичная мембрана и контроль первого вскрытия.",
-            "Прозрачность — покупатель сразу видит качество.",
-          ]}
-        />
-        <Block
-          n={2}
           tag="Надёжность"
           title="Мощное производство"
           image={line}
