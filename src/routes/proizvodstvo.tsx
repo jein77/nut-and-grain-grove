@@ -1,6 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import pack from "@/assets/packaging-easyopen.jpg";
 import line from "@/assets/production-line.jpg";
+import jar225 from "@/assets/jar-225.png";
+import jar300 from "@/assets/jar-300.png";
+import jar400a from "@/assets/jar-400a.png";
+import jar400 from "@/assets/jar-400.png";
+import jar500 from "@/assets/jar-500.png";
+import jar500w from "@/assets/jar-500w.png";
+import jar1000 from "@/assets/jar-1000.png";
+import jar1550 from "@/assets/jar-1550.png";
 import { CheckCircle2 } from "lucide-react";
 import { PageShell } from "@/components/site/SiteChrome";
 
@@ -38,15 +46,15 @@ function Block({ n, tag, title, items, image, alt, reverse }: { n: number; tag: 
   );
 }
 
-const JARS: { ml: string; size: string; name: string }[] = [
-  { ml: "225 мл", size: "ø70 × 83 мм", name: "Банка №7" },
-  { ml: "300 мл", size: "ø88 × 68 мм", name: "Банка №1" },
-  { ml: "400 мл", size: "ø70 × 125 мм", name: "Автобанка №0" },
-  { ml: "400 мл", size: "ø88 × 86 мм", name: "Банка №2" },
-  { ml: "500 мл", size: "ø88 × 106 мм", name: "Банка №3" },
-  { ml: "500 мл", size: "ø104 × 87 мм", name: "Банка №4" },
-  { ml: "1000 мл", size: "ø104 × 143 мм", name: "Банка №5" },
-  { ml: "1550 мл", size: "ø104 × 208 мм", name: "Банка №6" },
+const JARS: { ml: string; size: string; name: string; img: string; d: number; h: number }[] = [
+  { ml: "225 мл", size: "ø70 × 83 мм", name: "Банка №7", img: jar225, d: 70, h: 83 },
+  { ml: "300 мл", size: "ø88 × 68 мм", name: "Банка №1", img: jar300, d: 88, h: 68 },
+  { ml: "400 мл", size: "ø70 × 125 мм", name: "Автобанка №0", img: jar400a, d: 70, h: 125 },
+  { ml: "400 мл", size: "ø88 × 86 мм", name: "Банка №2", img: jar400, d: 88, h: 86 },
+  { ml: "500 мл", size: "ø88 × 106 мм", name: "Банка №3", img: jar500, d: 88, h: 106 },
+  { ml: "500 мл", size: "ø104 × 87 мм", name: "Банка №4", img: jar500w, d: 104, h: 87 },
+  { ml: "1000 мл", size: "ø104 × 143 мм", name: "Банка №5", img: jar1000, d: 104, h: 143 },
+  { ml: "1550 мл", size: "ø104 × 208 мм", name: "Банка №6", img: jar1550, d: 104, h: 208 },
 ];
 
 function Page() {
@@ -85,8 +93,19 @@ function Page() {
           </p>
           <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
             {JARS.map((j) => (
-              <div key={j.name} className="flex flex-col items-center rounded-2xl border bg-background p-5 text-center">
-                <span className="text-2xl font-extrabold text-primary">{j.ml}</span>
+              <div
+                key={j.name}
+                className="flex flex-col items-center rounded-2xl border bg-background p-4 text-center transition hover:shadow-soft"
+              >
+                <img
+                  src={j.img}
+                  alt={`Банка «${j.name}» объёмом ${j.ml}: диаметр ${j.d} мм, высота ${j.h} мм`}
+                  loading="lazy"
+                  width={600}
+                  height={500}
+                  className="h-auto w-full"
+                />
+                <span className="mt-1 text-2xl font-extrabold text-primary">{j.ml}</span>
                 <span className="mt-1 text-sm font-semibold text-foreground/80">{j.size}</span>
                 <span className="mt-2 text-xs text-muted-foreground">{j.name}</span>
               </div>
