@@ -112,20 +112,59 @@ function Page() {
                 key={j.name}
                 className="flex flex-col items-center rounded-2xl border bg-background p-4 text-center transition hover:shadow-soft"
               >
-                <img
-                  src={j.img}
-                  alt={`Банка «${j.name}» объёмом ${j.ml}: диаметр ${j.d} мм, высота ${j.h} мм`}
-                  loading="lazy"
-                  width={600}
-                  height={500}
-                  className="h-auto w-full"
-                />
+                <DialogTrigger asChild>
+                  <button
+                    type="button"
+                    onClick={() => setJar(j)}
+                    aria-label={`Увеличить фото: банка «${j.name}», ${j.ml}, ${j.size}`}
+                    className="group relative block w-full cursor-zoom-in rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <img
+                      src={j.img}
+                      alt={`Банка «${j.name}» объёмом ${j.ml}: диаметр ${j.d} мм, высота ${j.h} мм`}
+                      loading="lazy"
+                      width={600}
+                      height={500}
+                      className="h-auto w-full"
+                    />
+                    <span className="pointer-events-none absolute right-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-accent text-accent-foreground opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
+                      <Maximize2 className="h-3.5 w-3.5" />
+                    </span>
+                  </button>
+                </DialogTrigger>
                 <span className="mt-1 text-2xl font-extrabold text-primary">{j.ml}</span>
                 <span className="mt-1 text-sm font-semibold text-foreground/80">{j.size}</span>
                 <span className="mt-2 text-xs text-muted-foreground">{j.name}</span>
               </div>
             ))}
           </div>
+
+          <Dialog open={jar !== null} onOpenChange={(o) => { if (!o) setJar(null); }}>
+            <DialogContent className="max-w-[600px] p-5 sm:p-6">
+              {jar && (
+                <>
+                  <DialogHeader>
+                    <DialogTitle className="text-xl font-extrabold">{jar.ml}</DialogTitle>
+                    <DialogDescription>
+                      {jar.name} · {jar.size}
+                    </DialogDescription>
+                  </DialogHeader>
+                  <img
+                    src={jar.img}
+                    alt={`Банка «${jar.name}» объёмом ${jar.ml}: диаметр ${jar.d} мм, высота ${jar.h} мм`}
+                    width={600}
+                    height={500}
+                    className="mx-auto max-h-[60vh] w-full object-contain"
+                  />
+                  <DialogClose asChild>
+                    <Button variant="outline" className="mx-auto">
+                      Закрыть
+                    </Button>
+                  </DialogClose>
+                </>
+              )}
+            </DialogContent>
+          </Dialog>
         </section>
       </div>
     </PageShell>
