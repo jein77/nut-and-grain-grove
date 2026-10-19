@@ -106,6 +106,7 @@ function Page() {
           <p className="mt-2 max-w-2xl text-foreground/75">
             Линейка ПЭТ-банок RMK Organic с лёгким вскрытием Easy-Open — от 225 до 1550 мл. Подберём формат под ваш продукт.
           </p>
+          <Dialog open={jar !== null} onOpenChange={(o) => { if (!o) setJar(null); }}>
           <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
             {JARS.map((j) => (
               <div
@@ -139,7 +140,6 @@ function Page() {
             ))}
           </div>
 
-          <Dialog open={jar !== null} onOpenChange={(o) => { if (!o) setJar(null); }}>
             <DialogContent className="max-w-[600px] p-5 sm:p-6">
               {jar && (
                 <>
