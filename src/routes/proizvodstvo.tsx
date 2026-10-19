@@ -90,6 +90,18 @@ function Page() {
   return (
     <PageShell title="Производство" lead="Упаковываем продукты бережно, аккуратно и с заботой о каждом грамме.">
       <div className="grid gap-8">
+        <Block
+          tag="Надёжность"
+          title="Мощное производство"
+          image={line}
+          alt="Производственная линия с прозрачными банками"
+          reverse
+          items={[
+            "Собственный завод полного цикла во Владимирской области.",
+            "Выпускаем более 1 000 000 банок ежемесячно.",
+            "Нам доверяют лидеры рынка.",
+          ]}
+        />
         <section className="rounded-3xl border bg-card p-6 md:p-8">
           <div className="inline-flex items-center rounded-full bg-primary px-3 py-1 text-sm font-bold text-primary-foreground">
             Производство
@@ -118,18 +130,6 @@ function Page() {
             ))}
           </div>
         </section>
-        <Block
-          tag="Надёжность"
-          title="Мощное производство"
-          image={line}
-          alt="Производственная линия с прозрачными банками"
-          reverse
-          items={[
-            "Собственный завод полного цикла во Владимирской области.",
-            "Выпускаем более 1 000 000 банок ежемесячно.",
-            "Нам доверяют лидеры рынка.",
-          ]}
-        />
         <section className="rounded-3xl border bg-card p-6 md:p-8">
           <h2 className="text-2xl font-extrabold md:text-3xl">Размеры банок</h2>
           <p className="mt-2 max-w-2xl text-foreground/75">
