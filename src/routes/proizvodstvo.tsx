@@ -84,6 +84,50 @@ const JARS: { ml: string; size: string; name: string; img: string; d: number; h:
 
 type Jar = (typeof JARS)[number];
 
+const LINES = [
+  { label: "Линия 1", title: "Мелкодисперсные продукты", d: "Молотые специи и приправы", icon: "powder" as const },
+  { label: "Линия 2", title: "Сыпучие продукты, орехи, семена", d: "Крупы, орехи, семена, сухофрукты", icon: "seeds" as const },
+  { label: "Линия 3", title: "Ручная фасовка", d: "Точная упаковка вручную", icon: "hand" as const },
+];
+
+function LineIcon({ kind }: { kind: (typeof LINES)[number]["icon"] }) {
+  if (kind === "hand") {
+    return (
+      <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M5 11.5c0-1 .8-1.8 1.8-1.8h2.7" />
+        <path d="M9.5 9.7V4.8a1.5 1.5 0 0 1 3 0v4.9" />
+        <path d="M12.5 9.7V5.6a1.5 1.5 0 0 1 3 0v4.1" />
+        <path d="M15.5 9.7V7.4a1.5 1.5 0 0 1 3 0v5.1c0 3.6-2.4 6.3-6 6.3-3 0-4.6-1.5-5.6-3.4L5 12.9c-.5-.9-.2-1.9.7-2.3" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="7" y="3" width="10" height="3" rx="1" />
+      <path d="M6.5 7.5h11v9.5a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5Z" />
+      {kind === "powder" ? (
+        <g fill="currentColor" stroke="none">
+          <circle cx="9.5" cy="11" r="0.7" />
+          <circle cx="12.5" cy="12.5" r="0.7" />
+          <circle cx="14.5" cy="10.5" r="0.7" />
+          <circle cx="10.5" cy="14.5" r="0.7" />
+          <circle cx="13.5" cy="16" r="0.7" />
+          <circle cx="9" cy="16.5" r="0.7" />
+        </g>
+      ) : (
+        <g fill="currentColor" stroke="none">
+          <circle cx="9.5" cy="15.5" r="1" />
+          <circle cx="12" cy="14" r="1" />
+          <circle cx="14" cy="16" r="1" />
+          <circle cx="11" cy="17.5" r="1" />
+          <circle cx="13.5" cy="11.5" r="1" />
+          <circle cx="9.5" cy="12" r="1" />
+        </g>
+      )}
+    </svg>
+  );
+}
+
 function Page() {
   const [jar, setJar] = useState<Jar | null>(null);
 
@@ -205,6 +249,28 @@ function Page() {
               )}
             </DialogContent>
           </Dialog>
+        </section>
+        <section className="rounded-3xl bg-primary p-6 text-primary-foreground md:p-8">
+          <div className="inline-flex items-center rounded-full bg-accent px-3 py-1 text-sm font-bold text-accent-foreground">
+            Линии
+          </div>
+          <h2 className="mt-4 text-2xl font-extrabold md:text-3xl">Собственное производство полного цикла</h2>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {LINES.map((l) => (
+              <div key={l.label} className="flex flex-col rounded-2xl border border-primary-foreground/15 bg-primary-foreground/5 p-5">
+                <span className="text-primary-foreground/90">
+                  <LineIcon kind={l.icon} />
+                </span>
+                <span className="mt-3 text-xs uppercase tracking-wide text-primary-foreground/60">{l.label}</span>
+                <span className="mt-1 font-bold">{l.title}</span>
+                <span className="mt-1 text-sm text-primary-foreground/70">{l.d}</span>
+              </div>
+            ))}
+          </div>
+          <div className="mt-6 flex flex-col items-center justify-center gap-2 rounded-2xl bg-accent px-6 py-6 text-center text-accent-foreground sm:flex-row sm:gap-4">
+            <span className="text-4xl font-extrabold tracking-tight sm:text-5xl">1 000 000+</span>
+            <span className="text-sm font-semibold sm:text-base">банок в месяц — мощность производства</span>
+          </div>
         </section>
       </div>
     </PageShell>
