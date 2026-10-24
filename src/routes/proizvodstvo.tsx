@@ -139,7 +139,10 @@ function Page() {
           </div>
         </section>
         <section className="rounded-3xl border bg-card p-6 md:p-8">
-          <h2 className="text-2xl font-extrabold md:text-3xl">Размеры банок</h2>
+          <div className="inline-flex items-center rounded-full bg-primary px-3 py-1 text-sm font-bold text-primary-foreground">
+            Упаковка
+          </div>
+          <h2 className="mt-4 text-2xl font-extrabold md:text-3xl">Размеры банок</h2>
           <p className="mt-2 max-w-2xl text-foreground/75">
             Линейка ПЭТ-банок RMK Organic с лёгким вскрытием Easy-Open — от 225 до 1550 мл. Подберём формат под ваш продукт.
           </p>
