@@ -122,12 +122,12 @@ export function SiteFooter() {
 }
 
 /** Inner page shell: content on the left, sticky "site search" panel on the right. */
-export function PageShell({ title, lead, children }: { title: string; lead?: string; children: ReactNode }) {
+export function PageShell({ title, lead, children }: { title: string; lead?: ReactNode; children: ReactNode }) {
   return (
     <div className="container-site py-10 md:py-14">
       <div className="mb-8 max-w-3xl">
         <h1 className="text-4xl font-semibold md:text-5xl">{title}</h1>
-        {lead && <p className="mt-3 text-lg text-muted-foreground">{lead}</p>}
+        {lead && <div className="mt-3 text-lg text-muted-foreground [&>p+p]:mt-2">{lead}</div>}
       </div>
       <div className="grid gap-10 lg:grid-cols-[1fr_280px]">
         <div className="min-w-0 space-y-14">{children}</div>
