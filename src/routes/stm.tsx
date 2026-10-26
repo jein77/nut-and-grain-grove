@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { FileText, Palette, Scale, Timer, Truck, Wallet, type LucideIcon } from "lucide-react";
-import img from "@/assets/stm-clean.jpg";
+import img from "@/assets/stm-hero.jpg.asset.json";
 import partners from "@/assets/partners-mono.png";
 import { LeadForm } from "@/components/site/LeadForm";
 import { PageShell } from "@/components/site/SiteChrome";
@@ -36,7 +36,7 @@ function Page() {
           <p>Вы выбираете продукт, граммовку и дизайн — мы закупаем сырьё, упаковываем в прозрачные банки, клеим вашу этикетку и доставляем на склад или в РЦ.</p>
           <p>Прозрачная тара показывает качество продукта и помогает ему продаваться на полке.</p>
         </div>
-        <img src={img} alt="Банки с орехами и этикетками под собственную марку" loading="lazy" width={1200} height={912} className="w-full rounded-3xl object-cover shadow-soft" />
+        <img src={img.url} alt="Банки с тыквенными семечками, жареным миндалём и арахисом под собственную марку" loading="lazy" width={611} height={800} className="w-full rounded-3xl object-cover shadow-soft" />
       </div>
       <section className="rounded-3xl border bg-cream p-6 md:p-8">
         <h2 className="text-2xl font-extrabold md:text-3xl">Нам доверяют лидеры рынка</h2>
