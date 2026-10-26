@@ -9,10 +9,12 @@ export function LeadForm({
   button = "Отправить заявку",
   onDone,
   dark = false,
-}: { title?: string; subtitle?: string; button?: string; onDone?: () => void; dark?: boolean }) {
+  withComment = false,
+}: { title?: string; subtitle?: string; button?: string; onDone?: () => void; dark?: boolean; withComment?: boolean }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [agree, setAgree] = useState(false);
+  const [note, setNote] = useState("");
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -25,12 +27,17 @@ export function LeadForm({
       return;
     }
     toast.success("Спасибо! Мы скоро свяжемся с вами.");
-    setName(""); setPhone(""); setAgree(false);
+    setName(""); setPhone(""); setAgree(false); setNote("");
     onDone?.();
   }
 
   const field = cn(
     "h-12 w-full rounded-xl border px-4 text-sm outline-none transition focus:border-primary",
+    dark ? "border-ink-foreground/20 bg-ink-foreground/10 text-ink-foreground placeholder:text-ink-foreground/50" : "border-input bg-card",
+  );
+
+  const area = cn(
+    "min-h-[88px] w-full resize-none rounded-xl border px-4 py-3 text-sm outline-none transition focus:border-primary",
     dark ? "border-ink-foreground/20 bg-ink-foreground/10 text-ink-foreground placeholder:text-ink-foreground/50" : "border-input bg-card",
   );
 
@@ -42,6 +49,9 @@ export function LeadForm({
         <input className={field} placeholder="Ваше имя" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} aria-label="Имя" />
         <input className={field} placeholder="+7 (___) ___-__-__" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} maxLength={20} aria-label="Телефон" />
       </div>
+      {withComment && (
+        <textarea className={area} placeholder="Комментарии" value={note} onChange={(e) => setNote(e.target.value)} maxLength={500} aria-label="Комментарии" />
+      )}
       <label className={cn("flex items-start gap-2 text-xs", dark ? "text-ink-foreground/70" : "text-muted-foreground")}>
         <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-4 w-4 accent-primary" />
         Я согласен на обработку и передачу персональных данных
