@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DileramRouteImport } from './routes/dileram'
 import { Route as HranenieRouteImport } from './routes/hranenie'
 import { Route as KontaktyRouteImport } from './routes/kontakty'
 import { Route as PriceRouteImport } from './routes/price'
@@ -20,6 +21,11 @@ import { Route as StmRouteImport } from './routes/stm'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DileramRoute = DileramRouteImport.update({
+  id: '/dileram',
+  path: '/dileram',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HranenieRoute = HranenieRouteImport.update({
@@ -55,6 +61,7 @@ const StmRoute = StmRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dileram': typeof DileramRoute
   '/hranenie': typeof HranenieRoute
   '/kontakty': typeof KontaktyRoute
   '/price': typeof PriceRoute
@@ -64,6 +71,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dileram': typeof DileramRoute
   '/hranenie': typeof HranenieRoute
   '/kontakty': typeof KontaktyRoute
   '/price': typeof PriceRoute
@@ -74,6 +82,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/dileram': typeof DileramRoute
   '/hranenie': typeof HranenieRoute
   '/kontakty': typeof KontaktyRoute
   '/price': typeof PriceRoute
@@ -85,6 +94,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/dileram'
     | '/hranenie'
     | '/kontakty'
     | '/price'
@@ -94,6 +104,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/dileram'
     | '/hranenie'
     | '/kontakty'
     | '/price'
@@ -103,6 +114,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/dileram'
     | '/hranenie'
     | '/kontakty'
     | '/price'
@@ -113,6 +125,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DileramRoute: typeof DileramRoute
   HranenieRoute: typeof HranenieRoute
   KontaktyRoute: typeof KontaktyRoute
   PriceRoute: typeof PriceRoute
@@ -128,6 +141,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dileram': {
+      id: '/dileram'
+      path: '/dileram'
+      fullPath: '/dileram'
+      preLoaderRoute: typeof DileramRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/hranenie': {
@@ -177,6 +197,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DileramRoute: DileramRoute,
   HranenieRoute: HranenieRoute,
   KontaktyRoute: KontaktyRoute,
   PriceRoute: PriceRoute,
