@@ -135,6 +135,7 @@ export function SiteFooter() {
               <a key={p} href={COMPANY.phoneHref} className="flex items-center gap-2 hover:text-cream"><Phone className="h-4 w-4" /> {p}</a>
             ))}
             <a href={`mailto:${COMPANY.email}`} className="flex items-center gap-2 hover:text-cream"><Mail className="h-4 w-4" /> {COMPANY.email}</a>
+            <p className="text-ink-foreground/70">Офис продаж ЦФО: {COMPANY.office}</p>
             <p className="text-ink-foreground/70">Склад: {COMPANY.warehouse}</p>
           </div>
           <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-foreground/70">
