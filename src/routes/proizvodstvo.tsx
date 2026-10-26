@@ -84,7 +84,6 @@ const JARS: { ml: string; size: string; name: string; img: string; d: number; h:
 
 type Jar = (typeof JARS)[number];
 
-
 function Page() {
   const [jar, setJar] = useState<Jar | null>(null);
 
