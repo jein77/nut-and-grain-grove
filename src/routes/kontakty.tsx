@@ -71,28 +71,36 @@ function Page() {
         <div className="mt-6">
           <div className="rounded-2xl border bg-card p-5">
             <p className="font-bold">Как подать обращение</p>
-            <p className="mt-2 text-sm">Напишите на{" "}
-              <a href={`mailto:${COMPANY.claimsEmail}`} className="font-bold text-primary hover:underline">{COMPANY.claimsEmail}</a>.
-            </p>
-            <p className="mt-1 text-sm text-muted-foreground">Тема письма: <span className="font-bold text-foreground">«Возврат / претензия по заказу №…»</span>.</p>
-            <p className="mt-4 text-sm font-bold">Укажите:</p>
-            <ul className="mt-1.5 space-y-1.5 text-sm text-muted-foreground">
-              {["ФИО и номер заказа", "описание проблемы", "желаемый вариант решения"].map((x) => (
-                <li key={x} className="flex items-start gap-2">
-                  <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60" />
-                  <span>{x}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 text-sm font-bold">Приложите фотографии:</p>
-            <ul className="mt-1.5 space-y-1.5 text-sm text-muted-foreground">
-              {["товара и упаковки", "срока годности", "дефекта (если есть)", "подтверждения получения заказа"].map((x) => (
-                <li key={x} className="flex items-start gap-2">
-                  <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60" />
-                  <span>{x}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-2 grid gap-x-8 gap-y-1 sm:grid-cols-2">
+              <p className="text-sm">Напишите на{" "}
+                <a href={`mailto:${COMPANY.claimsEmail}`} className="font-bold text-primary hover:underline">{COMPANY.claimsEmail}</a>.
+              </p>
+              <p className="text-sm text-muted-foreground">Тема письма: <span className="font-bold text-foreground">«Возврат / претензия по заказу №…»</span>.</p>
+            </div>
+            <div className="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+              <div>
+                <p className="text-sm font-bold">Укажите:</p>
+                <ul className="mt-1.5 space-y-1.5 text-sm text-muted-foreground">
+                  {["ФИО и номер заказа", "описание проблемы", "желаемый вариант решения"].map((x) => (
+                    <li key={x} className="flex items-start gap-2">
+                      <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60" />
+                      <span>{x}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <p className="text-sm font-bold">Приложите фотографии:</p>
+                <ul className="mt-1.5 space-y-1.5 text-sm text-muted-foreground">
+                  {["товара и упаковки", "срока годности", "дефекта (если есть)", "подтверждения получения заказа"].map((x) => (
+                    <li key={x} className="flex items-start gap-2">
+                      <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60" />
+                      <span>{x}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
         <p className="mt-5 text-sm text-muted-foreground">Мы рассмотрим ваше обращение и свяжемся с вами.</p>
