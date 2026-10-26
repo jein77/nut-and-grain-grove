@@ -79,7 +79,7 @@ function Page() {
         </div>
         <p className="mt-5 text-sm text-muted-foreground">Мы рассмотрим ваше предложение и свяжемся с вами.</p>
       </section>
-      <section className="rounded-3xl border bg-card p-6 text-left md:p-8">
+      <section className="rounded-3xl bg-card p-6 text-left md:p-8">
         <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
           <Mail className="h-3.5 w-3.5" />
           Работа с претензиями
