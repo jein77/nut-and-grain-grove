@@ -68,19 +68,7 @@ function Page() {
         <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">Возникла проблема с заказом?</h2>
         <p className="mt-1 text-lg font-extrabold text-primary">Поможем разобраться</p>
         <p className="mt-4 max-w-2xl text-foreground/85">Если у вас возникли проблемы с заказом — напишите нам, рассмотрим обращение и предложим решение.</p>
-        <div className="mt-6 grid items-start gap-4 md:grid-cols-2">
-          <div className="rounded-2xl border bg-card p-5">
-            <p className="font-bold">Когда можно обратиться</p>
-            <ul className="mt-2 space-y-1.5 text-sm text-muted-foreground">
-              {["Товар повреждён или имеет дефект", "Товар не соответствует описанию на сайте"].map((x) => (
-                <li key={x} className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                  <span>{x}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 border-t pt-3 text-xs leading-relaxed text-muted-foreground">Продукты питания надлежащего качества не подлежат возврату в случаях, предусмотренных законодательством РФ.</p>
-          </div>
+        <div className="mt-6">
           <div className="rounded-2xl border bg-card p-5">
             <p className="font-bold">Как подать обращение</p>
             <p className="mt-2 text-sm">Напишите на{" "}
