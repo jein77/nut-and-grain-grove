@@ -125,7 +125,7 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="footer-pattern mt-20 bg-ink text-ink-foreground">
+    <footer className="footer-pattern mt-10 bg-ink text-ink-foreground">
       <div className="container-site grid gap-10 py-14 md:grid-cols-2">
         <div className="space-y-5">
           <p className="font-display text-2xl font-semibold">Органик Опт</p>
@@ -160,13 +160,13 @@ export function SiteFooter() {
 /** Inner page shell: content on the left, sticky "site search" panel on the right. */
 export function PageShell({ title, lead, children }: { title: string; lead?: ReactNode; children: ReactNode }) {
   return (
-    <div className="container-site py-10 md:py-14">
+    <div className="container-site pb-6 pt-10 md:pb-8 md:pt-14">
       <div className="mb-8 max-w-3xl">
         <h1 className="text-4xl font-semibold md:text-5xl">{title}</h1>
         {lead && <div className="mt-3 text-lg text-muted-foreground [&>p+p]:mt-2">{lead}</div>}
       </div>
       <div className="grid gap-10 lg:grid-cols-[1fr_280px]">
-        <div className="min-w-0 space-y-14">{children}</div>
+        <div className="min-w-0 space-y-10">{children}</div>
         <aside className="order-first lg:order-none">
           <div className="space-y-3 rounded-2xl border bg-cream/50 p-5 lg:sticky lg:top-36">
             <p className="font-display text-lg font-semibold">Поиск по сайту</p>
