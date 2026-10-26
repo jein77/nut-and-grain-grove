@@ -10,6 +10,10 @@ import beer from "@/assets/cat-beer-rmk.jpg";
 
 export const COMPANY = {
   name: "Органик Опт",
+  legalName: "ООО «РусМитКонсерв»",
+  inn: "3663109304",
+  ogrn: "1153668004930",
+  legalAddress: "397700, Воронежская обл., Бобровский р-н, г. Бобров, ул. Имени Кирова, д. 9, оф. 304",
   phones: ["+7 967 005-88-12"],
   phoneHref: "tel:+79670058812",
   email: "mail@rmkorganic.ru",
@@ -52,6 +56,7 @@ const PAGES: SearchItem[] = [
   { title: "Сырьё и склад", hint: "сырьё оптом, орехи, семечки, крупы, сахар, специи, склад, ответственное хранение", to: "/hranenie" },
   { title: "Дилерам", hint: "оптовые поставки, условия для дилеров", to: "/dileram" },
   { title: "Контакты", hint: "телефон, почта, адрес, схема проезда", to: "/kontakty" },
+  { title: "Политика конфиденциальности", hint: "обработка персональных данных, ООО РусМитКонсерв", to: "/politika-konfidensialnosti" },
 ];
 
 export const SEARCH_INDEX: SearchItem[] = [

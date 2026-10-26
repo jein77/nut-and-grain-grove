@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { CheckCircle2, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { COMPANY } from "@/lib/site";
 import { PageShell } from "@/components/site/SiteChrome";
@@ -35,6 +35,21 @@ function Page() {
           </div>
         ))}
       </div>
+      <section className="rounded-3xl bg-card p-6 md:p-8">
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Реквизиты</p>
+        <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">{COMPANY.legalName}</h2>
+        <p className="mt-3 text-sm text-muted-foreground">
+          ИНН <span className="font-bold text-foreground">{COMPANY.inn}</span>
+          <span className="mx-2">·</span>
+          ОГРН <span className="font-bold text-foreground">{COMPANY.ogrn}</span>
+        </p>
+        <p className="mt-1.5 text-sm text-muted-foreground">{COMPANY.legalAddress}</p>
+        <p className="mt-4 text-sm">
+          <Link to="/politika-konfidensialnosti" className="font-bold text-primary hover:underline">
+            Политика конфиденциальности
+          </Link>
+        </p>
+      </section>
       <section className="rounded-3xl border bg-cream p-6 md:p-8">
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Партнёрам</p>
         <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">Ваши вопросы и предложения</h2>

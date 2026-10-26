@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as DileramRouteImport } from './routes/dileram'
 import { Route as HranenieRouteImport } from './routes/hranenie'
 import { Route as KontaktyRouteImport } from './routes/kontakty'
+import { Route as PolitikaKonfidensialnostiRouteImport } from './routes/politika-konfidensialnosti'
 import { Route as PriceRouteImport } from './routes/price'
 import { Route as ProdukciyaRouteImport } from './routes/produkciya'
 import { Route as ProizvodstvoRouteImport } from './routes/proizvodstvo'
@@ -38,6 +39,12 @@ const KontaktyRoute = KontaktyRouteImport.update({
   path: '/kontakty',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PolitikaKonfidensialnostiRoute =
+  PolitikaKonfidensialnostiRouteImport.update({
+    id: '/politika-konfidensialnosti',
+    path: '/politika-konfidensialnosti',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const PriceRoute = PriceRouteImport.update({
   id: '/price',
   path: '/price',
@@ -64,6 +71,7 @@ export interface FileRoutesByFullPath {
   '/dileram': typeof DileramRoute
   '/hranenie': typeof HranenieRoute
   '/kontakty': typeof KontaktyRoute
+  '/politika-konfidensialnosti': typeof PolitikaKonfidensialnostiRoute
   '/price': typeof PriceRoute
   '/produkciya': typeof ProdukciyaRoute
   '/proizvodstvo': typeof ProizvodstvoRoute
@@ -74,6 +82,7 @@ export interface FileRoutesByTo {
   '/dileram': typeof DileramRoute
   '/hranenie': typeof HranenieRoute
   '/kontakty': typeof KontaktyRoute
+  '/politika-konfidensialnosti': typeof PolitikaKonfidensialnostiRoute
   '/price': typeof PriceRoute
   '/produkciya': typeof ProdukciyaRoute
   '/proizvodstvo': typeof ProizvodstvoRoute
@@ -85,6 +94,7 @@ export interface FileRoutesById {
   '/dileram': typeof DileramRoute
   '/hranenie': typeof HranenieRoute
   '/kontakty': typeof KontaktyRoute
+  '/politika-konfidensialnosti': typeof PolitikaKonfidensialnostiRoute
   '/price': typeof PriceRoute
   '/produkciya': typeof ProdukciyaRoute
   '/proizvodstvo': typeof ProizvodstvoRoute
@@ -97,6 +107,7 @@ export interface FileRouteTypes {
     | '/dileram'
     | '/hranenie'
     | '/kontakty'
+    | '/politika-konfidensialnosti'
     | '/price'
     | '/produkciya'
     | '/proizvodstvo'
@@ -107,6 +118,7 @@ export interface FileRouteTypes {
     | '/dileram'
     | '/hranenie'
     | '/kontakty'
+    | '/politika-konfidensialnosti'
     | '/price'
     | '/produkciya'
     | '/proizvodstvo'
@@ -117,6 +129,7 @@ export interface FileRouteTypes {
     | '/dileram'
     | '/hranenie'
     | '/kontakty'
+    | '/politika-konfidensialnosti'
     | '/price'
     | '/produkciya'
     | '/proizvodstvo'
@@ -128,6 +141,7 @@ export interface RootRouteChildren {
   DileramRoute: typeof DileramRoute
   HranenieRoute: typeof HranenieRoute
   KontaktyRoute: typeof KontaktyRoute
+  PolitikaKonfidensialnostiRoute: typeof PolitikaKonfidensialnostiRoute
   PriceRoute: typeof PriceRoute
   ProdukciyaRoute: typeof ProdukciyaRoute
   ProizvodstvoRoute: typeof ProizvodstvoRoute
@@ -162,6 +176,13 @@ declare module '@tanstack/react-router' {
       path: '/kontakty'
       fullPath: '/kontakty'
       preLoaderRoute: typeof KontaktyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/politika-konfidensialnosti': {
+      id: '/politika-konfidensialnosti'
+      path: '/politika-konfidensialnosti'
+      fullPath: '/politika-konfidensialnosti'
+      preLoaderRoute: typeof PolitikaKonfidensialnostiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/price': {
@@ -200,6 +221,7 @@ const rootRouteChildren: RootRouteChildren = {
   DileramRoute: DileramRoute,
   HranenieRoute: HranenieRoute,
   KontaktyRoute: KontaktyRoute,
+  PolitikaKonfidensialnostiRoute: PolitikaKonfidensialnostiRoute,
   PriceRoute: PriceRoute,
   ProdukciyaRoute: ProdukciyaRoute,
   ProizvodstvoRoute: ProizvodstvoRoute,
