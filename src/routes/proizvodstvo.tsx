@@ -46,7 +46,7 @@ function Block({ tag, title, items, image, alt, reverse }: { tag: string; title:
         <h2 className="mt-4 text-2xl font-extrabold md:text-3xl">{title}</h2>
         <ul className="mt-5 grid gap-3 text-foreground/85">
           {items.map((t) => (
-            <li key={t} className="flex gap-3"><CheckCircle2 className="mt-0.5 h-5 w-5 flex-none text-primary" />{t}</li>
+            <li key={t} className="flex gap-3"><CheckCircle2 className="mt-0.5 h-5 w-5 flex-none text-green-deep" />{t}</li>
           ))}
         </ul>
       </div>

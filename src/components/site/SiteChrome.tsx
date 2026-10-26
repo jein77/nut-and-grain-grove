@@ -132,7 +132,7 @@ export function PageShell({ title, lead, children }: { title: string; lead?: Rea
       <div className="grid gap-10 lg:grid-cols-[1fr_280px]">
         <div className="min-w-0 space-y-14">{children}</div>
         <aside className="order-first lg:order-none">
-          <div className="space-y-3 rounded-2xl border bg-cream/50 p-5 lg:sticky lg:top-36">
+          <div className="space-y-3 rounded-2xl border bg-green/40 p-5 lg:sticky lg:top-36">
             <p className="font-display text-lg font-semibold">Поиск по сайту</p>
             <SearchBox placeholder="Например, миндаль" />
             <a href={COMPANY.phoneHref} className="block pt-2 text-sm font-semibold text-primary">{COMPANY.phones[0]}</a>

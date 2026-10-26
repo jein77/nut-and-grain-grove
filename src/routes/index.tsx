@@ -35,7 +35,7 @@ function Index() {
       <section className="bg-cream">
         <div className="container-site grid items-center gap-10 py-12 md:grid-cols-2 md:py-20">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent-foreground">
+            <span className="inline-flex items-center gap-2 rounded-full bg-green/70 px-3 py-1 text-xs font-bold uppercase tracking-wider text-green-deep">
               <Leaf className="h-3.5 w-3.5" /> Сыпучка в банках
             </span>
             <h1 className="mt-5 text-4xl font-semibold leading-tight md:text-6xl">
@@ -60,7 +60,7 @@ function Index() {
       <section className="container-site grid grid-cols-2 gap-4 py-12 sm:grid-cols-3 lg:grid-cols-6">
         {PERKS.map(({ icon: I, t, d }) => (
           <div key={t} className="flex min-h-[148px] flex-col items-center justify-center rounded-2xl border bg-card p-5 text-center">
-            <I className="h-6 w-6 text-primary" />
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-green text-green-deep"><I className="h-5 w-5" /></span>
             <p className="mt-3 font-bold leading-snug">{t}</p>
             <p className="mt-1 text-xs leading-snug text-muted-foreground">{d}</p>
           </div>
@@ -93,7 +93,7 @@ function Index() {
         <div className="container-site grid items-center gap-10 py-12 md:grid-cols-2 md:py-16">
           <img src={beerHome} alt="Закуски к пиву — арахис, фисташки, сухарики и рыбка в прозрачных банках RMK Organic" loading="lazy" width={1920} height={960} className="w-full rounded-3xl object-cover shadow-soft" />
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent-foreground">
+            <span className="inline-flex items-center gap-2 rounded-full bg-green/70 px-3 py-1 text-xs font-bold uppercase tracking-wider text-green-deep">
               <Beer className="h-3.5 w-3.5" /> Закуски к пиву
             </span>
             <h2 className="mt-4 text-3xl font-semibold leading-tight md:text-4xl">
