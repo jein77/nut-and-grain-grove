@@ -55,7 +55,7 @@ function Page() {
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {TERMS.map(({ i: I, t, d }) => (
             <div key={t} className="flex h-full flex-col rounded-2xl border bg-card p-5 transition hover:shadow-soft">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-accent-foreground">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-green text-green-deep">
                 <I className="h-5 w-5" />
               </span>
               <p className="mt-4 font-bold">{t}</p>
