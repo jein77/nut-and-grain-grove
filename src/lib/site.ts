@@ -2,7 +2,9 @@ import spices from "@/assets/cat-spices-rmk.jpg";
 import nuts from "@/assets/cat-nuts-rmk.jpg";
 import dried from "@/assets/cat-dried-final.jpg";
 import berries from "@/assets/cat-berries-final.jpg";
-import grocery from "@/assets/cat-grocery-rmk.jpg";
+import grains from "@/assets/cat-grains-rmk.jpg";
+import salt from "@/assets/cat-salt-rmk.jpg";
+import tea from "@/assets/cat-tea-rmk.jpg";
 import bakery from "@/assets/cat-bakery-rmk.jpg";
 import beer from "@/assets/cat-beer-rmk.jpg";
 
