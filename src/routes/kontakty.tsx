@@ -35,7 +35,7 @@ function Page() {
           </div>
         ))}
       </div>
-      <section className="rounded-3xl border bg-card p-6 md:p-8">
+      <section className="rounded-3xl bg-card p-6 md:p-8">
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Реквизиты</p>
         <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">{COMPANY.legalName}</h2>
         <p className="mt-3 text-sm text-muted-foreground">
