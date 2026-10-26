@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Camera, CheckCircle2, ClipboardList, Clock, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Building2, Camera, CheckCircle2, ClipboardList, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { COMPANY } from "@/lib/site";
 import { PageShell } from "@/components/site/SiteChrome";
 
@@ -19,16 +19,17 @@ export const Route = createFileRoute("/kontakty")({
 
 function Page() {
   const cards = [
-    { i: Phone, t: "Телефон", v: COMPANY.phones[0], href: COMPANY.phoneHref },
-    { i: Mail, t: "Почта", v: COMPANY.email, href: `mailto:${COMPANY.email}` },
-    { i: MapPin, t: "Склад", v: COMPANY.warehouse },
-    { i: Clock, t: "Режим работы", v: "Пн–Пт, 9:00–18:00" },
+    { i: Phone, t: "Телефон", v: COMPANY.phones[0], href: COMPANY.phoneHref, wide: false },
+    { i: Mail, t: "Почта", v: COMPANY.email, href: `mailto:${COMPANY.email}`, wide: false },
+    { i: MapPin, t: "Склад", v: COMPANY.warehouse, wide: false },
+    { i: Clock, t: "Режим работы", v: "Пн–Пт, 9:00–18:00", wide: false },
+    { i: Building2, t: "Офис продаж ЦФО", v: COMPANY.office, wide: true },
   ];
   return (
     <PageShell title="Контакты" lead="Звоните, пишите или приезжайте к нам на склад.">
       <div className="grid gap-4 sm:grid-cols-2">
-        {cards.map(({ i: I, t, v, href }) => (
-          <div key={t} className="rounded-2xl border bg-card p-5">
+        {cards.map(({ i: I, t, v, href, wide }) => (
+          <div key={t} className={`rounded-2xl border bg-card p-5${wide ? " sm:col-span-2" : ""}`}>
             <I className="h-5 w-5 text-primary" />
             <p className="mt-3 text-sm text-muted-foreground">{t}</p>
             {href ? <a href={href} className="font-bold hover:text-primary">{v}</a> : <p className="font-bold">{v}</p>}
