@@ -70,12 +70,12 @@ function Page() {
         <p className="mt-4 max-w-2xl text-foreground/85">Если у вас возникли проблемы с заказом — напишите нам, рассмотрим обращение и предложим решение.</p>
         <div className="mt-6">
           <div className="rounded-2xl border bg-card p-5">
-            <p className="font-bold">Как подать обращение</p>
+            <p className="font-bold">Как подать обращение?</p>
             <div className="mt-2 grid gap-x-8 gap-y-1 sm:grid-cols-2">
               <p className="text-sm">Напишите на{" "}
                 <a href={`mailto:${COMPANY.claimsEmail}`} className="font-bold text-primary hover:underline">{COMPANY.claimsEmail}</a>.
               </p>
-              <p className="text-sm text-muted-foreground">Тема письма: <span className="font-bold text-foreground">«Возврат / претензия по заказу №…»</span>.</p>
+              <p className="text-sm text-muted-foreground">Тема письма: <span className="font-bold text-foreground">«Претензия по заказу №…»</span>.</p>
             </div>
             <div className="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2">
               <div>
