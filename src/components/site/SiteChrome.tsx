@@ -145,7 +145,13 @@ export function SiteFooter() {
           <LeadForm dark title="Обратная связь" subtitle="Оставьте телефон — подберём ассортимент и пришлём условия." />
         </div>
       </div>
-      <div className="border-t border-ink-foreground/10 py-5 text-center text-xs text-ink-foreground/50">© {new Date().getFullYear()} Органик Опт</div>
+      <div className="border-t border-ink-foreground/10 py-5 text-center text-xs text-ink-foreground/50">
+        © {new Date().getFullYear()} {COMPANY.name} · {COMPANY.legalName} · ИНН {COMPANY.inn} · ОГРН {COMPANY.ogrn}
+        <span className="mx-2">·</span>
+        <Link to="/politika-konfidensialnosti" className="underline-offset-4 hover:text-cream hover:underline">
+          Политика конфиденциальности
+        </Link>
+      </div>
     </footer>
   );
 }
