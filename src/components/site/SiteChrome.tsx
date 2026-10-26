@@ -125,7 +125,7 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="mt-20 bg-ink text-ink-foreground">
+    <footer className="footer-pattern mt-20 bg-ink text-ink-foreground">
       <div className="container-site grid gap-10 py-14 md:grid-cols-2">
         <div className="space-y-5">
           <p className="font-display text-2xl font-semibold">Органик Опт</p>
