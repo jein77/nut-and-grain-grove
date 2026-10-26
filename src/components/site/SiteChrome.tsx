@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { Mail, Menu, Phone, X } from "lucide-react";
-import { COMPANY, NAV } from "@/lib/site";
+import { ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
+import { CATEGORIES, COMPANY, NAV } from "@/lib/site";
 import { SearchBox } from "./SearchBox";
 import { LeadForm } from "./LeadForm";
 import { Button } from "@/components/ui/button";
@@ -70,10 +70,28 @@ export function SiteHeader() {
       <nav className="hidden border-t md:block">
         <ul className="container-site flex justify-center gap-1 py-2">
           {NAV.map((n) => (
-            <li key={n.to}>
-              <Link to={n.to} className="rounded-full px-4 py-2 text-sm font-semibold text-foreground/80 transition hover:bg-accent hover:text-accent-foreground" activeProps={{ className: "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground" }}>
+            <li key={n.to} className={n.to === "/produkciya" ? "group relative" : undefined}>
+              <Link
+                to={n.to}
+                className="flex items-center gap-1 rounded-full px-4 py-2 text-sm font-semibold text-foreground/80 transition hover:bg-accent hover:text-accent-foreground"
+                activeProps={{ className: "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground" }}
+              >
                 {n.label}
+                {n.to === "/produkciya" && <ChevronDown aria-hidden="true" className="h-3.5 w-3.5 transition group-hover:rotate-180" />}
               </Link>
+              {n.to === "/produkciya" && (
+                <div className="invisible absolute left-1/2 top-full z-50 -translate-x-1/2 pt-1 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                  <ul className="w-60 rounded-2xl border bg-card p-2 shadow-soft">
+                    {CATEGORIES.map((c) => (
+                      <li key={c.id}>
+                        <Link to="/produkciya" hash={c.id} className="block rounded-xl px-3 py-2 text-sm font-semibold hover:bg-accent">
+                          {c.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </li>
           ))}
         </ul>
