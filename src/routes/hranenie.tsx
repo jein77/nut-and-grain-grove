@@ -6,9 +6,9 @@ import { PageShell } from "@/components/site/SiteChrome";
 export const Route = createFileRoute("/hranenie")({
   head: () => ({
     meta: [
-      { title: "Сырье оптом и Хранение — Органик Опт" },
+      { title: "Сырьё и склад — Органик Опт" },
       { name: "description", content: "Сырьё для пищевых предприятий оптом и ответственное хранение сырья и готовой продукции во Владимирской области." },
-      { property: "og:title", content: "Сырье оптом и Хранение — Органик Опт" },
+      { property: "og:title", content: "Сырьё и склад — Органик Опт" },
       { property: "og:description", content: "Оптовые поставки орехов, семян, круп, сахара и специй. Хранение, комплектация и отгрузка продукции." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/hranenie")({
 
 function Page() {
   return (
-    <PageShell title="Сырье оптом и Хранение" lead="Поставляем пищевое сырьё оптом и бережно храним сырьё и готовую продукцию.">
+    <PageShell title="Сырьё и склад" lead="Поставляем пищевое сырьё оптом и бережно храним сырьё и готовую продукцию.">
       <div className="grid items-center gap-8 md:grid-cols-2">
         <img src={img} alt="Склад хранения продукции" loading="lazy" width={1200} height={912} className="w-full rounded-3xl object-cover shadow-soft" />
         <div className="space-y-4 text-foreground/85">
