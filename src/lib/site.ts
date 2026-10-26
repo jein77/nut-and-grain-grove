@@ -21,6 +21,7 @@ export const NAV = [
   { to: "/price", label: "Прайс" },
   { to: "/stm", label: "СТМ" },
   { to: "/hranenie", label: "Хранение" },
+  { to: "/dileram", label: "Дилерам" },
   { to: "/kontakty", label: "Контакты" },
 ] as const;
 
@@ -43,6 +44,7 @@ const PAGES: SearchItem[] = [
   { title: "Прайс", hint: "скачать прайс-лист, цены опт", to: "/price" },
   { title: "СТМ", hint: "собственная торговая марка, private label", to: "/stm" },
   { title: "Хранение", hint: "склад, ответственное хранение", to: "/hranenie" },
+  { title: "Дилерам", hint: "оптовые поставки, условия для дилеров", to: "/dileram" },
   { title: "Контакты", hint: "телефон, почта, адрес, схема проезда", to: "/kontakty" },
 ];
 
