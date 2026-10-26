@@ -63,6 +63,52 @@ function Page() {
         </div>
         <p className="mt-5 text-sm text-muted-foreground">Мы рассмотрим ваше предложение и свяжемся с вами.</p>
       </section>
+      <section className="rounded-3xl border bg-cream p-6 md:p-8">
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Претензии</p>
+        <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">Возникла проблема с заказом?</h2>
+        <p className="mt-1 text-lg font-extrabold text-primary">Поможем разобраться</p>
+        <p className="mt-4 max-w-2xl text-foreground/85">Если товар пришёл повреждённым, с браком или не соответствует описанию, напишите нам — рассмотрим обращение и предложим решение.</p>
+        <div className="mt-6 grid items-start gap-4 md:grid-cols-2">
+          <div className="rounded-2xl border bg-card p-5">
+            <p className="font-bold">Когда можно обратиться</p>
+            <ul className="mt-2 space-y-1.5 text-sm text-muted-foreground">
+              {["Товар повреждён или имеет дефект", "Товар не соответствует описанию на сайте"].map((x) => (
+                <li key={x} className="flex items-start gap-2">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                  <span>{x}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 border-t pt-3 text-xs leading-relaxed text-muted-foreground">Продукты питания надлежащего качества не подлежат возврату в случаях, предусмотренных законодательством РФ.</p>
+          </div>
+          <div className="rounded-2xl border bg-card p-5">
+            <p className="font-bold">Как подать обращение</p>
+            <p className="mt-2 text-sm">Напишите на{" "}
+              <a href={`mailto:${COMPANY.claimsEmail}`} className="font-bold text-primary hover:underline">{COMPANY.claimsEmail}</a>.
+            </p>
+            <p className="mt-1 text-sm text-muted-foreground">Тема письма: <span className="font-bold text-foreground">«Возврат / претензия по заказу №…»</span>.</p>
+            <p className="mt-4 text-sm font-bold">Укажите:</p>
+            <ul className="mt-1.5 space-y-1.5 text-sm text-muted-foreground">
+              {["ФИО и номер заказа", "описание проблемы", "желаемый вариант решения"].map((x) => (
+                <li key={x} className="flex items-start gap-2">
+                  <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60" />
+                  <span>{x}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-sm font-bold">Приложите фотографии:</p>
+            <ul className="mt-1.5 space-y-1.5 text-sm text-muted-foreground">
+              {["товара и упаковки", "срока годности", "дефекта (если есть)", "подтверждения получения заказа"].map((x) => (
+                <li key={x} className="flex items-start gap-2">
+                  <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60" />
+                  <span>{x}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <p className="mt-5 text-sm text-muted-foreground">Мы рассмотрим ваше обращение и свяжемся с вами.</p>
+      </section>
       <iframe
         title="Схема проезда"
         src="https://yandex.ru/map-widget/v1/?text=%D0%91%D0%BE%D0%B3%D0%BE%D0%BB%D1%8E%D0%B1%D0%BE%D0%B2%D0%BE%2C%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C&z=13"
