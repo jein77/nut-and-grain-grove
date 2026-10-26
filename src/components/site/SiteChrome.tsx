@@ -103,6 +103,17 @@ export function SiteHeader() {
             {NAV.map((n) => (
               <li key={n.to}>
                 <Link to={n.to} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-2.5 font-semibold hover:bg-accent" activeProps={{ className: "bg-accent text-accent-foreground" }}>{n.label}</Link>
+                {n.to === "/produkciya" && (
+                  <ul className="ml-3 mt-1 grid gap-0.5 border-l pl-2">
+                    {CATEGORIES.map((c) => (
+                      <li key={c.id}>
+                        <Link to="/produkciya" hash={c.id} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-1.5 text-sm text-muted-foreground hover:bg-accent">
+                          {c.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>
