@@ -139,7 +139,7 @@ function Page() {
             ))}
           </div>
         </section>
-        <section className="mx-auto w-full max-w-3xl overflow-hidden rounded-3xl border bg-card">
+        <section className="overflow-hidden rounded-3xl border bg-card">
           <img
             src={hands.url}
             alt="Сотрудница держит прозрачные банки RMK Organic с грецким орехом, тыквенными семечками, сушёной клюквой и киноа"
