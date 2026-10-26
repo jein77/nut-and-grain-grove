@@ -43,7 +43,7 @@ function Page() {
           <span className="mx-2">·</span>
           ОГРН {COMPANY.ogrn}
         </p>
-        <p className="mt-1 text-muted-foreground">{COMPANY.legalAddress}</p>
+        <p className="mt-1 text-muted-foreground">Адрес: {COMPANY.legalAddress}</p>
         <p className="mt-3">
           <Link to="/politika-konfidensialnosti" className="text-primary hover:underline">
             Политика конфиденциальности
