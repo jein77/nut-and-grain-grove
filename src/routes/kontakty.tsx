@@ -63,7 +63,7 @@ function Page() {
         </div>
         <p className="mt-5 text-sm text-muted-foreground">Мы рассмотрим ваше предложение и свяжемся с вами.</p>
       </section>
-      <section className="rounded-3xl border bg-cream p-6 md:p-8">
+      <section className="rounded-3xl border bg-card p-6 md:p-8">
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Работа с претензиями</p>
         <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">Возникла проблема с заказом?</h2>
         <p className="mt-1 text-lg font-extrabold text-primary">Поможем разобраться</p>
