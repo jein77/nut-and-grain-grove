@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { COMPANY } from "@/lib/site";
-import { LeadForm } from "@/components/site/LeadForm";
 import { PageShell } from "@/components/site/SiteChrome";
 
 export const Route = createFileRoute("/kontakty")({
@@ -42,7 +41,6 @@ function Page() {
         className="h-[420px] w-full rounded-3xl border"
         loading="lazy"
       />
-      <div className="rounded-3xl bg-secondary p-6 md:p-8"><LeadForm title="Форма заявки" /></div>
     </PageShell>
   );
 }
