@@ -64,7 +64,7 @@ function Page() {
           ))}
         </div>
       </section>
-      <div className="rounded-3xl bg-secondary p-6 md:p-8"><LeadForm title="Обсудить запуск СТМ" /></div>
+      <div className="rounded-3xl bg-secondary p-6 md:p-8"><LeadForm title="Выслать презентацию?" /></div>
     </PageShell>
   );
 }
