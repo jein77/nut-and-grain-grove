@@ -8,6 +8,7 @@ import jar500 from "@/assets/jar-500.png";
 import jar500w from "@/assets/jar-500w.png";
 import jar1000 from "@/assets/jar-1000.png";
 import jar1550 from "@/assets/jar-1550.png";
+import hands from "@/assets/hands-jars.png.asset.json";
 import { useState } from "react";
 import { CheckCircle2, Maximize2 } from "lucide-react";
 import { PageShell } from "@/components/site/SiteChrome";
@@ -137,6 +138,16 @@ function Page() {
               </div>
             ))}
           </div>
+        </section>
+        <section className="overflow-hidden rounded-3xl border bg-card">
+          <img
+            src={hands.url}
+            alt="Сотрудница держит прозрачные банки RMK Organic с грецким орехом, тыквенными семечками, сушёной клюквой и киноа"
+            width={717}
+            height={585}
+            loading="lazy"
+            className="block h-auto w-full"
+          />
         </section>
         <section className="rounded-3xl border bg-card p-6 md:p-8">
           <div className="inline-flex items-center rounded-full bg-primary px-3 py-1 text-sm font-bold text-primary-foreground">
