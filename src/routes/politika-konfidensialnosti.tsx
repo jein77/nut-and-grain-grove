@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import type { ReactNode } from "react";
 import { COMPANY } from "@/lib/site";
 import { PageShell } from "@/components/site/SiteChrome";
 
@@ -23,7 +24,7 @@ export const Route = createFileRoute("/politika-konfidensialnosti")({
   component: Page,
 });
 
-function Section({ t, children }: { t: string; children: React.ReactNode }) {
+function Section({ t, children }: { t: string; children: ReactNode }) {
   return (
     <section className="rounded-3xl border bg-card p-6 md:p-8">
       <h2 className="text-xl font-extrabold md:text-2xl">{t}</h2>
@@ -36,7 +37,7 @@ function Page() {
   return (
     <PageShell
       title="Политика конфиденциальности"
-      lead="Настоящая политика описывает, какие персональные данные собирает и как обрабатifies оператор site «Органик Опт»."
+      lead="Настоящая политика описывает, какие персональные данные собирает и как обрабатывает оператор сайта «Органик Опт»."
     >
       <Section t="1. Оператор персональных данных">
         <p>
