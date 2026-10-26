@@ -42,11 +42,11 @@ function Page() {
           <div className="p-6 md:p-9">
             <p className="text-lg leading-relaxed text-foreground/85">Вы выбираете продукт, граммовку и дизайн — мы закупаем сырьё, упаковываем в прозрачные банки, клеим вашу этикетку и доставляем на склад или в РЦ.</p>
             <p className="mt-3 leading-relaxed text-foreground/70">Прозрачная тара показывает качество продукта и помогает ему продаваться на полке.</p>
-            <div className="mt-8 grid gap-3 sm:grid-cols-3">
+            <div className="mt-7 grid gap-2.5">
               {POINTS.map(({ i: Icon, t }) => (
-                <div key={t} className="flex items-center gap-2.5 rounded-2xl bg-card p-3">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"><Icon className="h-4 w-4" /></span>
-                  <span className="text-sm font-semibold leading-snug text-foreground/85">{t}</span>
+                <div key={t} className="flex items-center gap-3 rounded-2xl bg-card px-3.5 py-2.5">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"><Icon className="h-3.5 w-3.5" /></span>
+                  <span className="text-sm font-semibold text-foreground/85">{t}</span>
                 </div>
               ))}
             </div>
