@@ -220,7 +220,7 @@ function Page() {
         </section>
         <section className="rounded-3xl border bg-cream p-6 md:p-8">
           <LeadForm
-            title="Оставьте заявку"
+            title="Остались вопросы?"
             subtitle="Подберём формат банки под ваш продукт и пришлём условия."
             button="Отправить заявку"
           />

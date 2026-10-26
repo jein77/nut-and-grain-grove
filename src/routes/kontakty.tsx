@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { CheckCircle2, Clock, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Camera, CheckCircle2, ClipboardList, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { COMPANY } from "@/lib/site";
 import { PageShell } from "@/components/site/SiteChrome";
 
@@ -35,8 +35,8 @@ function Page() {
           </div>
         ))}
       </div>
-      <section className="rounded-3xl bg-card p-6 md:p-8">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Реквизиты</p>
+      <section className="rounded-3xl bg-card p-6 text-left md:p-8">
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Наши реквизиты</p>
         <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">{COMPANY.legalName}</h2>
         <p className="mt-3 text-sm text-muted-foreground">
           ИНН <span className="font-bold text-foreground">{COMPANY.inn}</span>
@@ -78,43 +78,58 @@ function Page() {
         </div>
         <p className="mt-5 text-sm text-muted-foreground">Мы рассмотрим ваше предложение и свяжемся с вами.</p>
       </section>
-      <section className="rounded-3xl border bg-card p-6 md:p-8">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Работа с претензиями</p>
-        <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">Возникла проблема с заказом?</h2>
+      <section className="rounded-3xl border bg-card p-6 text-left md:p-8">
+        <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
+          <Mail className="h-3.5 w-3.5" />
+          Работа с претензиями
+        </span>
+        <h2 className="mt-4 text-2xl font-extrabold md:text-3xl">Возникла проблема с заказом?</h2>
         <p className="mt-1 text-lg font-extrabold text-primary">Поможем разобраться</p>
         <p className="mt-4 max-w-2xl text-foreground/85">Если у вас возникли проблемы с заказом — напишите нам, рассмотрим обращение и предложим решение.</p>
-        <div className="mt-6">
-          <div className="rounded-2xl border bg-card p-5">
-            <p className="font-bold">Как подать обращение?</p>
-            <div className="mt-2 grid gap-x-8 gap-y-1 sm:grid-cols-2">
-              <p className="text-sm">Напишите на{" "}
-                <a href={`mailto:${COMPANY.claimsEmail}`} className="font-bold text-primary hover:underline">{COMPANY.claimsEmail}</a>.
+        <div className="mt-6 overflow-hidden rounded-2xl border">
+          <div className="flex flex-col gap-4 bg-primary/5 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-lg font-extrabold">Как подать обращение?</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Тема письма: <span className="font-bold text-foreground">«Претензия по заказу №…»</span>
               </p>
-              <p className="text-sm text-muted-foreground">Тема письма: <span className="font-bold text-foreground">«Претензия по заказу №…»</span>.</p>
             </div>
-            <div className="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2">
-              <div>
-                <p className="text-sm font-bold">Укажите:</p>
-                <ul className="mt-1.5 space-y-1.5 text-sm text-muted-foreground">
-                  {["ФИО и номер заказа", "описание проблемы", "желаемый вариант решения"].map((x) => (
-                    <li key={x} className="flex items-start gap-2">
-                      <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60" />
-                      <span>{x}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <p className="text-sm font-bold">Приложите фотографии:</p>
-                <ul className="mt-1.5 space-y-1.5 text-sm text-muted-foreground">
-                  {["товара и упаковки", "срока годности", "дефекта (если есть)", "подтверждения получения заказа"].map((x) => (
-                    <li key={x} className="flex items-start gap-2">
-                      <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60" />
-                      <span>{x}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            <a
+              href={`mailto:${COMPANY.claimsEmail}`}
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition-opacity hover:opacity-90"
+            >
+              Написать на {COMPANY.claimsEmail}
+              <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
+          <div className="grid gap-6 p-5 sm:grid-cols-2 sm:gap-8">
+            <div>
+              <p className="flex items-center gap-2 text-sm font-bold">
+                <ClipboardList className="h-4 w-4 text-primary" />
+                Укажите:
+              </p>
+              <ul className="mt-2.5 space-y-2 text-sm text-muted-foreground">
+                {["ФИО и номер заказа", "описание проблемы", "желаемый вариант решения"].map((x) => (
+                  <li key={x} className="flex items-start gap-2">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    <span>{x}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="sm:border-l sm:border-border sm:pl-8">
+              <p className="flex items-center gap-2 text-sm font-bold">
+                <Camera className="h-4 w-4 text-primary" />
+                Приложите фотографии:
+              </p>
+              <ul className="mt-2.5 space-y-2 text-sm text-muted-foreground">
+                {["товара и упаковки", "срока годности", "дефекта (если есть)", "подтверждения получения заказа"].map((x) => (
+                  <li key={x} className="flex items-start gap-2">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    <span>{x}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>

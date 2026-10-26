@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export function LeadForm({
-  title = "Оставьте заявку",
+  title = "Остались вопросы?",
   subtitle = "Перезвоним в течение рабочего дня и ответим на вопросы.",
   button = "Отправить заявку",
   onDone,
