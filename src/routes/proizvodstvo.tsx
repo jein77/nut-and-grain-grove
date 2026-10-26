@@ -12,6 +12,7 @@ import hands from "@/assets/hands-jars.png.asset.json";
 import { useState } from "react";
 import { CheckCircle2, Maximize2 } from "lucide-react";
 import { PageShell } from "@/components/site/SiteChrome";
+import { LeadForm } from "@/components/site/LeadForm";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -216,6 +217,13 @@ function Page() {
               )}
             </DialogContent>
           </Dialog>
+        </section>
+        <section className="rounded-3xl border bg-cream p-6 md:p-8">
+          <LeadForm
+            title="Оставьте заявку"
+            subtitle="Подберём формат банки под ваш продукт и пришлём условия."
+            button="Отправить заявку"
+          />
         </section>
       </div>
     </PageShell>
