@@ -36,8 +36,6 @@
   --color-cream: var(--cream);
   --color-brown: var(--brown);
   --color-brown-foreground: var(--brown-foreground);
-  --color-green: var(--green);
-  --color-green-deep: var(--green-deep);
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
 }
@@ -66,8 +64,6 @@
   --cream: oklch(0.965 0.012 103);
   --brown: oklch(0.42 0.06 55);
   --brown-foreground: oklch(0.98 0.01 85);
-  --green: oklch(0.93 0.055 148);
-  --green-deep: oklch(0.5 0.095 150);
   --ink: oklch(0.2 0.01 70);
   --ink-foreground: oklch(0.96 0.015 85);
   --shadow-soft: 0 12px 40px -18px oklch(0.42 0.06 55 / 0.35);
