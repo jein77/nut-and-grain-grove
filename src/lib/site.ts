@@ -14,6 +14,7 @@ export const COMPANY = {
   phoneHref: "tel:+79670058812",
   email: "mail@rmkorganic.ru",
   partnerEmail: "zakup@rmkorganic.ru",
+  claimsEmail: "3384640@narmak.ru",
   warehouse: "Владимирская обл., пос. Боголюбово",
   office: "г. Москва",
 };
