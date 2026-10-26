@@ -67,7 +67,7 @@ function Page() {
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Работа с претензиями</p>
         <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">Возникла проблема с заказом?</h2>
         <p className="mt-1 text-lg font-extrabold text-primary">Поможем разобраться</p>
-        <p className="mt-4 max-w-2xl text-foreground/85">Если товар пришёл повреждённым, с браком или не соответствует описанию, напишите нам — рассмотрим обращение и предложим решение.</p>
+        <p className="mt-4 max-w-2xl text-foreground/85">Если у вас возникли проблемы с заказом — напишите нам, рассмотрим обращение и предложим решение.</p>
         <div className="mt-6 grid items-start gap-4 md:grid-cols-2">
           <div className="rounded-2xl border bg-card p-5">
             <p className="font-bold">Когда можно обратиться</p>
