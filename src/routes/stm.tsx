@@ -73,7 +73,7 @@ function Page() {
           ))}
         </div>
       </section>
-      <div className="rounded-3xl bg-secondary p-6 md:p-8"><LeadForm title="Есть идея продукта? Посчитаем её производство" subtitle="Расскажите, какой продукт хотите выпускать — предложим варианты и рассчитаем заказ под ваши объёмы." /></div>
+      <div className="rounded-3xl bg-secondary p-6 md:p-8"><LeadForm withComment title="Есть идея продукта? Посчитаем её производство" subtitle="Расскажите, какой продукт хотите выпускать — предложим варианты и рассчитаем заказ под ваши объёмы." /></div>
     </PageShell>
   );
 }
