@@ -13,6 +13,7 @@ export const COMPANY = {
   phones: ["+7 967 005-88-12"],
   phoneHref: "tel:+79670058812",
   email: "mail@rmkorganic.ru",
+  partnerEmail: "zakup@rmkorganic.ru",
   warehouse: "Владимирская обл., пос. Боголюбово",
   office: "г. Москва",
 };
