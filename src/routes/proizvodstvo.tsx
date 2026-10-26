@@ -250,28 +250,6 @@ function Page() {
             </DialogContent>
           </Dialog>
         </section>
-        <section className="rounded-3xl bg-primary p-6 text-primary-foreground md:p-8">
-          <div className="inline-flex items-center rounded-full bg-accent px-3 py-1 text-sm font-bold text-accent-foreground">
-            Линии
-          </div>
-          <h2 className="mt-4 text-2xl font-extrabold md:text-3xl">Собственное производство полного цикла</h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {LINES.map((l) => (
-              <div key={l.label} className="flex flex-col rounded-2xl border border-primary-foreground/15 bg-primary-foreground/5 p-5">
-                <span className="text-primary-foreground/90">
-                  <LineIcon kind={l.icon} />
-                </span>
-                <span className="mt-3 text-xs uppercase tracking-wide text-primary-foreground/60">{l.label}</span>
-                <span className="mt-1 font-bold">{l.title}</span>
-                <span className="mt-1 text-sm text-primary-foreground/70">{l.d}</span>
-              </div>
-            ))}
-          </div>
-          <div className="mt-6 flex flex-col items-center justify-center gap-2 rounded-2xl bg-accent px-6 py-6 text-center text-accent-foreground sm:flex-row sm:gap-4">
-            <span className="text-4xl font-extrabold tracking-tight sm:text-5xl">1 000 000+</span>
-            <span className="text-sm font-semibold sm:text-base">банок в месяц — мощность производства</span>
-          </div>
-        </section>
       </div>
     </PageShell>
   );
