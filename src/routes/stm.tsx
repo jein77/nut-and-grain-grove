@@ -31,12 +31,21 @@ const TERMS: { i: LucideIcon; t: string; d: string }[] = [
 function Page() {
   return (
     <PageShell title="СТМ" lead="Выпускаем продукцию под вашей собственной торговой маркой.">
-      <div className="grid items-center gap-8 md:grid-cols-2">
-        <div className="space-y-4 text-foreground/85">
-          <p>Вы выбираете продукт, граммовку и дизайн — мы закупаем сырьё, упаковываем в прозрачные банки, клеим вашу этикетку и доставляем на склад или в РЦ.</p>
-          <p>Прозрачная тара показывает качество продукта и помогает ему продаваться на полке.</p>
+      <div className="grid items-start gap-8 md:grid-cols-[1fr_380px]">
+        <div className="space-y-5">
+          <p className="text-lg leading-relaxed text-foreground/85">Вы выбираете продукт, граммовку и дизайн — мы закупаем сырьё, упаковываем в прозрачные банки, клеим вашу этикетку и доставляем на склад или в РЦ.</p>
+          <p className="leading-relaxed text-foreground/70">Прозрачная тара показывает качество продукта и помогает ему продаваться на полке.</p>
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-2 text-sm font-semibold text-primary">
+            <span>Прозрачные ПЭТ-банки</span>
+            <span aria-hidden="true">·</span>
+            <span>Ваша этикетка</span>
+            <span aria-hidden="true">·</span>
+            <span>Отгрузка с РЦ Москва</span>
+          </p>
         </div>
-        <img src={img.url} alt="Банки с тыквенными семечками, жареным миндалём и арахисом под собственную марку" loading="lazy" width={611} height={800} className="w-full rounded-3xl object-cover shadow-soft" />
+        <div className="rounded-3xl bg-cream p-3">
+          <img src={img.url} alt="Банки с тыквенными семечками, жареным миндалём и арахисом под собственную марку" loading="lazy" className="aspect-square w-full rounded-2xl object-cover object-center" />
+        </div>
       </div>
       <section className="rounded-3xl border bg-cream p-6 md:p-8">
         <h2 className="text-2xl font-extrabold md:text-3xl">Нам доверяют лидеры рынка</h2>
