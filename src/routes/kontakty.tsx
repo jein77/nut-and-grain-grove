@@ -36,17 +36,17 @@ function Page() {
           </div>
         ))}
       </div>
-      <section className="rounded-3xl bg-card p-6 text-left md:p-8">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Наши реквизиты</p>
-        <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">{COMPANY.legalName}</h2>
-        <p className="mt-3 text-sm text-muted-foreground">
-          ИНН <span className="font-bold text-foreground">{COMPANY.inn}</span>
+      <section className="rounded-3xl bg-card p-6 text-left text-sm leading-relaxed md:p-8">
+        <p className="uppercase tracking-[0.18em] text-primary">Наши реквизиты</p>
+        <p className="mt-3 text-foreground">{COMPANY.legalName}</p>
+        <p className="mt-1 text-muted-foreground">
+          ИНН {COMPANY.inn}
           <span className="mx-2">·</span>
-          ОГРН <span className="font-bold text-foreground">{COMPANY.ogrn}</span>
+          ОГРН {COMPANY.ogrn}
         </p>
-        <p className="mt-1.5 text-sm text-muted-foreground">{COMPANY.legalAddress}</p>
-        <p className="mt-4 text-sm">
-          <Link to="/politika-konfidensialnosti" className="font-bold text-primary hover:underline">
+        <p className="mt-1 text-muted-foreground">{COMPANY.legalAddress}</p>
+        <p className="mt-3">
+          <Link to="/politika-konfidensialnosti" className="text-primary hover:underline">
             Политика конфиденциальности
           </Link>
         </p>
@@ -79,7 +79,7 @@ function Page() {
         </div>
         <p className="mt-5 text-sm text-muted-foreground">Мы рассмотрим ваше предложение и свяжемся с вами.</p>
       </section>
-      <section className="rounded-3xl border bg-card p-6 text-left md:p-8">
+      <section className="rounded-3xl bg-card p-6 text-left md:p-8">
         <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
           <Mail className="h-3.5 w-3.5" />
           Работа с претензиями
