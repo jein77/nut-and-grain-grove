@@ -20,7 +20,7 @@ export const COMPANY = {
   partnerEmail: "zakup@rmkorganic.ru",
   claimsEmail: "help@rmkorganic.ru",
   warehouse: "Владимирская обл., пос. Боголюбово",
-  office: "г. Москва",
+  office: "г. Москва, Каширский проезд, д. 27, с. 2",
 };
 
 export const NAV = [
