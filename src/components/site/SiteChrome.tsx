@@ -141,7 +141,7 @@ export function SiteFooter() {
             {NAV.map((n) => <li key={n.to}><Link to={n.to} className="hover:text-cream">{n.label}</Link></li>)}
           </ul>
         </div>
-        <div className="rounded-3xl bg-ink-foreground/5 p-6 md:p-8">
+        <div className="rounded-3xl border border-ink-foreground/10 bg-ink p-6 md:p-8">
           <LeadForm dark title="Обратная связь" subtitle="Оставьте телефон — подберём ассортимент и пришлём условия." />
         </div>
       </div>
