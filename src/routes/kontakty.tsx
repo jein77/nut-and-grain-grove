@@ -38,9 +38,8 @@ function Page() {
       </div>
       <section className="rounded-3xl bg-card p-6 text-left text-sm leading-relaxed md:p-8">
         <p className="uppercase tracking-[0.18em] text-primary">Наши реквизиты</p>
-        <p className="mt-3 text-foreground">{COMPANY.legalName}</p>
-        <p className="mt-1 text-muted-foreground">
-          ИНН {COMPANY.inn}
+        <p className="mt-3 text-foreground">
+          {COMPANY.legalName} ИНН {COMPANY.inn}
           <span className="mx-2">·</span>
           ОГРН {COMPANY.ogrn}
         </p>
