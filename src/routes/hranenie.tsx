@@ -116,7 +116,7 @@ function Page() {
       </div>
 
       <section className="space-y-3">
-        <h2 className="text-2xl font-semibold text-foreground">Вопросы и ответы</h2>
+        <h2 className="text-2xl font-semibold text-foreground">Часто задаваемые вопросы и ответы</h2>
         <Accordion type="multiple" className="mt-2 rounded-3xl border bg-card px-6 md:px-8">
           {FAQ.map((item, i) => (
             <AccordionItem key={item.q} value={`q-${i}`} className={i === FAQ.length - 1 ? "border-b-0" : undefined}>
