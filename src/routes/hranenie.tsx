@@ -29,9 +29,18 @@ function Page() {
           <p>Орехи, семечки, крупы, сахар, специи и сухофрукты для пищевых предприятий, кондитерских и оптовых покупателей. Ассортимент, объём партии и условия поставки согласуем под ваш запрос.</p>
           <p className="pt-1">
             <Button asChild size="lg" className="rounded-xl px-7">
-              <a href="#zayavka">Запросить предложение</a>
+              <a
+                href="#zayavka"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById("zayavka")?.scrollIntoView({ behavior: "smooth", block: "end" });
+                }}
+              >
+                Запросить предложение
+              </a>
             </Button>
           </p>
+
 
           <h2 className="text-2xl font-semibold text-foreground">Ответственное хранение</h2>
           <p>Собственный склад в пос. Боголюбово (Владимирская обл.) с контролем температуры и влажности — орехи и сухофрукты сохраняют вкус и аромат.</p>
