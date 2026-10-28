@@ -1,8 +1,9 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import img from "@/assets/storage.jpg";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { LeadForm } from "@/components/site/LeadForm";
-
 import { PageShell } from "@/components/site/SiteChrome";
 
 export const Route = createFileRoute("/hranenie")({
@@ -20,6 +21,8 @@ export const Route = createFileRoute("/hranenie")({
 });
 
 function Page() {
+  const [open, setOpen] = useState(false);
+
   return (
     <PageShell title="Сырьё и склад" lead="Поставляем пищевое сырьё оптом и бережно храним сырьё и готовую продукцию.">
       <div className="grid items-center gap-8 md:grid-cols-2">
@@ -28,26 +31,30 @@ function Page() {
           <h2 className="text-2xl font-semibold text-foreground">Сырьё оптом</h2>
           <p>Орехи, семечки, крупы, сахар, специи и сухофрукты для пищевых предприятий, кондитерских и оптовых покупателей. Ассортимент, объём партии и условия поставки согласуем под ваш запрос.</p>
           <p className="pt-1">
-            <Button asChild size="lg" className="rounded-xl px-7">
-              <a
-                href="#zayavka"
-                onClick={(e) => {
-                  e.preventDefault();
-                  document.getElementById("zayavka")?.scrollIntoView({ behavior: "smooth", block: "end" });
-                }}
-              >
-                Запросить предложение
-              </a>
+            <Button size="lg" className="rounded-xl px-7" onClick={() => setOpen(true)}>
+              Запросить предложение
             </Button>
           </p>
-
-
           <h2 className="text-2xl font-semibold text-foreground">Ответственное хранение</h2>
           <p>Собственный склад в пос. Боголюбово (Владимирская обл.) с контролем температуры и влажности — орехи и сухофрукты сохраняют вкус и аромат.</p>
           <p>Предлагаем ответственное хранение, комплектацию заказов и отгрузку в распределительные центры сетей и на маркетплейсы.</p>
         </div>
       </div>
-      <div id="zayavka" className="scroll-mt-[300px] rounded-3xl bg-secondary p-6 md:p-8"><LeadForm title="Узнать условия поставки и хранения" subtitle="Оставьте заявку — обсудим нужное сырьё, объём поставки или условия хранения." /></div>
+      <div className="rounded-3xl bg-secondary p-6 md:p-8"><LeadForm title="Узнать условия поставки и хранения" subtitle="Оставьте заявку — обсудим нужное сырьё, объём поставки или условия хранения." /></div>
+
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="sr-only">Запросить предложение</DialogTitle>
+            <DialogDescription className="sr-only">Форма заявки: имя, телефон и согласие на обработку данных.</DialogDescription>
+          </DialogHeader>
+          <LeadForm
+            title="Запросить предложение"
+            subtitle="Оставьте заявку — обсудим нужное сырьё, объём поставки или условия хранения."
+            onDone={() => setOpen(false)}
+          />
+        </DialogContent>
+      </Dialog>
     </PageShell>
   );
 }
