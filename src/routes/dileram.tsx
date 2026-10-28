@@ -37,16 +37,6 @@ const STEPS: { n: string; t: string; d: string }[] = [
 ];
 
 
-const DISTRICTS = [
-  "Центральный",
-  "Северо-Западный",
-  "Южный",
-  "Северо-Кавказский",
-  "Приволжский",
-  "Уральский",
-  "Сибирский",
-  "Дальневосточный",
-];
 
 function Page() {
   return (
@@ -105,7 +95,13 @@ function Page() {
 
       <div className="rounded-3xl bg-secondary p-6 md:p-8">
 
-        <LeadForm title="Стать дилером" subtitle="Оставьте телефон — расскажем об условиях и пришлём прайс." />
+        <LeadForm
+          title="Стать дилером"
+          subtitle="Оставьте телефон — расскажем об условиях и пришлём прайс."
+          withComment
+          regions={DISTRICTS}
+        />
+
       </div>
     </PageShell>
   );
