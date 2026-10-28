@@ -65,6 +65,7 @@ function Page() {
           <LeadForm
             title={copy.title}
             subtitle={copy.subtitle}
+            withComment={mode === "pick"}
             onDone={() => setMode(null)}
           />
         </DialogContent>
