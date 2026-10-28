@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Building2, Camera, CheckCircle2, ClipboardList, Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Building2, Camera, CheckCircle2, ClipboardList, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { COMPANY } from "@/lib/site";
 import { PageShell } from "@/components/site/SiteChrome";
 
@@ -87,20 +87,15 @@ function Page() {
         <p className="mt-1 text-lg font-extrabold text-primary">Поможем разобраться</p>
         <p className="mt-4 max-w-2xl text-foreground/85">Если у вас возникли проблемы с заказом — напишите нам, рассмотрим обращение и предложим решение.</p>
         <div className="mt-6 overflow-hidden rounded-2xl border">
-          <div className="flex flex-col gap-4 bg-primary/5 p-5 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="text-lg font-extrabold">Как подать обращение?</p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Тема письма: <span className="font-bold text-foreground">«Претензия по заказу №…»</span>
-              </p>
-            </div>
-            <a
-              href={`mailto:${COMPANY.claimsEmail}`}
-              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition-opacity hover:opacity-90"
-            >
-              Написать на {COMPANY.claimsEmail}
-              <ArrowRight className="h-4 w-4" />
-            </a>
+          <div className="bg-primary/5 p-5">
+            <p className="text-lg font-extrabold">Как подать обращение?</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Напишите на{" "}
+              <a href={`mailto:${COMPANY.claimsEmail}`} className="font-bold text-primary hover:underline">
+                {COMPANY.claimsEmail}
+              </a>{" "}
+              — тема письма: <span className="font-bold text-foreground">«Претензия по заказу №…»</span>
+            </p>
           </div>
           <div className="grid gap-6 p-5 sm:grid-cols-2 sm:gap-8">
             <div>
