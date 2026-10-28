@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ClipboardList, Handshake, PackageCheck, Percent, Phone, Store, Truck, type LucideIcon } from "lucide-react";
 import map from "@/assets/russia-districts.jpg";
-import { COMPANY } from "@/lib/site";
 import { LeadForm } from "@/components/site/LeadForm";
 import { PageShell } from "@/components/site/SiteChrome";
 
