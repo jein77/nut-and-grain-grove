@@ -18,6 +18,7 @@ import { Route as PriceRouteImport } from './routes/price'
 import { Route as ProdukciyaRouteImport } from './routes/produkciya'
 import { Route as ProizvodstvoRouteImport } from './routes/proizvodstvo'
 import { Route as StmRouteImport } from './routes/stm'
+import { Route as ProdukciyaSlugRouteImport } from './routes/produkciya_.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -65,6 +66,11 @@ const StmRoute = StmRouteImport.update({
   path: '/stm',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProdukciyaSlugRoute = ProdukciyaSlugRouteImport.update({
+  id: '/produkciya_/$slug',
+  path: '/produkciya/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -76,6 +82,7 @@ export interface FileRoutesByFullPath {
   '/produkciya': typeof ProdukciyaRoute
   '/proizvodstvo': typeof ProizvodstvoRoute
   '/stm': typeof StmRoute
+  '/produkciya/$slug': typeof ProdukciyaSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -87,6 +94,7 @@ export interface FileRoutesByTo {
   '/produkciya': typeof ProdukciyaRoute
   '/proizvodstvo': typeof ProizvodstvoRoute
   '/stm': typeof StmRoute
+  '/produkciya/$slug': typeof ProdukciyaSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -99,6 +107,7 @@ export interface FileRoutesById {
   '/produkciya': typeof ProdukciyaRoute
   '/proizvodstvo': typeof ProizvodstvoRoute
   '/stm': typeof StmRoute
+  '/produkciya_/$slug': typeof ProdukciyaSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -112,6 +121,7 @@ export interface FileRouteTypes {
     | '/produkciya'
     | '/proizvodstvo'
     | '/stm'
+    | '/produkciya/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -123,6 +133,7 @@ export interface FileRouteTypes {
     | '/produkciya'
     | '/proizvodstvo'
     | '/stm'
+    | '/produkciya/$slug'
   id:
     | '__root__'
     | '/'
@@ -134,6 +145,7 @@ export interface FileRouteTypes {
     | '/produkciya'
     | '/proizvodstvo'
     | '/stm'
+    | '/produkciya_/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -146,6 +158,7 @@ export interface RootRouteChildren {
   ProdukciyaRoute: typeof ProdukciyaRoute
   ProizvodstvoRoute: typeof ProizvodstvoRoute
   StmRoute: typeof StmRoute
+  ProdukciyaSlugRoute: typeof ProdukciyaSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -213,6 +226,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StmRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/produkciya_/$slug': {
+      id: '/produkciya_/$slug'
+      path: '/produkciya/$slug'
+      fullPath: '/produkciya/$slug'
+      preLoaderRoute: typeof ProdukciyaSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -226,6 +246,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProdukciyaRoute: ProdukciyaRoute,
   ProizvodstvoRoute: ProizvodstvoRoute,
   StmRoute: StmRoute,
+  ProdukciyaSlugRoute: ProdukciyaSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
