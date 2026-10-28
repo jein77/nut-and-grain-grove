@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import img from "@/assets/storage.jpg";
+import { Button } from "@/components/ui/button";
 import { LeadForm } from "@/components/site/LeadForm";
+
 import { PageShell } from "@/components/site/SiteChrome";
 
 export const Route = createFileRoute("/hranenie")({
@@ -36,7 +38,7 @@ function Page() {
           <p>Предлагаем ответственное хранение, комплектацию заказов и отгрузку в распределительные центры сетей и на маркетплейсы.</p>
         </div>
       </div>
-      <div className="rounded-3xl bg-secondary p-6 md:p-8"><LeadForm title="Узнать условия поставки и хранения" subtitle="Оставьте заявку — обсудим нужное сырьё, объём поставки или условия хранения." /></div>
+      <div id="zayavka" className="scroll-mt-28 rounded-3xl bg-secondary p-6 md:p-8"><LeadForm title="Узнать условия поставки и хранения" subtitle="Оставьте заявку — обсудим нужное сырьё, объём поставки или условия хранения." /></div>
     </PageShell>
   );
 }
