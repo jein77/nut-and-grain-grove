@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ClipboardList, Handshake, PackageCheck, Percent, Phone, Store, Truck, type LucideIcon } from "lucide-react";
 import map from "@/assets/russia-districts.jpg";
-import { COMPANY } from "@/lib/site";
 import { LeadForm } from "@/components/site/LeadForm";
 import { PageShell } from "@/components/site/SiteChrome";
 
@@ -35,12 +34,6 @@ const STEPS: { n: string; t: string; d: string }[] = [
   { n: "4", t: "Отгрузка", d: "Первая партия со склада, дальше — по согласованному графику." },
 ];
 
-const FACTS: { t: string; d: string }[] = [
-  { t: "География", d: "поставки по всей России" },
-  { t: "Отгрузка", d: "со склада и РЦ Москва" },
-  { t: "Партия", d: "объём обсуждаем под ваш канал" },
-  { t: "Оплата", d: "условия фиксируем в договоре" },
-];
 
 const DISTRICTS = [
   "Центральный",
@@ -108,23 +101,8 @@ function Page() {
         </div>
       </section>
 
-      <section className="rounded-3xl border bg-cream p-6 md:p-8">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Условия сотрудничества</p>
-        <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">Работаем по понятным правилам</h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {FACTS.map(({ t, d }) => (
-            <div key={t} className="h-full rounded-2xl border bg-card p-5">
-              <p className="font-bold">{t}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{d}</p>
-            </div>
-          ))}
-        </div>
-        <p className="mt-5 text-sm text-muted-foreground">
-          Есть вопросы? Позвоните: <a href={COMPANY.phoneHref} className="font-semibold text-primary">{COMPANY.phones[0]}</a> или напишите на <a href={`mailto:${COMPANY.email}`} className="font-semibold text-primary">{COMPANY.email}</a>.
-        </p>
-      </section>
-
       <div className="rounded-3xl bg-secondary p-6 md:p-8">
+
         <LeadForm title="Стать дилером" subtitle="Оставьте телефон — расскажем об условиях и пришлём прайс." />
       </div>
     </PageShell>
