@@ -21,7 +21,18 @@ export const Route = createFileRoute("/hranenie")({
 });
 
 function Page() {
-  const [open, setOpen] = useState(false);
+  const [mode, setMode] = useState<"offer" | "pick" | null>(null);
+
+  const copy =
+    mode === "pick"
+      ? {
+          title: "Подобрать сырьё",
+          subtitle: "Оставьте заявку — подберём сырьё под ваш продукт и рассчитаем объём партии.",
+        }
+      : {
+          title: "Запросить предложение",
+          subtitle: "Оставьте заявку — обсудим нужное сырьё, объём поставки или условия хранения.",
+        };
 
   return (
     <PageShell title="Сырьё и склад" lead="Поставляем пищевое сырьё оптом и бережно храним сырьё и готовую продукцию.">
