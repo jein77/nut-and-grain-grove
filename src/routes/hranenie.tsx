@@ -41,11 +41,14 @@ function Page() {
         <div className="space-y-4 text-foreground/85">
           <h2 className="text-2xl font-semibold text-foreground">Сырьё оптом</h2>
           <p>Орехи, семечки, крупы, сахар, специи и сухофрукты для пищевых предприятий, кондитерских и оптовых покупателей. Ассортимент, объём партии и условия поставки согласуем под ваш запрос.</p>
-          <p className="pt-1">
-            <Button size="lg" className="rounded-xl px-7" onClick={() => setOpen(true)}>
+          <div className="flex flex-wrap gap-3 pt-1">
+            <Button size="lg" className="rounded-xl px-7" onClick={() => setMode("offer")}>
               Запросить предложение
             </Button>
-          </p>
+            <Button size="lg" variant="outline" className="rounded-xl border-primary/30 px-7 text-primary hover:bg-primary/10" onClick={() => setMode("pick")}>
+              Подобрать сырьё
+            </Button>
+          </div>
           <h2 className="text-2xl font-semibold text-foreground">Ответственное хранение</h2>
           <p>Собственный склад в пос. Боголюбово (Владимирская обл.) с контролем температуры и влажности — орехи и сухофрукты сохраняют вкус и аромат.</p>
           <p>Предлагаем ответственное хранение, комплектацию заказов и отгрузку в распределительные центры сетей и на маркетплейсы.</p>
@@ -53,16 +56,16 @@ function Page() {
       </div>
       <div className="rounded-3xl bg-secondary p-6 md:p-8"><LeadForm title="Узнать условия поставки и хранения" subtitle="Оставьте заявку — обсудим нужное сырьё, объём поставки или условия хранения." /></div>
 
-      <Dialog open={open} onOpenChange={setOpen}>
+      <Dialog open={mode !== null} onOpenChange={(v) => !v && setMode(null)}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle className="sr-only">Запросить предложение</DialogTitle>
+            <DialogTitle className="sr-only">{copy.title}</DialogTitle>
             <DialogDescription className="sr-only">Форма заявки: имя, телефон и согласие на обработку данных.</DialogDescription>
           </DialogHeader>
           <LeadForm
-            title="Запросить предложение"
-            subtitle="Оставьте заявку — обсудим нужное сырьё, объём поставки или условия хранения."
-            onDone={() => setOpen(false)}
+            title={copy.title}
+            subtitle={copy.subtitle}
+            onDone={() => setMode(null)}
           />
         </DialogContent>
       </Dialog>
