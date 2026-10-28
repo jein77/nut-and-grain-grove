@@ -3,6 +3,45 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
+function ChipGroup({
+  items,
+  hint,
+  note,
+  onToggle,
+}: {
+  items: string[];
+  hint: string;
+  note: string;
+  onToggle: (t: string) => void;
+}) {
+  return (
+    <div className="space-y-2">
+      <p className="text-xs text-muted-foreground">{hint}</p>
+      <div className="flex flex-wrap gap-2">
+        {items.map((t) => {
+          const on = note.includes(t);
+          return (
+            <button
+              key={t}
+              type="button"
+              onClick={() => onToggle(t)}
+              aria-pressed={on}
+              className={cn(
+                "rounded-xl border px-3 py-1.5 text-xs font-medium transition",
+                on
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-input bg-card text-foreground hover:border-primary/50 hover:bg-primary/10",
+              )}
+            >
+              {t}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export function LeadForm({
   title = "Остались вопросы?",
   subtitle = "Перезвоним в течение рабочего дня и ответим на вопросы.",
@@ -11,6 +50,7 @@ export function LeadForm({
   dark = false,
   withComment = false,
   categories,
+  regions,
 }: {
   title?: string;
   subtitle?: string;
@@ -19,15 +59,14 @@ export function LeadForm({
   dark?: boolean;
   withComment?: boolean;
   categories?: string[];
+  regions?: string[];
 }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [agree, setAgree] = useState(false);
   const [note, setNote] = useState("");
 
-  const selected = (categories ?? []).filter((t) => note.includes(t));
-
-  function toggleCategory(t: string) {
+  function toggleTag(t: string) {
     setNote((prev) => {
       const has = prev.includes(t);
       if (has) {
@@ -77,30 +116,21 @@ export function LeadForm({
         <input className={field} placeholder="Ваше имя" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} aria-label="Имя" />
         <input className={field} placeholder="+7 (___) ___-__-__" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} maxLength={20} aria-label="Телефон" />
       </div>
+      {regions && regions.length > 0 && (
+        <ChipGroup
+          items={regions}
+          hint="Выберите ваш федеральный округ — нажатие перенесёт его в комментарий."
+          note={note}
+          onToggle={toggleTag}
+        />
+      )}
       {categories && categories.length > 0 && (
-        <div className="space-y-2">
-          <p className={cn("text-xs", dark ? "text-ink-foreground/70" : "text-muted-foreground")}>
-            Выберите категории товаров из предложенных — нажатие перенесёт их в комментарий.
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {categories.map((t) => (
-              <button
-                key={t}
-                type="button"
-                onClick={() => toggleCategory(t)}
-                aria-pressed={selected.includes(t)}
-                className={cn(
-                  "rounded-xl border px-3 py-1.5 text-xs font-medium transition",
-                  selected.includes(t)
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-input bg-card text-foreground hover:border-primary/50 hover:bg-primary/10",
-                )}
-              >
-                {t}
-              </button>
-            ))}
-          </div>
-        </div>
+        <ChipGroup
+          items={categories}
+          hint="Выберите категории товаров из предложенных — нажатие перенесёт их в комментарий."
+          note={note}
+          onToggle={toggleTag}
+        />
       )}
       {withComment && (
         <textarea className={area} placeholder="Комментарии" value={note} onChange={(e) => setNote(e.target.value)} maxLength={500} aria-label="Комментарии" />
