@@ -38,7 +38,7 @@ function Page() {
           <p>Предлагаем ответственное хранение, комплектацию заказов и отгрузку в распределительные центры сетей и на маркетплейсы.</p>
         </div>
       </div>
-      <div id="zayavka" className="scroll-mt-28 rounded-3xl bg-secondary p-6 md:p-8"><LeadForm title="Узнать условия поставки и хранения" subtitle="Оставьте заявку — обсудим нужное сырьё, объём поставки или условия хранения." /></div>
+      <div id="zayavka" className="scroll-mt-44 rounded-3xl bg-secondary p-6 md:p-8"><LeadForm title="Узнать условия поставки и хранения" subtitle="Оставьте заявку — обсудим нужное сырьё, объём поставки или условия хранения." /></div>
     </PageShell>
   );
 }
