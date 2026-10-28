@@ -3,6 +3,8 @@ import { ClipboardList, Handshake, PackageCheck, Percent, Phone, Store, Truck, t
 import map from "@/assets/russia-districts.jpg";
 import { LeadForm } from "@/components/site/LeadForm";
 import { PageShell } from "@/components/site/SiteChrome";
+import { DISTRICTS } from "@/lib/site";
+
 
 export const Route = createFileRoute("/dileram")({
   head: () => ({
