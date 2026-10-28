@@ -35,7 +35,8 @@ export function LeadForm({
           .split(t)
           .join("")
           .replace(/^[,\s]+|[,\s]+$/g, "")
-          .replace(/,\s*,+/g, ", ");
+          .replace(/,\s*,+/g, ", ")
+          .replace(/\s{2,}/g, " ");
         return next;
       }
       const base = prev.replace(/[,\s]+$/, "");
