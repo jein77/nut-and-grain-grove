@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ClipboardList, Handshake, PackageCheck, Percent, Phone, Store, Truck, type LucideIcon } from "lucide-react";
-import img from "@/assets/cat-dried-final.jpg";
+import map from "@/assets/russia-districts.jpg";
 import { COMPANY } from "@/lib/site";
 import { LeadForm } from "@/components/site/LeadForm";
 import { PageShell } from "@/components/site/SiteChrome";
@@ -42,16 +42,41 @@ const FACTS: { t: string; d: string }[] = [
   { t: "Оплата", d: "условия фиксируем в договоре" },
 ];
 
+const DISTRICTS = [
+  "Центральный",
+  "Северо-Западный",
+  "Южный",
+  "Северо-Кавказский",
+  "Приволжский",
+  "Уральский",
+  "Сибирский",
+  "Дальневосточный",
+];
+
 function Page() {
   return (
     <PageShell title="Дилерам" lead="Приглашаем дилеров и дистрибьюторов к сотрудничеству — поставляем продукцию оптом по всей России.">
-      <div className="grid items-center gap-8 md:grid-cols-2">
-        <div className="space-y-4 text-foreground/85">
-          <p>Мы производственная компания: выпускаем орехи, семечки, сухофрукты, крупы, сахар, специи и закуски к пиву в прозрачных ПЭТ-банках с лёгким вскрытием Easy-Open.</p>
-          <p>Для дилеров и дистрибьюторов это готовый ходовой ассортимент в удобной таре: продукт виден покупателю целиком, банки штабелируются и долго хранятся.</p>
+      <section className="overflow-hidden rounded-3xl border bg-cream">
+        <div className="grid items-stretch md:grid-cols-[minmax(0,1fr)_460px]">
+          <div className="space-y-4 p-6 text-foreground/85 md:p-9">
+            <p>Мы производственная компания: выпускаем орехи, семечки, сухофрукты, крупы, сахар, специи и закуски к пиву в прозрачных ПЭТ-банках с лёгким вскрытием Easy-Open.</p>
+            <p>Для дилеров и дистрибьюторов это готовый ходовой ассортимент в удобной таре: продукт виден покупателю целиком, банки штабелируются и долго хранятся.</p>
+            <div className="pt-1">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Отгружаем во все федеральные округа</p>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {DISTRICTS.map((d) => (
+                  <li key={d} className="rounded-xl border bg-card px-3 py-1.5 text-xs font-medium">
+                    {d}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <div className="relative min-h-[260px]">
+            <img src={map} alt="Карта России с федеральными округами — отгрузка по всей стране" loading="lazy" width={1200} height={912} className="h-full w-full object-contain" />
+          </div>
         </div>
-        <img src={img} alt="Банки с сухофруктами — продукция для дилеров" loading="lazy" width={1024} height={1024} className="w-full rounded-3xl object-cover shadow-soft" />
-      </div>
+      </section>
 
       <section className="rounded-3xl border bg-cream p-6 md:p-8">
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Почему с нами удобно</p>
