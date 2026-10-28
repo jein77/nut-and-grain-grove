@@ -10,11 +10,39 @@ export function LeadForm({
   onDone,
   dark = false,
   withComment = false,
-}: { title?: string; subtitle?: string; button?: string; onDone?: () => void; dark?: boolean; withComment?: boolean }) {
+  categories,
+}: {
+  title?: string;
+  subtitle?: string;
+  button?: string;
+  onDone?: () => void;
+  dark?: boolean;
+  withComment?: boolean;
+  categories?: string[];
+}) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [agree, setAgree] = useState(false);
   const [note, setNote] = useState("");
+
+  const selected = (categories ?? []).filter((t) => note.includes(t));
+
+  function toggleCategory(t: string) {
+    setNote((prev) => {
+      const has = prev.includes(t);
+      if (has) {
+        const next = prev
+          .split(t)
+          .join("")
+          .replace(/^[,\s]+|[,\s]+$/g, "")
+          .replace(/,\s*,+/g, ", ")
+          .replace(/\s{2,}/g, " ");
+        return next;
+      }
+      const base = prev.replace(/[,\s]+$/, "");
+      return base ? `${base}, ${t}` : t;
+    });
+  }
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -49,6 +77,31 @@ export function LeadForm({
         <input className={field} placeholder="Ваше имя" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} aria-label="Имя" />
         <input className={field} placeholder="+7 (___) ___-__-__" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} maxLength={20} aria-label="Телефон" />
       </div>
+      {categories && categories.length > 0 && (
+        <div className="space-y-2">
+          <p className={cn("text-xs", dark ? "text-ink-foreground/70" : "text-muted-foreground")}>
+            Выберите категории товаров из предложенных — нажатие перенесёт их в комментарий.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {categories.map((t) => (
+              <button
+                key={t}
+                type="button"
+                onClick={() => toggleCategory(t)}
+                aria-pressed={selected.includes(t)}
+                className={cn(
+                  "rounded-xl border px-3 py-1.5 text-xs font-medium transition",
+                  selected.includes(t)
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-input bg-card text-foreground hover:border-primary/50 hover:bg-primary/10",
+                )}
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
       {withComment && (
         <textarea className={area} placeholder="Комментарии" value={note} onChange={(e) => setNote(e.target.value)} maxLength={500} aria-label="Комментарии" />
       )}

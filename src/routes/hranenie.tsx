@@ -6,6 +6,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { LeadForm } from "@/components/site/LeadForm";
 import { PageShell } from "@/components/site/SiteChrome";
+import { CATEGORIES } from "@/lib/site";
 
 export const Route = createFileRoute("/hranenie")({
   head: () => ({
@@ -141,6 +142,7 @@ function Page() {
             title={copy.title}
             subtitle={copy.subtitle}
             withComment={mode === "pick"}
+            categories={mode === "pick" ? CATEGORIES.map((c) => c.title) : []}
             onDone={() => setMode(null)}
           />
         </DialogContent>
