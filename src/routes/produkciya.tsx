@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { CATEGORIES } from "@/lib/site";
+import { CATEGORIES, PRODUCTS } from "@/lib/site";
 import { PageShell } from "@/components/site/SiteChrome";
 
 export const Route = createFileRoute("/produkciya")({
@@ -36,12 +36,12 @@ function Page() {
             </div>
           </div>
           <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-            {c.items.map((i) => (
-              <li key={i} className="flex flex-col rounded-2xl border bg-cream p-4">
+            {PRODUCTS.filter((p) => p.category.id === c.id).map(({ slug, title: i }) => (
+              <li key={slug} className="flex flex-col rounded-2xl border bg-cream p-4">
                 <span className="font-semibold leading-snug">{i}</span>
                 <span className="mt-1 text-xs text-muted-foreground">Прозрачная банка, разные граммовки</span>
-                <Link to="/price" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary">
-                  Цена в прайсе <ArrowRight className="h-3.5 w-3.5" />
+                <Link to="/produkciya/$slug" params={{ slug }} className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+                  Подробнее <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </li>
             ))}
