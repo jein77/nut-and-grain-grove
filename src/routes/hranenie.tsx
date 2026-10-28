@@ -142,7 +142,7 @@ function Page() {
             title={copy.title}
             subtitle={copy.subtitle}
             withComment={mode === "pick"}
-            categories={mode === "pick" ? CATEGORIES.map((c) => c.title) : undefined}
+            categories={mode === "pick" ? CATEGORIES.map((c) => c.title) : []}
             onDone={() => setMode(null)}
           />
         </DialogContent>
