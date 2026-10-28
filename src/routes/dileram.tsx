@@ -101,8 +101,8 @@ function Page() {
         </div>
       </section>
 
-
       <div className="rounded-3xl bg-secondary p-6 md:p-8">
+
         <LeadForm title="Стать дилером" subtitle="Оставьте телефон — расскажем об условиях и пришлём прайс." />
       </div>
     </PageShell>
