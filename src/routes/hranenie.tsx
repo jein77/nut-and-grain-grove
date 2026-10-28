@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import img from "@/assets/storage.jpg";
+import img from "@/assets/storage-rmk.jpg";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -97,8 +97,10 @@ function Page() {
 
   return (
     <PageShell title="Сырьё и склад" lead="Поставляем пищевое сырьё оптом и бережно храним сырьё и готовую продукцию.">
-      <div className="grid items-center gap-8 md:grid-cols-2">
-        <img src={img} alt="Склад хранения продукции" loading="lazy" width={1200} height={912} className="w-full rounded-3xl object-cover shadow-soft" />
+      <div className="grid items-stretch gap-8 md:grid-cols-2">
+        <div className="relative min-h-[280px] overflow-hidden rounded-3xl shadow-soft">
+          <img src={img} alt="Склад хранения продукции" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+        </div>
         <div className="space-y-4 text-foreground/85">
           <h2 className="text-2xl font-semibold text-foreground">Сырьё оптом</h2>
           <p>Орехи, семечки, крупы, сахар, специи и сухофрукты для пищевых предприятий, кондитерских и оптовых покупателей. Ассортимент, объём партии и условия поставки согласуем под ваш запрос.</p>
