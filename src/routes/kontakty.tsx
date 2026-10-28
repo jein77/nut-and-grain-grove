@@ -7,7 +7,7 @@ export const Route = createFileRoute("/kontakty")({
   head: () => ({
     meta: [
       { title: "Контакты — Органик Опт" },
-      { name: "description", content: "Телефон +7 967 005-88-12, mail@rmkorganic.ru, склад в пос. Боголюбово. Предложения о сотрудничестве — на zakup@rmkorganic.ru. Схема проезда." },
+      { name: "description", content: "Телефон +7 967 005-88-12, mail@rmkorganic.ru, склад в Боголюбово. Предложения о сотрудничестве — на zakup@rmkorganic.ru. Схема проезда." },
       { property: "og:title", content: "Контакты Органик Опт" },
       { property: "og:description", content: "Как связаться и как доехать до склада." },
       { property: "og:type", content: "website" },
