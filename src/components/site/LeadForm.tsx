@@ -10,11 +10,38 @@ export function LeadForm({
   onDone,
   dark = false,
   withComment = false,
-}: { title?: string; subtitle?: string; button?: string; onDone?: () => void; dark?: boolean; withComment?: boolean }) {
+  categories,
+}: {
+  title?: string;
+  subtitle?: string;
+  button?: string;
+  onDone?: () => void;
+  dark?: boolean;
+  withComment?: boolean;
+  categories?: string[];
+}) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [agree, setAgree] = useState(false);
   const [note, setNote] = useState("");
+
+  const selected = (categories ?? []).filter((t) => note.includes(t));
+
+  function toggleCategory(t: string) {
+    setNote((prev) => {
+      const has = prev.includes(t);
+      if (has) {
+        const next = prev
+          .split(t)
+          .join("")
+          .replace(/^[,\s]+|[,\s]+$/g, "")
+          .replace(/,\s*,+/g, ", ");
+        return next;
+      }
+      const base = prev.replace(/[,\s]+$/, "");
+      return base ? `${base}, ${t}` : t;
+    });
+  }
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
