@@ -27,11 +27,11 @@ function Page() {
   ];
   return (
     <PageShell title="Контакты" lead="Звоните, пишите или приезжайте к нам на склад.">
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-3 sm:grid-cols-2">
         {cards.map(({ i: I, t, v, href, wide }) => (
-          <div key={t} className={`rounded-2xl border bg-card p-5${wide ? " sm:col-span-2" : ""}`}>
+          <div key={t} className={`rounded-2xl border bg-card p-4${wide ? " sm:col-span-2" : ""}`}>
             <I className="h-5 w-5 text-primary" />
-            <p className="mt-3 text-sm text-muted-foreground">{t}</p>
+            <p className="mt-2 text-sm text-muted-foreground">{t}</p>
             {href ? <a href={href} className="font-bold hover:text-primary">{v}</a> : <p className="font-bold">{v}</p>}
           </div>
         ))}
