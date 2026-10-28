@@ -42,10 +42,10 @@ function Page() {
           <h2 className="text-2xl font-semibold text-foreground">Сырьё оптом</h2>
           <p>Орехи, семечки, крупы, сахар, специи и сухофрукты для пищевых предприятий, кондитерских и оптовых покупателей. Ассортимент, объём партии и условия поставки согласуем под ваш запрос.</p>
           <div className="flex flex-wrap gap-3 pt-1">
-            <Button size="lg" className="rounded-xl px-7" onClick={() => setMode("offer")}>
+            <Button size="lg" className="rounded-xl px-5" onClick={() => setMode("offer")}>
               Запросить предложение
             </Button>
-            <Button size="lg" variant="outline" className="rounded-xl border-primary/30 px-7 text-primary hover:bg-primary/10" onClick={() => setMode("pick")}>
+            <Button size="lg" variant="outline" className="rounded-xl border-primary/30 px-5 text-primary hover:bg-primary/10" onClick={() => setMode("pick")}>
               Подобрать сырьё
             </Button>
           </div>
