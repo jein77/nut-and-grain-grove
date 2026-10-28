@@ -37,10 +37,12 @@ function Page() {
           </div>
           <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {PRODUCTS.filter((p) => p.category.id === c.id).map(({ slug, title: i }) => (
-              <li key={slug} className="flex flex-col rounded-2xl border bg-cream p-4">
-                <span className="font-semibold leading-snug">{i}</span>
-                <span className="mt-1 text-xs text-muted-foreground">Прозрачная банка, разные граммовки</span>
-                <Link to="/produkciya/$slug" params={{ slug }} className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+              <li key={slug} className="flex flex-col">
+                <Link to="/produkciya/$slug" params={{ slug }} className="group block overflow-hidden rounded-2xl bg-cream">
+                  <img src={c.image} alt={i} loading="lazy" width={816} height={816} className="aspect-[3/4] w-full object-cover transition duration-500 group-hover:scale-105" />
+                </Link>
+                <span className="mt-3 line-clamp-2 min-h-[2.75rem] leading-snug">{i} в прозрачной банке</span>
+                <Link to="/produkciya/$slug" params={{ slug }} className="mt-3 inline-flex w-full items-center justify-center gap-1 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition hover:opacity-90">
                   Подробнее <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </li>
