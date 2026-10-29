@@ -160,7 +160,7 @@ describe("Cumin document specifications", () => {
   it("is whole", () => { expect(CUMIN_DETAILS.form).toBe("Цельный"); });
   it("contains one unit", () => { expect(CUMIN_DETAILS.units).toBe(1); });
   it("has no nutrition figures until the client supplies them", () => {
-    expect(PRODUCT_DETAILS["spices-14"].nutrition).toBeUndefined();
+    expect(PRODUCT_DETAILS["spices-14"]?.nutrition).toBeUndefined();
   });
   it("has maximum storage temperature 25 degrees", () => { expect(CUMIN_DETAILS.maximumTemperature).toBe(25); });
   it("has maximum humidity 75 percent", () => { expect(CUMIN_DETAILS.maximumHumidity).toBe(75); });
