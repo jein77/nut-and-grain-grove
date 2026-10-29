@@ -75,7 +75,7 @@ export const SEARCH_INDEX: SearchItem[] = [
   ...PAGES,
   ...CATEGORIES.flatMap((c) => [
     { title: c.title, hint: c.text, to: "/produkciya" },
-    ...c.items.map((i) => ({ title: i, hint: c.title, to: "/produkciya" })),
+    ...c.items.map((title, i) => ({ title, hint: c.title, to: `/produkciya/${c.id}-${i + 1}` })),
   ]),
 ];
 
