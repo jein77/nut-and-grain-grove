@@ -43,7 +43,7 @@ function ProductPage() {
   const [active, setActive] = useState(0);
   const [weight, setWeight] = useState(() => {
     const details = PRODUCT_DETAILS[slug];
-    if (details && "defaultWeight" in details) return details.defaultWeight;
+    if (details && "defaultWeight" in details && typeof details.defaultWeight === "number") return details.defaultWeight;
     const weights = details?.weights;
     return weights?.includes(100) ? 100 : weights?.includes(90) ? 90 : (weights?.[0] ?? 100);
   });
