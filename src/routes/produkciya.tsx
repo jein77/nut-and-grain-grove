@@ -28,14 +28,29 @@ function Page() {
   const selectedSlug = location.hash.startsWith("product-") ? location.hash.slice("product-".length) : undefined;
 
   useEffect(() => {
-    if (!selectedSlug) return;
-    const frame = requestAnimationFrame(() => {
-      const card = document.getElementById(`product-${selectedSlug}`);
-      if (!card) return;
-      card.scrollIntoView({ behavior: "instant", block: "center" });
-      card.focus({ preventScroll: true });
-    });
-    return () => cancelAnimationFrame(frame);
+    let frame = 0;
+    const reveal = (id: string) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const card = document.getElementById(id);
+        if (!card) return;
+        const headerHeight = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
+        const bounds = card.getBoundingClientRect();
+        const availableHeight = window.innerHeight - headerHeight;
+        const offset = headerHeight + Math.max(16, (availableHeight - bounds.height) / 2);
+        window.scrollTo({ top: window.scrollY + bounds.top - offset, behavior: "instant" });
+        card.focus({ preventScroll: true });
+      });
+    };
+    const onSelect = (event: Event) => {
+      if (event instanceof CustomEvent && typeof event.detail === "string") reveal(event.detail);
+    };
+    window.addEventListener("catalog-product-selected", onSelect);
+    if (selectedSlug) reveal(`product-${selectedSlug}`);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("catalog-product-selected", onSelect);
+    };
   }, [selectedSlug, location.state.__TSR_key]);
 
   return (
