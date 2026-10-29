@@ -3,7 +3,7 @@ import { useState } from "react";
 import { ArrowRight, Package } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { COMPANY, PRODUCTS, USAGE, getProduct } from "@/lib/site";
-import { TURMERIC_DETAILS, PEPPER_DETAILS, PRODUCT_DETAILS } from "@/lib/product-details";
+import { TURMERIC_DETAILS, PEPPER_DETAILS, ONION_DETAILS, PRODUCT_DETAILS } from "@/lib/product-details";
 import { getProductGallery } from "@/lib/product-images";
 
 export const Route = createFileRoute("/produkciya_/$slug")({
@@ -41,7 +41,10 @@ function ProductPage() {
   const { slug } = Route.useLoaderData();
   const p = getProduct(slug);
   const [active, setActive] = useState(0);
-  const [weight, setWeight] = useState(100);
+  const [weight, setWeight] = useState(() => {
+    const weights = PRODUCT_DETAILS[slug]?.weights;
+    return weights?.includes(100) ? 100 : (weights?.[0] ?? 100);
+  });
   if (!p) return null;
   const c = p.category;
   const details = PRODUCT_DETAILS[slug];
