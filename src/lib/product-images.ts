@@ -14,12 +14,17 @@ import pepperWeight from "@/assets/pepper-weight.jpg";
 import onionProduct from "@/assets/onion-product.jpg";
 import onionPackaging from "@/assets/onion-packaging.jpg";
 import onionWeight from "@/assets/onion-weight.jpg";
+import seasoningProduct from "@/assets/seasoning-product.jpg";
+import seasoningSpice from "@/assets/seasoning-spice.jpg";
+import seasoningPackaging from "@/assets/seasoning-packaging.jpg";
+import seasoningWeight from "@/assets/seasoning-weight.jpg";
 
 const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
   "spices-1": [paprikaProduct, paprikaSpice, paprikaPackaging],
   "spices-2": [turmericProduct, turmericSpice, turmericPackaging, turmericWeight],
   "spices-3": [pepperProduct, pepperSpice, pepperPackaging, pepperWeight],
   "spices-4": [onionProduct, onionWeight, onionPackaging],
+  "spices-10": [seasoningProduct, seasoningSpice, seasoningPackaging, seasoningWeight],
 };
 
 type ProductImageSource = { slug: string; category: { image: string } };
