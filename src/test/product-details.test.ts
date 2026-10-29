@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PAPRIKA_DETAILS, TURMERIC_DETAILS, PEPPER_DETAILS, ONION_DETAILS, SEASONING_DETAILS, GARLIC_DETAILS, GINGER_DETAILS, HMELI_DETAILS, PRODUCT_DETAILS } from "@/lib/product-details";
+import { PAPRIKA_DETAILS, TURMERIC_DETAILS, PEPPER_DETAILS, ONION_DETAILS, SEASONING_DETAILS, GARLIC_DETAILS, GINGER_DETAILS, HMELI_DETAILS, CLOVE_DETAILS, PRODUCT_DETAILS } from "@/lib/product-details";
 
 describe("Paprika document specifications", () => {
   it("offers the six supplied weights", () => {
@@ -122,4 +122,12 @@ describe("Khmeli-suneli document specifications", () => {
   it("has maximum storage temperature 25 degrees", () => { expect(HMELI_DETAILS.maximumTemperature).toBe(25); });
   it("has maximum humidity 75 percent", () => { expect(HMELI_DETAILS.maximumHumidity).toBe(75); });
   it("is registered independently", () => { expect(PRODUCT_DETAILS["spices-7"]).toBe(HMELI_DETAILS); });
+});
+
+describe("Clove document specifications", () => {
+  it("offers weights 80 to 500 grams", () => { expect(CLOVE_DETAILS.weights).toEqual([80, 100, 150, 200, 350, 500]); });
+  it("contains only whole clove", () => { expect(CLOVE_DETAILS.composition).toBe("гвоздика целая"); });
+  it("is whole", () => { expect(CLOVE_DETAILS.form).toBe("Цельный"); });
+  it("has the supplied nutrition per 100 grams", () => { expect(CLOVE_DETAILS.nutrition).toEqual({ protein: 6, fat: 20, carbohydrate: 27, kcal: 312 }); });
+  it("is registered independently", () => { expect(PRODUCT_DETAILS["spices-11"]).toBe(CLOVE_DETAILS); });
 });
