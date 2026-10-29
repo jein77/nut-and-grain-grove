@@ -77,6 +77,9 @@ import cinnamonSticksWeight from "@/assets/cinnamon-sticks-weight.jpg";
 import provenceProduct from "@/assets/provence-product.jpg";
 import provenceSpice from "@/assets/provence-spice.jpg";
 import provenceWeight from "@/assets/provence-weight.jpg";
+import peanutProduct from "@/assets/peanut-product.jpg";
+import peanutWeight from "@/assets/peanut-weight.jpg";
+import peanutNutrition from "@/assets/peanut-nutrition.jpg";
 
 const STORAGE_PHOTO = storageInfo.url;
 const LIGHT_STORAGE_PHOTO = storageLightInfo.url;
@@ -98,6 +101,7 @@ const LIGHT_STORAGE_SLIDES = new Set<string>([
 ]);
 
 const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
+  "nuts-1": [peanutProduct, peanutWeight, peanutNutrition],
   "spices-22": [provenceProduct, provenceSpice, provenceWeight],
   "spices-8": [cinnamonSticksProduct, cinnamonSticksSpice, cinnamonSticksWeight],
   "spices-21": [italianProduct, italianSpice, italianWeight],
