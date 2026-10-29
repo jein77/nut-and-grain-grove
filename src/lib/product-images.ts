@@ -47,6 +47,9 @@ import corianderUsage from "@/assets/coriander-usage-dark-v2.jpg";
 import cuminProduct from "@/assets/cumin-main.jpg";
 import cuminSpice from "@/assets/cumin-spice-dark.jpg";
 import cuminUsage from "@/assets/cumin-usage-dark.jpg";
+import peppercornProduct from "@/assets/peppercorn-product.jpg";
+import peppercornSpice from "@/assets/peppercorn-spice.jpg";
+import peppercornWeight from "@/assets/peppercorn-weight.jpg";
 
 const STORAGE_PHOTO = storageInfo.url;
 const LIGHT_STORAGE_PHOTO = storageLightInfo.url;
@@ -68,6 +71,7 @@ const LIGHT_STORAGE_SLIDES = new Set<string>([
 ]);
 
 const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
+  "spices-15": [peppercornProduct, peppercornSpice, peppercornWeight],
   "spices-14": [cuminProduct, cuminSpice, cuminUsage],
   "spices-13": [corianderProduct, corianderSpice, corianderUsage],
   "spices-12": [mustardProduct, mustardSpice, mustardWeight, mustardPackaging],
