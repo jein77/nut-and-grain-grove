@@ -1,6 +1,7 @@
 import packaging from "@/assets/packaging-easyopen.jpg";
 import jar from "@/assets/jar-1000.png";
 import storageInfo from "@/assets/jar-storage.jpg.asset.json";
+import storageLightInfo from "@/assets/jar-storage-light.jpg.asset.json";
 import paprikaProduct from "@/assets/paprika-product.jpg";
 import paprikaSpice from "@/assets/paprika-spice.jpg";
 import paprikaPackaging from "@/assets/paprika-packaging.jpg";
@@ -48,6 +49,7 @@ import cuminSpice from "@/assets/cumin-spice-dark.jpg";
 import cuminUsage from "@/assets/cumin-usage-dark.jpg";
 
 const STORAGE_PHOTO = storageInfo.url;
+const LIGHT_STORAGE_PHOTO = storageLightInfo.url;
 
 // Слайд «Удобно хранить» в светлом стиле самого товара. Если он уже есть в
 // галерее, тёмную версию той же инфографики не добавляем — в карточке остаётся
@@ -82,15 +84,14 @@ const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
 
 type ProductImageSource = { slug: string; category: { image: string } };
 
-// Товары, у которых фото «Удобно хранить» в карточке быть не должно.
-const NO_STORAGE_SLUGS = new Set<string>(["spices-13", "spices-14"]);
-
 export function getProductGallery(product: ProductImageSource): [string, ...string[]] {
   const base = PRODUCT_GALLERIES[product.slug] ?? [product.category.image, packaging, jar];
-  if (NO_STORAGE_SLUGS.has(product.slug)) return base;
   const hasStorageSlide =
-    base.includes(STORAGE_PHOTO) || base.some((src) => LIGHT_STORAGE_SLIDES.has(src));
-  return hasStorageSlide ? base : ([...base, STORAGE_PHOTO] as [string, ...string[]]);
+    base.includes(STORAGE_PHOTO) ||
+    base.includes(LIGHT_STORAGE_PHOTO) ||
+    base.some((src) => LIGHT_STORAGE_SLIDES.has(src));
+  // Карточкам без своего слайда «Удобно хранить» добавляем светлую версию.
+  return hasStorageSlide ? base : ([...base, LIGHT_STORAGE_PHOTO] as [string, ...string[]]);
 }
 
 export function getProductPreview(product: ProductImageSource): string {
