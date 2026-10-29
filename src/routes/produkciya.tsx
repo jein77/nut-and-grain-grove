@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { CATEGORIES, PRODUCTS } from "@/lib/site";
+import { getProductPreview } from "@/lib/product-images";
 import { PageShell } from "@/components/site/SiteChrome";
 
 export const Route = createFileRoute("/produkciya")({
@@ -38,7 +39,7 @@ function Page() {
             className="flex scroll-mt-40 flex-col"
           >
             <Link to="/produkciya/$slug" params={{ slug }} className="group block overflow-hidden rounded-2xl bg-cream">
-              <img src={c.image} alt={i} loading="lazy" width={816} height={816} className="aspect-[3/4] w-full object-cover transition duration-500 group-hover:scale-105" />
+              <img src={getProductPreview({ slug, category: c })} alt={i} loading="lazy" width={816} height={816} className="aspect-[3/4] w-full object-cover transition duration-500 group-hover:scale-105" />
             </Link>
             <span className="mt-3 line-clamp-2 min-h-[2.75rem] leading-snug">{i} в прозрачной банке</span>
             <Link to="/produkciya/$slug" params={{ slug }} className="mt-3 inline-flex w-full items-center justify-center gap-1 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition hover:opacity-90">
