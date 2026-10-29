@@ -99,7 +99,7 @@ function ProductPage() {
               </div>
               <div className="mt-6 border-t pt-5">
                 <h2 className="text-sm font-semibold">Пищевая ценность продукта на 100 г</h2>
-                <dl className="mt-4 grid grid-cols-4 gap-2">
+                <dl className="mt-4 flex gap-8">
                   {[[details.nutrition.protein, "белки, г"], [details.nutrition.fat, "жиры, г"], [details.nutrition.carbohydrate, "углеводы, г"], [details.nutrition.kcal, "ккал"]].map(([value, label]) => <div key={label}><dd className="text-2xl font-semibold">{value}</dd><dt className="mt-1 text-xs text-muted-foreground">{label}</dt></div>)}
                 </dl>
               </div>
