@@ -4,6 +4,7 @@ import { getProductGallery, getProductPreview } from "@/lib/product-images";
 import paprika from "@/assets/paprika-product.jpg";
 import turmeric from "@/assets/turmeric-product.jpg";
 import storageInfo from "@/assets/jar-storage.jpg.asset.json";
+import storageLightInfo from "@/assets/jar-storage-light.jpg.asset.json";
 import pepperPackaging from "@/assets/pepper-packaging.jpg";
 import gingerPackaging from "@/assets/ginger-packaging.jpg";
 import corianderPackaging from "@/assets/coriander-packaging.jpg";
@@ -57,7 +58,7 @@ describe("Storage infographic in product cards", () => {
     expect(getProductGallery(ginger)).toContain(gingerPackaging);
   });
 
-  it("has no storage infographic at all in the coriander and cumin cards", () => {
+  it("adds the light storage photo to the coriander and cumin cards", () => {
     for (const [slug, ownSlide] of [
       ["spices-13", corianderPackaging],
       ["spices-14", cuminPackaging],
@@ -65,17 +66,18 @@ describe("Storage infographic in product cards", () => {
       const product = PRODUCTS.find((p) => p.slug === slug);
       if (!product) throw new Error(`Missing product ${slug}`);
       const gallery = getProductGallery(product);
-      expect(gallery).toHaveLength(3);
+      expect(gallery).toHaveLength(4);
+      expect(gallery[gallery.length - 1]).toBe(storageLightInfo.url);
       expect(gallery).not.toContain(ownSlide);
       expect(gallery.filter((src) => src === storageInfo.url)).toHaveLength(0);
     }
   });
 
-  it("keeps the dark storage photo in cards that have no storage slide of their own", () => {
+  it("adds the light storage photo to cards that have no storage slide of their own", () => {
     for (const product of PRODUCTS) {
       if (SLUGS_WITH_OWN_SLIDE.includes(product.slug)) continue;
       const gallery = getProductGallery(product);
-      expect(gallery[gallery.length - 1]).toBe(storageInfo.url);
+      expect(gallery[gallery.length - 1]).toBe(storageLightInfo.url);
     }
   });
 
@@ -83,12 +85,14 @@ describe("Storage infographic in product cards", () => {
     for (const product of PRODUCTS) {
       const gallery = getProductGallery(product);
       expect(gallery.filter((src) => src === storageInfo.url).length).toBeLessThanOrEqual(1);
+      expect(gallery.filter((src) => src === storageLightInfo.url).length).toBeLessThanOrEqual(1);
     }
   });
 
   it("keeps the storage photo out of the catalog preview", () => {
     for (const product of PRODUCTS) {
       expect(getProductPreview(product)).not.toBe(storageInfo.url);
+      expect(getProductPreview(product)).not.toBe(storageLightInfo.url);
     }
   });
 });
