@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PAPRIKA_DETAILS, TURMERIC_DETAILS, PEPPER_DETAILS, ONION_DETAILS, SEASONING_DETAILS, PRODUCT_DETAILS } from "@/lib/product-details";
+import { PAPRIKA_DETAILS, TURMERIC_DETAILS, PEPPER_DETAILS, ONION_DETAILS, SEASONING_DETAILS, GARLIC_DETAILS, PRODUCT_DETAILS } from "@/lib/product-details";
 
 describe("Paprika document specifications", () => {
   it("offers the six supplied weights", () => {
@@ -87,4 +87,16 @@ describe("Universal seasoning document specifications", () => {
   it("is registered under its own slug", () => {
     expect(PRODUCT_DETAILS["spices-10"]).toBe(SEASONING_DETAILS);
   });
+});
+
+describe("Garlic document specifications", () => {
+  it("offers the pictured weights excluding 1000, 2000 and 3000", () => { expect(GARLIC_DETAILS.weights).toEqual([120, 200, 240, 250, 300, 480, 500, 720, 800, 1600, 3125]); });
+  it("defaults to 200 grams", () => { expect(GARLIC_DETAILS.defaultWeight).toBe(200); });
+  it("contains only dried garlic", () => { expect(GARLIC_DETAILS.composition).toBe("чеснок сушенный"); });
+  it("is crushed", () => { expect(GARLIC_DETAILS.form).toBe("Измельченный"); });
+  it("contains one unit", () => { expect(GARLIC_DETAILS.units).toBe(1); });
+  it("has the supplied nutrition per 100 grams", () => { expect(GARLIC_DETAILS.nutrition).toEqual({ protein: 16.64, fat: 0.75, carbohydrate: 64, kcal: 330 }); });
+  it("has maximum storage temperature 25 degrees", () => { expect(GARLIC_DETAILS.maximumTemperature).toBe(25); });
+  it("has maximum humidity 75 percent", () => { expect(GARLIC_DETAILS.maximumHumidity).toBe(75); });
+  it("is registered independently", () => { expect(PRODUCT_DETAILS["spices-5"]).toBe(GARLIC_DETAILS); });
 });

@@ -19,7 +19,13 @@ import seasoningSpice from "@/assets/seasoning-spice.jpg";
 import seasoningPackaging from "@/assets/seasoning-packaging.jpg";
 import seasoningWeight from "@/assets/seasoning-weight.jpg";
 
+import garlicProduct from "@/assets/garlic-product.jpg";
+import garlicUsage from "@/assets/garlic-usage.jpg";
+import garlicGranules from "@/assets/garlic-granules.jpg";
+import garlicPackaging from "@/assets/garlic-packaging.jpg";
+
 const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
+  "spices-5": [garlicProduct, garlicUsage, garlicGranules, garlicPackaging],
   "spices-1": [paprikaProduct, paprikaSpice, paprikaPackaging],
   "spices-2": [turmericProduct, turmericSpice, turmericPackaging, turmericWeight],
   "spices-3": [pepperProduct, pepperSpice, pepperPackaging, pepperWeight],

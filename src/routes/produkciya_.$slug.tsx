@@ -3,7 +3,7 @@ import { useState } from "react";
 import { ArrowRight, Package } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { COMPANY, PRODUCTS, USAGE, getProduct } from "@/lib/site";
-import { TURMERIC_DETAILS, PEPPER_DETAILS, ONION_DETAILS, SEASONING_DETAILS, PRODUCT_DETAILS } from "@/lib/product-details";
+import { TURMERIC_DETAILS, PEPPER_DETAILS, ONION_DETAILS, SEASONING_DETAILS, GARLIC_DETAILS, PRODUCT_DETAILS } from "@/lib/product-details";
 import { getProductGallery } from "@/lib/product-images";
 
 export const Route = createFileRoute("/produkciya_/$slug")({
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/produkciya_/$slug")({
     const p = loaderData ? getProduct(loaderData.slug) : undefined;
     const t = p ? `${p.title} оптом — Органик Опт` : "Товар — Органик Опт";
     const details = p ? PRODUCT_DETAILS[p.slug] : undefined;
-    const d = p && details ? `${p.title} молотая: состав, хранение, пищевая ценность и граммовки от ${details.weights[0]} до ${details.weights.at(-1)} г. Органик Опт.` : p ? `${p.title} (${p.category.title}) в ПЭТ-банках Easy-Open оптом. Склад в Боголюбово.` : "Карточка товара Органик Опт";
+    const d = p && details ? `${p.title}: состав, хранение, пищевая ценность и граммовки от ${details.weights[0]} до ${details.weights.at(-1)} г. Органик Опт.` : p ? `${p.title} (${p.category.title}) в ПЭТ-банках Easy-Open оптом. Склад в Боголюбово.` : "Карточка товара Органик Опт";
     return {
       meta: [
         { title: t },
@@ -42,7 +42,9 @@ function ProductPage() {
   const p = getProduct(slug);
   const [active, setActive] = useState(0);
   const [weight, setWeight] = useState(() => {
-    const weights = PRODUCT_DETAILS[slug]?.weights;
+    const details = PRODUCT_DETAILS[slug];
+    if (details && "defaultWeight" in details && typeof details.defaultWeight === "number") return details.defaultWeight;
+    const weights = details?.weights;
     return weights?.includes(100) ? 100 : weights?.includes(90) ? 90 : (weights?.[0] ?? 100);
   });
   if (!p) return null;
@@ -146,7 +148,7 @@ function ProductPage() {
           </>}
           <h2 className="mt-8 text-2xl font-semibold">Как использовать</h2>
           <ul className="mt-4 list-disc space-y-2 pl-5 text-sm">
-            {(slug === TURMERIC_DETAILS.slug ? ["Добавляйте в начале приготовления вместе с другими специями.", "Сочетайте с кориандром, кумином, имбирем, чесноком, паприкой и черным перцем.", "Подходит для плова и риса, супов и карри."] : slug === PEPPER_DETAILS.slug ? ["Мелите непосредственно перед подачей — свежемолотый перец раскрывается ярче всего.", "Подходит для супов, гарниров, салатов, мясных блюд, курицы, риса, макарон и пиццы."] : slug === ONION_DETAILS.slug ? ["Добавляйте непосредственно перед подачей — так лук дольше сохраняет хрустящую текстуру.", "Подходит для супов, салатов, гарниров и хот-догов.", "Сочетайте с сыром, свежими овощами, мясом, грибами, картофелем и соусами."] : slug === SEASONING_DETAILS.slug ? ["Добавляйте во время приготовления — достаточно щепотки на блюдо.", "Подходит для гарниров, супов и вторых блюд.", "Приправа без соли — уровень солёности контролируете сами."] : details ? ["Добавляйте ближе к концу обжаривания или вместе с небольшим количеством масла.", "Сочетайте с чесноком, черным перцем, кориандром, тимьяном, розмарином и кумином."] : USAGE[c.id] ?? []).map((u) => <li key={u}>{u}</li>)}
+            {(slug === GARLIC_DETAILS.slug ? ["Добавляйте во время приготовления в супы, гарниры, мясные и овощные блюда.", "Используйте для соусов и маринадов — дайте гранулам впитать влагу и раскрыть аромат."] : slug === TURMERIC_DETAILS.slug ? ["Добавляйте в начале приготовления вместе с другими специями.", "Сочетайте с кориандром, кумином, имбирем, чесноком, паприкой и черным перцем.", "Подходит для плова и риса, супов и карри."] : slug === PEPPER_DETAILS.slug ? ["Мелите непосредственно перед подачей — свежемолотый перец раскрывается ярче всего.", "Подходит для супов, гарниров, салатов, мясных блюд, курицы, риса, макарон и пиццы."] : slug === ONION_DETAILS.slug ? ["Добавляйте непосредственно перед подачей — так лук дольше сохраняет хрустящую текстуру.", "Подходит для супов, салатов, гарниров и хот-догов.", "Сочетайте с сыром, свежими овощами, мясом, грибами, картофелем и соусами."] : slug === SEASONING_DETAILS.slug ? ["Добавляйте во время приготовления — достаточно щепотки на блюдо.", "Подходит для гарниров, супов и вторых блюд.", "Приправа без соли — уровень солёности контролируете сами."] : details ? ["Добавляйте ближе к концу обжаривания или вместе с небольшим количеством масла.", "Сочетайте с чесноком, черным перцем, кориандром, тимьяном, розмарином и кумином."] : USAGE[c.id] ?? []).map((u) => <li key={u}>{u}</li>)}
           </ul>
         </section>
       </div>
