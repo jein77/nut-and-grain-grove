@@ -68,6 +68,9 @@ import pilafWeight from "@/assets/pilaf-weight.jpg";
 import shashlikProduct from "@/assets/shashlik-product.jpg";
 import shashlikSpice from "@/assets/shashlik-spice.jpg";
 import shashlikWeight from "@/assets/shashlik-weight.jpg";
+import italianProduct from "@/assets/italian-product.jpg";
+import italianSpice from "@/assets/italian-spice.jpg";
+import italianWeight from "@/assets/italian-weight.jpg";
 
 const STORAGE_PHOTO = storageInfo.url;
 const LIGHT_STORAGE_PHOTO = storageLightInfo.url;
@@ -89,6 +92,7 @@ const LIGHT_STORAGE_SLIDES = new Set<string>([
 ]);
 
 const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
+  "spices-21": [italianProduct, italianSpice, italianWeight],
   "spices-9": [shashlikProduct, shashlikSpice, shashlikWeight],
   "spices-20": [pilafProduct, pilafSpice, pilafWeight],
   "spices-19": [fishProduct, fishSpice, fishWeight],
