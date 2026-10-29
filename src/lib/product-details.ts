@@ -8,7 +8,7 @@ export type ProductDetails = {
   composition: string;
   weights: number[];
   defaultWeight?: number;
-  form: string;
+  form?: string;
   units: number;
   minimumTemperature?: number;
   maximumTemperature: number;
@@ -19,6 +19,9 @@ export type ProductDetails = {
   type?: string;
   grind?: string;
   purpose?: string;
+  taste?: string;
+  nutKind?: string;
+  processing?: string;
 };
 
 export const PAPRIKA_DETAILS = {
@@ -228,6 +231,25 @@ export const PEPPERCORN_DETAILS = {
 };
 
 export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
+  "nuts-1": {
+    slug: "nuts-1",
+    descriptionTitle: "Арахис жареный — насыщенный ореховый вкус и приятный хруст.",
+    description: "Жареный арахис обладает выразительным ореховым вкусом, тёплым ароматом и хрустящей текстурой. Его удобно подавать как самостоятельный перекус, добавлять в салаты и завтраки, использовать в выпечке и десертах. Целые орешки подходят для подачи, а измельчённые — для посыпки и начинок.",
+    storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+    composition: "арахис",
+    weights: [200],
+    defaultWeight: 200,
+    type: "Орехи",
+    taste: "Арахис",
+    nutKind: "Арахис",
+    processing: "Жареные",
+    units: 1,
+    maximumTemperature: 25,
+    maximumHumidity: 75,
+    nutrition: { protein: 28, fat: 48, carbohydrate: 11, kcal: 585 },
+    hashtags: "#еда #продукты #продуктыпитания #продукты_питания #орех #орехи #арахис #арахис_жареный #орешки #орехи_в_банке #орехи_жареные #пп #пп_продукты #диетическаяеда #полезные #снеки #полезный_перекус #перекус #орехи_в_упаковке #орехи_арахис #жареный_арахис #арахис_без_соли #арахис_без_добавок #арахисжареный",
+    usage: ["Подавайте как самостоятельный перекус или добавляйте в салаты и завтраки.", "Используйте целые или измельчённые орешки для выпечки, десертов, посыпки и начинок."],
+  },
   "spices-22": {
     slug: "spices-22",
     descriptionTitle: "Прованские травы — ароматный букет для любимых блюд.",
