@@ -88,7 +88,9 @@ type ProductImageSource = { slug: string; category: { image: string } };
 
 export function getProductGallery(product: ProductImageSource): [string, ...string[]] {
   const base = PRODUCT_GALLERIES[product.slug] ?? [product.category.image, packaging, jar];
-  return base.includes(STORAGE_PHOTO) ? base : ([...base, STORAGE_PHOTO] as [string, ...string[]]);
+  const hasStorageSlide =
+    base.includes(STORAGE_PHOTO) || base.some((src) => LIGHT_STORAGE_SLIDES.has(src));
+  return hasStorageSlide ? base : ([...base, STORAGE_PHOTO] as [string, ...string[]]);
 }
 
 export function getProductPreview(product: ProductImageSource): string {
