@@ -27,6 +27,10 @@ import gingerProduct from "@/assets/ginger-product.jpg";
 import gingerSpice from "@/assets/ginger-spice.jpg";
 import gingerGranules from "@/assets/ginger-granules.jpg";
 import gingerPackaging from "@/assets/ginger-packaging.jpg";
+import hmeliProduct from "@/assets/hmeli-product.jpg";
+import hmeliSpice from "@/assets/hmeli-spice.jpg";
+import hmeliGranules from "@/assets/hmeli-granules.jpg";
+import hmeliPackaging from "@/assets/hmeli-packaging.jpg";
 
 const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
   "spices-5": [garlicProduct, garlicUsage, garlicGranules, garlicPackaging],
@@ -36,6 +40,7 @@ const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
   "spices-4": [onionProduct, onionWeight, onionPackaging],
   "spices-10": [seasoningProduct, seasoningSpice, seasoningPackaging, seasoningWeight],
   "spices-6": [gingerProduct, gingerSpice, gingerGranules, gingerPackaging],
+  "spices-7": [hmeliProduct, hmeliSpice, hmeliGranules, hmeliPackaging],
 };
 
 type ProductImageSource = { slug: string; category: { image: string } };

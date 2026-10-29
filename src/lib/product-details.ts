@@ -122,3 +122,14 @@ export const HMELI_DETAILS = {
   nutrition: { protein: 3.3, fat: 2.2, carbohydrate: 16.6, kcal: 99 },
   hashtags: "#еда #специи #специи_и_приправы #продукты #приправа #приправы #хмели_сунели #хмели_сунели_приправа #хмелисунели #хмели_сунели_приправа_грузия #приправа_для_мяса #смесь #приправа_для_супа #приправа_без_соли #без_соли #приправа_хмели_сунели #грузинская_приправа #грузинская_кухня #для_кулинарии #грузинские_специи #специи_в_баночках #приправы_в_баночках #приправа_натуральная",
 };
+
+export const PRODUCT_DETAILS = {
+  [PAPRIKA_DETAILS.slug]: PAPRIKA_DETAILS,
+  [TURMERIC_DETAILS.slug]: TURMERIC_DETAILS,
+  [PEPPER_DETAILS.slug]: PEPPER_DETAILS,
+  [ONION_DETAILS.slug]: ONION_DETAILS,
+  [SEASONING_DETAILS.slug]: SEASONING_DETAILS,
+  [GARLIC_DETAILS.slug]: GARLIC_DETAILS,
+  [GINGER_DETAILS.slug]: GINGER_DETAILS,
+  [HMELI_DETAILS.slug]: HMELI_DETAILS,
+};
