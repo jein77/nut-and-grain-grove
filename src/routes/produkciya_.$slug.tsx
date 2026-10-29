@@ -53,7 +53,9 @@ function ProductPage() {
   const gallery = getProductGallery(p);
   const specs: [string, string][] = [
     ...(details ? [
-      ["Тип", slug === PEPPER_DETAILS.slug || slug === SEASONING_DETAILS.slug || slug === HMELI_DETAILS.slug ? "Смесь приправ, специй и трав" : "Моно приправы, специи и травы"],
+      ["Тип", details.type ?? (slug === PEPPER_DETAILS.slug || slug === SEASONING_DETAILS.slug || slug === HMELI_DETAILS.slug ? "Смесь приправ, специй и трав" : "Моно приправы, специи и травы")],
+      ...(details.grind ? [["Помол соль, специи", details.grind]] : []),
+      ...(details.purpose ? [["Назначение приправы", details.purpose]] : []),
       ["Специи и пряности", p.title],
       ["Форма выпуска специи и пряности", details.form],
       ["Единиц в одном товаре", String(details.units)],

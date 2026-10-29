@@ -50,6 +50,12 @@ import cuminUsage from "@/assets/cumin-usage-dark.jpg";
 import peppercornProduct from "@/assets/peppercorn-product.jpg";
 import peppercornSpice from "@/assets/peppercorn-spice.jpg";
 import peppercornWeight from "@/assets/peppercorn-weight.jpg";
+import fivePeppersProduct from "@/assets/five-peppers-product.jpg";
+import fivePeppersSpice from "@/assets/five-peppers-spice.jpg";
+import fivePeppersWeight from "@/assets/five-peppers-weight.jpg";
+import carrotProduct from "@/assets/carrot-product.jpg";
+import carrotSpice from "@/assets/carrot-spice.jpg";
+import carrotWeight from "@/assets/carrot-weight.jpg";
 
 const STORAGE_PHOTO = storageInfo.url;
 const LIGHT_STORAGE_PHOTO = storageLightInfo.url;
@@ -71,6 +77,8 @@ const LIGHT_STORAGE_SLIDES = new Set<string>([
 ]);
 
 const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
+  "spices-16": [fivePeppersProduct, fivePeppersSpice, fivePeppersWeight],
+  "spices-17": [carrotProduct, carrotSpice, carrotWeight],
   "spices-15": [peppercornProduct, peppercornSpice, peppercornWeight],
   "spices-14": [cuminProduct, cuminSpice, cuminUsage],
   "spices-13": [corianderProduct, corianderSpice, corianderUsage],
