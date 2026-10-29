@@ -3,7 +3,7 @@ import { useState } from "react";
 import { ArrowRight, Package } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { COMPANY, PRODUCTS, USAGE, getProduct } from "@/lib/site";
-import { TURMERIC_DETAILS, PEPPER_DETAILS, PRODUCT_DETAILS } from "@/lib/product-details";
+import { TURMERIC_DETAILS, PEPPER_DETAILS, ONION_DETAILS, PRODUCT_DETAILS } from "@/lib/product-details";
 import { getProductGallery } from "@/lib/product-images";
 
 export const Route = createFileRoute("/produkciya_/$slug")({
@@ -41,7 +41,10 @@ function ProductPage() {
   const { slug } = Route.useLoaderData();
   const p = getProduct(slug);
   const [active, setActive] = useState(0);
-  const [weight, setWeight] = useState(100);
+  const [weight, setWeight] = useState(() => {
+    const weights = PRODUCT_DETAILS[slug]?.weights;
+    return weights?.includes(100) ? 100 : weights?.includes(90) ? 90 : (weights?.[0] ?? 100);
+  });
   if (!p) return null;
   const c = p.category;
   const details = PRODUCT_DETAILS[slug];
@@ -143,7 +146,7 @@ function ProductPage() {
           </>}
           <h2 className="mt-8 text-2xl font-semibold">Как использовать</h2>
           <ul className="mt-4 list-disc space-y-2 pl-5 text-sm">
-            {(slug === TURMERIC_DETAILS.slug ? ["Добавляйте в начале приготовления вместе с другими специями.", "Сочетайте с кориандром, кумином, имбирем, чесноком, паприкой и черным перцем.", "Подходит для плова и риса, супов и карри."] : slug === PEPPER_DETAILS.slug ? ["Мелите непосредственно перед подачей — свежемолотый перец раскрывается ярче всего.", "Подходит для супов, гарниров, салатов, мясных блюд, курицы, риса, макарон и пиццы."] : details ? ["Добавляйте ближе к концу обжаривания или вместе с небольшим количеством масла.", "Сочетайте с чесноком, черным перцем, кориандром, тимьяном, розмарином и кумином."] : USAGE[c.id] ?? []).map((u) => <li key={u}>{u}</li>)}
+            {(slug === TURMERIC_DETAILS.slug ? ["Добавляйте в начале приготовления вместе с другими специями.", "Сочетайте с кориандром, кумином, имбирем, чесноком, паприкой и черным перцем.", "Подходит для плова и риса, супов и карри."] : slug === PEPPER_DETAILS.slug ? ["Мелите непосредственно перед подачей — свежемолотый перец раскрывается ярче всего.", "Подходит для супов, гарниров, салатов, мясных блюд, курицы, риса, макарон и пиццы."] : slug === ONION_DETAILS.slug ? ["Добавляйте непосредственно перед подачей — так лук дольше сохраняет хрустящую текстуру.", "Подходит для супов, салатов, гарниров и хот-догов.", "Сочетайте с сыром, свежими овощами, мясом, грибами, картофелем и соусами."] : details ? ["Добавляйте ближе к концу обжаривания или вместе с небольшим количеством масла.", "Сочетайте с чесноком, черным перцем, кориандром, тимьяном, розмарином и кумином."] : USAGE[c.id] ?? []).map((u) => <li key={u}>{u}</li>)}
           </ul>
         </section>
       </div>

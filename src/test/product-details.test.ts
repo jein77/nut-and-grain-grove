@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PAPRIKA_DETAILS, TURMERIC_DETAILS, PEPPER_DETAILS, PRODUCT_DETAILS } from "@/lib/product-details";
+import { PAPRIKA_DETAILS, TURMERIC_DETAILS, PEPPER_DETAILS, ONION_DETAILS, PRODUCT_DETAILS } from "@/lib/product-details";
 
 describe("Paprika document specifications", () => {
   it("offers the six supplied weights", () => {
@@ -47,5 +47,25 @@ describe("Pepper mix document specifications", () => {
   it("has a maximum humidity of 75 percent", () => { expect(PEPPER_DETAILS.maximumHumidity).toBe(75); });
   it("is registered under its own slug", () => {
     expect(PRODUCT_DETAILS["spices-3"]).toBe(PEPPER_DETAILS);
+  });
+});
+
+describe("Fried onion document specifications", () => {
+  it("offers the supplied weights without 1000, 2000 and 3000", () => {
+    expect(ONION_DETAILS.weights).toEqual([60, 90, 120, 150, 240, 300, 360, 400, 800, 1600, 2400]);
+  });
+  it("contains the onion composition", () => {
+    expect(ONION_DETAILS.composition).toBe("лук репчатый; масло растительное; пшеничная мука; соль");
+  });
+  it("is crushed", () => { expect(ONION_DETAILS.form).toBe("Измельченный"); });
+  it("contains one unit", () => { expect(ONION_DETAILS.units).toBe(1); });
+  it("has the supplied nutrition per 100 grams", () => {
+    expect(ONION_DETAILS.nutrition).toEqual({ protein: 6, fat: 43, carbohydrate: 41, kcal: 576 });
+  });
+  it("has a minimum storage temperature of 5 degrees", () => { expect(ONION_DETAILS.minimumTemperature).toBe(5); });
+  it("has a maximum storage temperature of 25 degrees", () => { expect(ONION_DETAILS.maximumTemperature).toBe(25); });
+  it("has a maximum humidity of 75 percent", () => { expect(ONION_DETAILS.maximumHumidity).toBe(75); });
+  it("is registered under its own slug", () => {
+    expect(PRODUCT_DETAILS["spices-4"]).toBe(ONION_DETAILS);
   });
 });
