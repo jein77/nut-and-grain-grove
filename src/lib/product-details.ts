@@ -1,3 +1,22 @@
+export type ProductNutrition = { protein: number; fat: number; carbohydrate: number; kcal: number };
+
+export type ProductDetails = {
+  slug: string;
+  descriptionTitle: string;
+  description: string;
+  storage: string;
+  composition: string;
+  weights: number[];
+  defaultWeight?: number;
+  form: string;
+  units: number;
+  minimumTemperature?: number;
+  maximumTemperature: number;
+  maximumHumidity: number;
+  nutrition?: ProductNutrition;
+  hashtags: string;
+};
+
 export const PAPRIKA_DETAILS = {
   slug: "spices-1",
   descriptionTitle: "Паприка копченая — насыщенная специя с ароматом натурального копчения.",
