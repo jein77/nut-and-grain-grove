@@ -8,7 +8,16 @@ import jar from "@/assets/jar-1000.png";
 import paprikaProduct from "@/assets/paprika-product.jpg";
 import paprikaSpice from "@/assets/paprika-spice.jpg";
 import paprikaPackaging from "@/assets/paprika-packaging.jpg";
-import { PAPRIKA_DETAILS } from "@/lib/product-details";
+import turmericProduct from "@/assets/turmeric-product.jpg";
+import turmericSpice from "@/assets/turmeric-spice.jpg";
+import turmericPackaging from "@/assets/turmeric-packaging.jpg";
+import turmericWeight from "@/assets/turmeric-weight.jpg";
+import { PAPRIKA_DETAILS, TURMERIC_DETAILS, PRODUCT_DETAILS } from "@/lib/product-details";
+
+const PRODUCT_GALLERIES: Record<string, string[]> = {
+  [PAPRIKA_DETAILS.slug]: [paprikaProduct, paprikaSpice, paprikaPackaging],
+  [TURMERIC_DETAILS.slug]: [turmericProduct, turmericSpice, turmericPackaging, turmericWeight],
+};
 
 export const Route = createFileRoute("/produkciya_/$slug")({
   loader: ({ params }) => {
@@ -19,7 +28,8 @@ export const Route = createFileRoute("/produkciya_/$slug")({
   head: ({ loaderData }) => {
     const p = loaderData ? getProduct(loaderData.slug) : undefined;
     const t = p ? `${p.title} в прозрачной банке оптом — Органик Опт` : "Товар — Органик Опт";
-    const d = p?.slug === PAPRIKA_DETAILS.slug ? "Паприка красная копченая молотая: состав, хранение, пищевая ценность и граммовки от 100 до 3000 г. Органик Опт." : p ? `${p.title} (${p.category.title}) в ПЭТ-банках Easy-Open оптом. Склад в Боголюбово.` : "Карточка товара Органик Опт";
+    const details = p ? PRODUCT_DETAILS[p.slug] : undefined;
+    const d = p && details ? `${p.title} молотая: состав, хранение, пищевая ценность и граммовки от ${details.weights[0]} до ${details.weights.at(-1)} г. Органик Опт.` : p ? `${p.title} (${p.category.title}) в ПЭТ-банках Easy-Open оптом. Склад в Боголюбово.` : "Карточка товара Органик Опт";
     return {
       meta: [
         { title: t },
@@ -47,15 +57,16 @@ function ProductPage() {
   const [weight, setWeight] = useState(100);
   if (!p) return null;
   const c = p.category;
-  const details = slug === PAPRIKA_DETAILS.slug ? PAPRIKA_DETAILS : undefined;
-  const gallery = details ? [paprikaProduct, paprikaSpice, paprikaPackaging] : [c.image, packaging, jar];
+  const details = PRODUCT_DETAILS[slug];
+  const gallery = PRODUCT_GALLERIES[slug] ?? [c.image, packaging, jar];
   const specs: [string, string][] = [
     ...(details ? [
       ["Тип", "Моно приправы, специи и травы"],
+      ["Специи и пряности", p.title],
       ["Форма выпуска специи и пряности", details.form],
       ["Единиц в одном товаре", String(details.units)],
       ["Вес товара, г", String(weight)],
-      ["Минимальная температура", `${details.minimumTemperature}°C`],
+      ...("minimumTemperature" in details ? [["Минимальная температура", `${details.minimumTemperature}°C`]] : []),
     ] as [string, string][] : []),
     ["Упаковка", "прозрачная ПЭТ-банка, Easy-Open"],
     ["Объём банок", "225–1550 мл"],
@@ -99,7 +110,7 @@ function ProductPage() {
               </div>
               <div className="mt-6 border-t pt-5">
                 <h2 className="text-sm font-semibold">Пищевая ценность продукта на 100 г</h2>
-                <dl className="mt-4 flex gap-8">
+                <dl className="mt-4 flex flex-wrap gap-8">
                   {[[details.nutrition.protein, "белки, г"], [details.nutrition.fat, "жиры, г"], [details.nutrition.carbohydrate, "углеводы, г"], [details.nutrition.kcal, "ккал"]].map(([value, label]) => <div key={label}><dd className="text-2xl font-semibold">{value}</dd><dt className="mt-1 text-xs text-muted-foreground">{label}</dt></div>)}
                 </dl>
               </div>
@@ -145,7 +156,7 @@ function ProductPage() {
           </>}
           <h2 className="mt-8 text-2xl font-semibold">Как использовать</h2>
           <ul className="mt-4 list-disc space-y-2 pl-5 text-sm">
-            {(details ? ["Добавляйте ближе к концу обжаривания или вместе с небольшим количеством масла.", "Сочетайте с чесноком, черным перцем, кориандром, тимьяном, розмарином и кумином."] : USAGE[c.id] ?? []).map((u) => <li key={u}>{u}</li>)}
+            {(slug === TURMERIC_DETAILS.slug ? ["Добавляйте в начале приготовления вместе с другими специями.", "Сочетайте с кориандром, кумином, имбирем, чесноком, паприкой и черным перцем.", "Подходит для плова и риса, супов и карри."] : details ? ["Добавляйте ближе к концу обжаривания или вместе с небольшим количеством масла.", "Сочетайте с чесноком, черным перцем, кориандром, тимьяном, розмарином и кумином."] : USAGE[c.id] ?? []).map((u) => <li key={u}>{u}</li>)}
           </ul>
         </section>
       </div>
