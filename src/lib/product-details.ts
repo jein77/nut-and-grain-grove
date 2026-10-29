@@ -107,15 +107,6 @@ export const GINGER_DETAILS = {
   hashtags: "#еда #для_похудения #специи #специи_и_приправы #продукты #имбирь #специи_для_кофе #имбирь_сушеный #имбирь_молотый #имбирь_натуральный #имбирь_сушеный_молотый #имбирьсушенный #корень_имбиря #специи_для_чая #молотый_имбирь #имбирь_для_похудения #имби",
 };
 
-export const PRODUCT_DETAILS = {
-  [PAPRIKA_DETAILS.slug]: PAPRIKA_DETAILS,
-  [TURMERIC_DETAILS.slug]: TURMERIC_DETAILS,
-  [PEPPER_DETAILS.slug]: PEPPER_DETAILS,
-  [ONION_DETAILS.slug]: ONION_DETAILS,
-  [SEASONING_DETAILS.slug]: SEASONING_DETAILS,
-  [GARLIC_DETAILS.slug]: GARLIC_DETAILS,
-  [GINGER_DETAILS.slug]: GINGER_DETAILS,
-};
 
 export const HMELI_DETAILS = {
   slug: "spices-7",
