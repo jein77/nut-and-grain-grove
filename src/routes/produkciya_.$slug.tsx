@@ -3,7 +3,7 @@ import { useState } from "react";
 import { ArrowRight, Package } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { COMPANY, PRODUCTS, USAGE, getProduct } from "@/lib/site";
-import { TURMERIC_DETAILS, PRODUCT_DETAILS } from "@/lib/product-details";
+import { TURMERIC_DETAILS, PEPPER_DETAILS, PRODUCT_DETAILS } from "@/lib/product-details";
 import { getProductGallery } from "@/lib/product-images";
 
 export const Route = createFileRoute("/produkciya_/$slug")({
