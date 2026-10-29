@@ -25,7 +25,7 @@ export function SearchBox({ placeholder = "Поиск по сайту", onSelect
             <p className="px-4 py-3 text-sm text-muted-foreground">Ничего не найдено</p>
           ) : (
             results.map((r, i) => (
-              <Link key={i} to={r.to} hash={r.hash} hashScrollIntoView={r.hash ? false : undefined} onClick={() => { setQ(""); setOpen(false); onSelect?.(); }} className="block px-4 py-2.5 hover:bg-accent">
+              <Link key={i} to={r.to} {...(r.hash ? { hash: r.hash, hashScrollIntoView: false } : {})} onClick={() => { setQ(""); setOpen(false); onSelect?.(); }} className="block px-4 py-2.5 hover:bg-accent">
                 <span className="block text-sm font-semibold">{r.title}</span>
                 <span className="block truncate text-xs text-muted-foreground">{r.hint}</span>
               </Link>

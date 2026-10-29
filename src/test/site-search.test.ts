@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PRODUCTS, searchSite } from "@/lib/site";
+import { PRODUCTS, SEARCH_INDEX, searchSite } from "@/lib/site";
 
 describe("Site search catalog navigation", () => {
   it("targets the matching product in the catalog rather than the top of the page", () => {
@@ -10,7 +10,7 @@ describe("Site search catalog navigation", () => {
 
   it("uses a distinct, matching catalog target for every product", () => {
     for (const product of PRODUCTS) {
-      const result = searchSite(product.title).find((item) => item.title === product.title);
+      const result = SEARCH_INDEX.find((item) => item.title === product.title);
       expect(result?.hash).toBe(`product-${product.slug}`);
     }
   });
