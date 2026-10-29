@@ -23,6 +23,10 @@ import garlicProduct from "@/assets/garlic-product.jpg";
 import garlicUsage from "@/assets/garlic-usage.jpg";
 import garlicGranules from "@/assets/garlic-granules.jpg";
 import garlicPackaging from "@/assets/garlic-packaging.jpg";
+import gingerProduct from "@/assets/ginger-product.jpg";
+import gingerSpice from "@/assets/ginger-spice.jpg";
+import gingerGranules from "@/assets/ginger-granules.jpg";
+import gingerPackaging from "@/assets/ginger-packaging.jpg";
 
 const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
   "spices-5": [garlicProduct, garlicUsage, garlicGranules, garlicPackaging],
@@ -31,6 +35,7 @@ const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
   "spices-3": [pepperProduct, pepperSpice, pepperPackaging, pepperWeight],
   "spices-4": [onionProduct, onionWeight, onionPackaging],
   "spices-10": [seasoningProduct, seasoningSpice, seasoningPackaging, seasoningWeight],
+  "spices-6": [gingerProduct, gingerSpice, gingerGranules, gingerPackaging],
 };
 
 type ProductImageSource = { slug: string; category: { image: string } };

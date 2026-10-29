@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PAPRIKA_DETAILS, TURMERIC_DETAILS, PEPPER_DETAILS, ONION_DETAILS, SEASONING_DETAILS, GARLIC_DETAILS, PRODUCT_DETAILS } from "@/lib/product-details";
+import { PAPRIKA_DETAILS, TURMERIC_DETAILS, PEPPER_DETAILS, ONION_DETAILS, SEASONING_DETAILS, GARLIC_DETAILS, GINGER_DETAILS, PRODUCT_DETAILS } from "@/lib/product-details";
 
 describe("Paprika document specifications", () => {
   it("offers the six supplied weights", () => {
@@ -99,4 +99,16 @@ describe("Garlic document specifications", () => {
   it("has maximum storage temperature 25 degrees", () => { expect(GARLIC_DETAILS.maximumTemperature).toBe(25); });
   it("has maximum humidity 75 percent", () => { expect(GARLIC_DETAILS.maximumHumidity).toBe(75); });
   it("is registered independently", () => { expect(PRODUCT_DETAILS["spices-5"]).toBe(GARLIC_DETAILS); });
+});
+
+describe("Ginger document specifications", () => {
+  it("offers weights up to 600 grams without the large packs", () => { expect(GINGER_DETAILS.weights).toEqual([100, 150, 200, 250, 400, 450, 600]); });
+  it("defaults to 200 grams", () => { expect(GINGER_DETAILS.defaultWeight).toBe(200); });
+  it("contains only ground ginger root", () => { expect(GINGER_DETAILS.composition).toBe("корень имбиря молотый"); });
+  it("is ground", () => { expect(GINGER_DETAILS.form).toBe("Молотый"); });
+  it("contains one unit", () => { expect(GINGER_DETAILS.units).toBe(1); });
+  it("has the supplied nutrition per 100 grams", () => { expect(GINGER_DETAILS.nutrition).toEqual({ protein: 9, fat: 4.2, carbohydrate: 57.5, kcal: 304 }); });
+  it("has maximum storage temperature 25 degrees", () => { expect(GINGER_DETAILS.maximumTemperature).toBe(25); });
+  it("has maximum humidity 75 percent", () => { expect(GINGER_DETAILS.maximumHumidity).toBe(75); });
+  it("is registered independently", () => { expect(PRODUCT_DETAILS["spices-6"]).toBe(GINGER_DETAILS); });
 });
