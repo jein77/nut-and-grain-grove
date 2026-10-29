@@ -40,7 +40,7 @@ import mustardProduct from "@/assets/mustard-product.jpg";
 import mustardSpice from "@/assets/mustard-spice.jpg";
 import mustardWeight from "@/assets/mustard-weight.jpg";
 import mustardPackaging from "@/assets/mustard-packaging.jpg";
-import corianderProduct from "@/assets/coriander-product-dark-v2.jpg";
+import corianderProduct from "@/assets/coriander-main.jpg";
 import corianderSpice from "@/assets/coriander-spice-dark.jpg";
 import corianderUsage from "@/assets/coriander-usage-dark.jpg";
 import cuminProduct from "@/assets/cumin-main.jpg";
