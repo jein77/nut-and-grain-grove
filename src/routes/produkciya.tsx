@@ -41,7 +41,7 @@ function Page() {
             <Link to="/produkciya/$slug" params={{ slug }} className="group block overflow-hidden rounded-2xl bg-cream">
               <img src={getProductPreview({ slug, category: c })} alt={i} loading="lazy" width={816} height={816} className="aspect-[3/4] w-full object-cover transition duration-500 group-hover:scale-105" />
             </Link>
-            <span className="mt-3 line-clamp-2 min-h-[2.75rem] leading-snug">{i} в прозрачной банке</span>
+            <span className="mt-3 line-clamp-2 min-h-[2.75rem] leading-snug">{i}</span>
             <Link to="/produkciya/$slug" params={{ slug }} className="mt-3 inline-flex w-full items-center justify-center gap-1 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition hover:opacity-90">
               Подробнее <ArrowRight className="h-3.5 w-3.5" />
             </Link>

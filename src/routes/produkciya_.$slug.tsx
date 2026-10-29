@@ -14,7 +14,7 @@ export const Route = createFileRoute("/produkciya_/$slug")({
   },
   head: ({ loaderData }) => {
     const p = loaderData ? getProduct(loaderData.slug) : undefined;
-    const t = p ? `${p.title} в прозрачной банке оптом — Органик Опт` : "Товар — Органик Опт";
+    const t = p ? `${p.title} оптом — Органик Опт` : "Товар — Органик Опт";
     const details = p ? PRODUCT_DETAILS[p.slug] : undefined;
     const d = p && details ? `${p.title} молотая: состав, хранение, пищевая ценность и граммовки от ${details.weights[0]} до ${details.weights.at(-1)} г. Органик Опт.` : p ? `${p.title} (${p.category.title}) в ПЭТ-банках Easy-Open оптом. Склад в Боголюбово.` : "Карточка товара Органик Опт";
     return {
@@ -87,7 +87,7 @@ function ProductPage() {
 
         <div>
           <p className="text-sm text-muted-foreground">{c.title}</p>
-          <h1 className="mt-2 text-3xl font-semibold leading-tight md:text-4xl">{p.title} в прозрачной банке</h1>
+          <h1 className="mt-2 text-3xl font-semibold leading-tight md:text-4xl">{p.title}</h1>
           <p className="mt-5 border-l-2 border-primary pl-4 text-lg italic text-muted-foreground">{details?.descriptionTitle ?? c.text}</p>
           {details && (
             <div className="mt-6">
