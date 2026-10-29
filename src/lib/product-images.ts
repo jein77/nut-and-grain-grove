@@ -51,6 +51,24 @@ import cuminPackaging from "@/assets/cumin-packaging.jpg";
 
 const STORAGE_PHOTO = storageInfo.url;
 
+// Слайд «Удобно хранить» в светлом стиле самого товара. Если он уже есть в
+// галерее, тёмную версию той же инфографики не добавляем — в карточке остаётся
+// одна такая фотография.
+const LIGHT_STORAGE_SLIDES = new Set<string>([
+  paprikaPackaging,
+  turmericPackaging,
+  pepperPackaging,
+  onionPackaging,
+  seasoningPackaging,
+  garlicPackaging,
+  gingerPackaging,
+  hmeliPackaging,
+  clovePackaging,
+  mustardPackaging,
+  corianderPackaging,
+  cuminPackaging,
+]);
+
 const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
   "spices-14": [cuminProduct, cuminSpice, cuminUsage, cuminPackaging],
   "spices-13": [corianderProduct, corianderSpice, corianderUsage, corianderPackaging],
