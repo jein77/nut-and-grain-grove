@@ -43,7 +43,7 @@ function ProductPage() {
   const [active, setActive] = useState(0);
   const [weight, setWeight] = useState(() => {
     const weights = PRODUCT_DETAILS[slug]?.weights;
-    return weights?.includes(100) ? 100 : (weights?.[0] ?? 100);
+    return weights?.includes(100) ? 100 : weights?.includes(90) ? 90 : (weights?.[0] ?? 100);
   });
   if (!p) return null;
   const c = p.category;
