@@ -15,6 +15,7 @@ export type ProductDetails = {
   maximumHumidity: number;
   nutrition?: ProductNutrition;
   hashtags: string;
+  usage?: string[];
 };
 
 export const PAPRIKA_DETAILS = {
@@ -205,7 +206,26 @@ export const CUMIN_DETAILS = {
   hashtags: "#еда #специи #специи_и_приправы #приправа #продукты #тмин #тмин_семена #тмин_приправа #тмин_цельный #семена_тмина #тмин_для_выпечки #тмин_для_супа #тмин_для_маринада #пряности #специи_в_баночках #приправы_в_баночках #тмин_натуральный #тмин_для_мяса #специи_в_банках #тмин_зерно",
 };
 
+export const PEPPERCORN_DETAILS = {
+  slug: "spices-15",
+  descriptionTitle: "Перец чёрный горошек — пряный аромат и выразительная острота.",
+  description: "Чёрный перец горошком — универсальная пряность с насыщенным ароматом и пикантной остротой. Целые горошины добавляют в супы, маринады и домашнюю засолку, мясные блюда и блюда из птицы. Для более яркого вкуса перец можно измельчить в мельнице непосредственно перед приготовлением или подачей.",
+  storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+  composition: "перец черный горошек",
+  weights: [80, 100, 150, 200, 350, 500],
+  defaultWeight: 170,
+  form: "Цельный",
+  units: 1,
+  minimumTemperature: 5,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  nutrition: { protein: 11, fat: 3.3, carbohydrate: 38.3, kcal: 227 },
+  hashtags: "#еда #приправы #приправы_и_специи #специи #специи_и_приправы #перец #приправа #перец_горошек #перец_горошком #черный_перец #черный_перец_горошком #перец_острый #перец_черный #специи_в_банках #перец_черный_горошек #перец_для_мельницы #перец_в_банке",
+  usage: ["Добавляйте целые горошины в супы, маринады и при засолке.", "Подходит для мясных блюд и блюд из птицы.", "Измельчайте в мельнице перед приготовлением или подачей для более яркого аромата."],
+};
+
 export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
+  [PEPPERCORN_DETAILS.slug]: PEPPERCORN_DETAILS,
   [CORIANDER_DETAILS.slug]: CORIANDER_DETAILS,
   [MUSTARD_DETAILS.slug]: MUSTARD_DETAILS,
   [CLOVE_DETAILS.slug]: CLOVE_DETAILS,
