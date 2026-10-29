@@ -5,6 +5,10 @@ import { Button } from "@/components/ui/button";
 import { COMPANY, PRODUCTS, USAGE, getProduct } from "@/lib/site";
 import packaging from "@/assets/packaging-easyopen.jpg";
 import jar from "@/assets/jar-1000.png";
+import paprikaProduct from "@/assets/paprika-product.jpg";
+import paprikaSpice from "@/assets/paprika-spice.jpg";
+import paprikaPackaging from "@/assets/paprika-packaging.jpg";
+import { PAPRIKA_DETAILS } from "@/lib/product-details";
 
 export const Route = createFileRoute("/produkciya_/$slug")({
   loader: ({ params }) => {
@@ -15,7 +19,7 @@ export const Route = createFileRoute("/produkciya_/$slug")({
   head: ({ loaderData }) => {
     const p = loaderData ? getProduct(loaderData.slug) : undefined;
     const t = p ? `${p.title} в прозрачной банке оптом — Органик Опт` : "Товар — Органик Опт";
-    const d = p ? `${p.title} (${p.category.title}) в ПЭТ-банках Easy-Open оптом. Склад в Боголюбово.` : "Карточка товара Органик Опт";
+    const d = p?.slug === PAPRIKA_DETAILS.slug ? "Паприка красная копченая молотая: состав, хранение, пищевая ценность и граммовки от 100 до 3000 г. Органик Опт." : p ? `${p.title} (${p.category.title}) в ПЭТ-банках Easy-Open оптом. Склад в Боголюбово.` : "Карточка товара Органик Опт";
     return {
       meta: [
         { title: t },
@@ -38,11 +42,21 @@ export const Route = createFileRoute("/produkciya_/$slug")({
 
 function ProductPage() {
   const { slug } = Route.useLoaderData();
-  const p = getProduct(slug)!;
-  const c = p.category;
-  const gallery = [c.image, packaging, jar];
+  const p = getProduct(slug);
   const [active, setActive] = useState(0);
+  const [weight, setWeight] = useState(100);
+  if (!p) return null;
+  const c = p.category;
+  const details = slug === PAPRIKA_DETAILS.slug ? PAPRIKA_DETAILS : undefined;
+  const gallery = details ? [paprikaProduct, paprikaSpice, paprikaPackaging] : [c.image, packaging, jar];
   const specs: [string, string][] = [
+    ...(details ? [
+      ["Тип", "Моно приправы, специи и травы"],
+      ["Форма выпуска специи и пряности", details.form],
+      ["Единиц в одном товаре", String(details.units)],
+      ["Вес товара, г", String(weight)],
+      ["Минимальная температура", `${details.minimumTemperature}°C`],
+    ] as [string, string][] : []),
     ["Упаковка", "прозрачная ПЭТ-банка, Easy-Open"],
     ["Объём банок", "225–1550 мл"],
     ["Страна производства", "Россия"],
@@ -59,24 +73,38 @@ function ProductPage() {
       </nav>
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-        <div className="grid grid-cols-[88px_1fr] gap-3 md:grid-cols-[110px_1fr]">
+        <div className="grid items-start grid-cols-[56px_minmax(0,1fr)] gap-2 md:grid-cols-[88px_minmax(0,1fr)] md:gap-3">
           <div className="flex flex-col gap-3">
             {gallery.map((src, i) => (
-              <button key={i} type="button" onClick={() => setActive(i)} aria-label={`Фото ${i + 1}`}
-                className={`overflow-hidden rounded-2xl border-2 bg-card ${i === active ? "border-primary" : "border-transparent"}`}>
+              <Button key={i} type="button" variant="ghost" onClick={() => setActive(i)} aria-label={`Фото ${i + 1}`} aria-pressed={i === active}
+                className={`h-auto overflow-hidden rounded-2xl border-2 bg-card p-0 ${i === active ? "border-primary" : "border-transparent"}`}>
                 <img src={src} alt="" className="aspect-[3/4] w-full object-cover" />
-              </button>
+              </Button>
             ))}
           </div>
           <div className="overflow-hidden rounded-2xl bg-cream">
-            <img src={gallery[active]} alt={p.title} className="aspect-[3/4] h-full w-full object-cover" />
+            <img src={gallery[active]} alt={p.title} className="aspect-[3/4] w-full object-contain" />
           </div>
         </div>
 
         <div>
           <p className="text-sm text-muted-foreground">{c.title}</p>
           <h1 className="mt-2 text-3xl font-semibold leading-tight md:text-4xl">{p.title} в прозрачной банке</h1>
-          <p className="mt-5 border-l-2 border-primary pl-4 text-lg italic text-muted-foreground">{c.text}</p>
+          <p className="mt-5 border-l-2 border-primary pl-4 text-lg italic text-muted-foreground">{details?.descriptionTitle ?? c.text}</p>
+          {details && (
+            <div className="mt-6">
+              <p className="text-sm font-semibold">Вес товара, г: <span className="text-primary">{weight}</span></p>
+              <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Вес товара, г">
+                {details.weights.map((value) => <Button key={value} size="sm" variant={weight === value ? "default" : "outline"} aria-pressed={weight === value} onClick={() => setWeight(value)}>{value}</Button>)}
+              </div>
+              <div className="mt-6 border-t pt-5">
+                <h2 className="text-sm font-semibold">Пищевая ценность продукта на 100 г</h2>
+                <dl className="mt-4 grid grid-cols-4 gap-2">
+                  {[[details.nutrition.protein, "белки, г"], [details.nutrition.fat, "жиры, г"], [details.nutrition.carbohydrate, "углеводы, г"], [details.nutrition.kcal, "ккал"]].map(([value, label]) => <div key={label}><dd className="text-2xl font-semibold">{value}</dd><dt className="mt-1 text-xs text-muted-foreground">{label}</dt></div>)}
+                </dl>
+              </div>
+            </div>
+          )}
           <div className="mt-6 flex flex-wrap gap-3">
             <Button asChild size="lg" className="rounded-full px-7"><Link to="/price">Узнать цену <ArrowRight /></Link></Button>
             <Button asChild size="lg" variant="outline" className="rounded-full px-7"><Link to="/stm">Под вашей маркой</Link></Button>
@@ -97,21 +125,27 @@ function ProductPage() {
           <dl className="mt-5 space-y-3 text-sm">
             {specs.map(([k, v]) => (
               <div key={k} className="flex items-end gap-2">
-                <dt className="shrink-0 text-muted-foreground">{k}</dt>
-                <span className="mb-1 flex-1 border-b border-dashed" />
-                <dd className="text-right">{v}</dd>
+                <dt className="max-w-[60%] text-muted-foreground">{k}</dt>
+                <span className="mb-1 min-w-2 flex-1 border-b border-dashed" />
+                <dd className="max-w-[55%] text-right">{v}</dd>
               </div>
             ))}
           </dl>
         </section>
         <section>
-          <h2 className="text-2xl font-semibold">Честно о товаре</h2>
+          <h2 className="text-2xl font-semibold">{details ? "Описание" : "Честно о товаре"}</h2>
           <p className="mt-5 rounded-2xl border-l-2 border-primary bg-cream p-5 text-sm leading-relaxed">
-            {p.title} — из раздела «{c.title}». {c.text} Упаковываем в прозрачные ПЭТ-банки с лёгким вскрытием Easy-Open: покупатель видит продукт на полке.
+            {details ? <><strong className="mb-3 block">{details.descriptionTitle}</strong>{details.description}<span hidden>{details.hashtags}</span></> : <>{p.title} — из раздела «{c.title}». {c.text} Упаковываем в прозрачные ПЭТ-банки с лёгким вскрытием Easy-Open: покупатель видит продукт на полке.</>}
           </p>
+          {details && <>
+            <h2 className="mt-8 text-2xl font-semibold">Состав</h2>
+            <p className="mt-4 text-sm leading-relaxed">{details.composition}</p>
+            <h2 className="mt-8 text-2xl font-semibold">Условия хранения</h2>
+            <p className="mt-4 text-sm leading-relaxed">{details.storage}</p>
+          </>}
           <h2 className="mt-8 text-2xl font-semibold">Как использовать</h2>
           <ul className="mt-4 list-disc space-y-2 pl-5 text-sm">
-            {(USAGE[c.id] ?? []).map((u) => <li key={u}>{u}</li>)}
+            {(details ? ["Добавляйте ближе к концу обжаривания или вместе с небольшим количеством масла.", "Сочетайте с чесноком, черным перцем, кориандром, тимьяном, розмарином и кумином."] : USAGE[c.id] ?? []).map((u) => <li key={u}>{u}</li>)}
           </ul>
         </section>
       </div>
