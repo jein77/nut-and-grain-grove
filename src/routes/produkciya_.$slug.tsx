@@ -3,7 +3,7 @@ import { useState } from "react";
 import { ArrowRight, Package } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { COMPANY, PRODUCTS, USAGE, getProduct } from "@/lib/site";
-import { TURMERIC_DETAILS, PRODUCT_DETAILS } from "@/lib/product-details";
+import { TURMERIC_DETAILS, PEPPER_DETAILS, PRODUCT_DETAILS } from "@/lib/product-details";
 import { getProductGallery } from "@/lib/product-images";
 
 export const Route = createFileRoute("/produkciya_/$slug")({
@@ -48,7 +48,7 @@ function ProductPage() {
   const gallery = getProductGallery(p);
   const specs: [string, string][] = [
     ...(details ? [
-      ["Тип", "Моно приправы, специи и травы"],
+      ["Тип", slug === PEPPER_DETAILS.slug ? "Смесь приправ, специй и трав" : "Моно приправы, специи и травы"],
       ["Специи и пряности", p.title],
       ["Форма выпуска специи и пряности", details.form],
       ["Единиц в одном товаре", String(details.units)],
@@ -143,7 +143,7 @@ function ProductPage() {
           </>}
           <h2 className="mt-8 text-2xl font-semibold">Как использовать</h2>
           <ul className="mt-4 list-disc space-y-2 pl-5 text-sm">
-            {(slug === TURMERIC_DETAILS.slug ? ["Добавляйте в начале приготовления вместе с другими специями.", "Сочетайте с кориандром, кумином, имбирем, чесноком, паприкой и черным перцем.", "Подходит для плова и риса, супов и карри."] : details ? ["Добавляйте ближе к концу обжаривания или вместе с небольшим количеством масла.", "Сочетайте с чесноком, черным перцем, кориандром, тимьяном, розмарином и кумином."] : USAGE[c.id] ?? []).map((u) => <li key={u}>{u}</li>)}
+            {(slug === TURMERIC_DETAILS.slug ? ["Добавляйте в начале приготовления вместе с другими специями.", "Сочетайте с кориандром, кумином, имбирем, чесноком, паприкой и черным перцем.", "Подходит для плова и риса, супов и карри."] : slug === PEPPER_DETAILS.slug ? ["Мелите непосредственно перед подачей — свежемолотый перец раскрывается ярче всего.", "Подходит для супов, гарниров, салатов, мясных блюд, курицы, риса, макарон и пиццы."] : details ? ["Добавляйте ближе к концу обжаривания или вместе с небольшим количеством масла.", "Сочетайте с чесноком, черным перцем, кориандром, тимьяном, розмарином и кумином."] : USAGE[c.id] ?? []).map((u) => <li key={u}>{u}</li>)}
           </ul>
         </section>
       </div>

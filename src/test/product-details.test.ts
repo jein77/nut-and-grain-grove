@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PAPRIKA_DETAILS, TURMERIC_DETAILS, PRODUCT_DETAILS } from "@/lib/product-details";
+import { PAPRIKA_DETAILS, TURMERIC_DETAILS, PEPPER_DETAILS, PRODUCT_DETAILS } from "@/lib/product-details";
 
 describe("Paprika document specifications", () => {
   it("offers the six supplied weights", () => {
@@ -28,5 +28,24 @@ describe("Turmeric document specifications", () => {
   it("keeps turmeric and paprika data separate", () => {
     expect(PRODUCT_DETAILS["spices-2"]).toBe(TURMERIC_DETAILS);
     expect(PRODUCT_DETAILS["spices-1"]).toBe(PAPRIKA_DETAILS);
+  });
+});
+
+describe("Pepper mix document specifications", () => {
+  it("offers weights up to 600 grams without 1000, 2000 and 3000", () => {
+    expect(PEPPER_DETAILS.weights).toEqual([100, 150, 200, 250, 400, 500, 600]);
+  });
+  it("contains the four peppers", () => {
+    expect(PEPPER_DETAILS.composition).toBe("перец черный, перец белый, перец зеленый, перец розовый");
+  });
+  it("is whole peppercorns", () => { expect(PEPPER_DETAILS.form).toBe("Цельный"); });
+  it("contains one unit", () => { expect(PEPPER_DETAILS.units).toBe(1); });
+  it("has the supplied nutrition per 100 grams", () => {
+    expect(PEPPER_DETAILS.nutrition).toEqual({ protein: 10, fat: 4, carbohydrate: 39, kcal: 232 });
+  });
+  it("has a maximum storage temperature of 25 degrees", () => { expect(PEPPER_DETAILS.maximumTemperature).toBe(25); });
+  it("has a maximum humidity of 75 percent", () => { expect(PEPPER_DETAILS.maximumHumidity).toBe(75); });
+  it("is registered under its own slug", () => {
+    expect(PRODUCT_DETAILS["spices-3"]).toBe(PEPPER_DETAILS);
   });
 });
