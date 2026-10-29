@@ -39,8 +39,13 @@ import mustardProduct from "@/assets/mustard-product.jpg";
 import mustardSpice from "@/assets/mustard-spice.jpg";
 import mustardWeight from "@/assets/mustard-weight.jpg";
 import mustardPackaging from "@/assets/mustard-packaging.jpg";
+import corianderProduct from "@/assets/coriander-product.jpg";
+import corianderSpice from "@/assets/coriander-spice.jpg";
+import corianderUsage from "@/assets/coriander-usage.jpg";
+import corianderPackaging from "@/assets/coriander-packaging.jpg";
 
 const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
+  "spices-13": [corianderProduct, corianderSpice, corianderUsage, corianderPackaging],
   "spices-12": [mustardProduct, mustardSpice, mustardWeight, mustardPackaging],
   "spices-11": [cloveProduct, cloveSpice, cloveWeight, clovePackaging],
   "spices-5": [garlicProduct, garlicUsage, garlicGranules, garlicPackaging],

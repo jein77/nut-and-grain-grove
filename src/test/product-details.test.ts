@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PAPRIKA_DETAILS, TURMERIC_DETAILS, PEPPER_DETAILS, ONION_DETAILS, SEASONING_DETAILS, GARLIC_DETAILS, GINGER_DETAILS, HMELI_DETAILS, CLOVE_DETAILS, MUSTARD_DETAILS, PRODUCT_DETAILS } from "@/lib/product-details";
+import { PAPRIKA_DETAILS, TURMERIC_DETAILS, PEPPER_DETAILS, ONION_DETAILS, SEASONING_DETAILS, GARLIC_DETAILS, GINGER_DETAILS, HMELI_DETAILS, CLOVE_DETAILS, MUSTARD_DETAILS, CORIANDER_DETAILS, PRODUCT_DETAILS } from "@/lib/product-details";
 
 describe("Paprika document specifications", () => {
   it("offers the six supplied weights", () => {
@@ -138,4 +138,15 @@ describe("Mustard seed document specifications", () => {
   it("is whole", () => { expect(MUSTARD_DETAILS.form).toBe("Цельный"); });
   it("has the supplied nutrition per 100 grams", () => { expect(MUSTARD_DETAILS.nutrition).toEqual({ protein: 25.8, fat: 30.8, carbohydrate: 23.4, kcal: 474 }); });
   it("is registered independently", () => { expect(PRODUCT_DETAILS["spices-12"]).toBe(MUSTARD_DETAILS); });
+});
+
+describe("Coriander document specifications", () => {
+  it("offers weights 80 to 500 grams", () => { expect(CORIANDER_DETAILS.weights).toEqual([80, 100, 150, 200, 350, 500]); });
+  it("defaults to 150 grams", () => { expect(CORIANDER_DETAILS.defaultWeight).toBe(150); });
+  it("contains only coriander", () => { expect(CORIANDER_DETAILS.composition).toBe("кориандр"); });
+  it("is whole", () => { expect(CORIANDER_DETAILS.form).toBe("Цельный"); });
+  it("has the supplied nutrition per 100 grams", () => { expect(CORIANDER_DETAILS.nutrition).toEqual({ protein: 12, fat: 18, carbohydrate: 13, kcal: 260 }); });
+  it("has maximum storage temperature 25 degrees", () => { expect(CORIANDER_DETAILS.maximumTemperature).toBe(25); });
+  it("has maximum humidity 75 percent", () => { expect(CORIANDER_DETAILS.maximumHumidity).toBe(75); });
+  it("is registered independently", () => { expect(PRODUCT_DETAILS["spices-13"]).toBe(CORIANDER_DETAILS); });
 });
