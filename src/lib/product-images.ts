@@ -46,7 +46,6 @@ import corianderUsage from "@/assets/coriander-usage.jpg";
 import cuminProduct from "@/assets/cumin-product.jpg";
 import cuminSpice from "@/assets/cumin-spice.jpg";
 import cuminUsage from "@/assets/cumin-usage.jpg";
-import cuminPackaging from "@/assets/cumin-packaging.jpg";
 
 const STORAGE_PHOTO = storageInfo.url;
 
@@ -64,11 +63,10 @@ const LIGHT_STORAGE_SLIDES = new Set<string>([
   hmeliPackaging,
   clovePackaging,
   mustardPackaging,
-  cuminPackaging,
 ]);
 
 const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
-  "spices-14": [cuminProduct, cuminSpice, cuminUsage, cuminPackaging],
+  "spices-14": [cuminProduct, cuminSpice, cuminUsage],
   "spices-13": [corianderProduct, corianderSpice, corianderUsage],
   "spices-12": [mustardProduct, mustardSpice, mustardWeight, mustardPackaging],
   "spices-11": [cloveProduct, cloveSpice, cloveWeight, clovePackaging],
@@ -85,7 +83,7 @@ const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
 type ProductImageSource = { slug: string; category: { image: string } };
 
 // Товары, у которых фото «Удобно хранить» в карточке быть не должно.
-const NO_STORAGE_SLUGS = new Set<string>(["spices-13"]);
+const NO_STORAGE_SLUGS = new Set<string>(["spices-13", "spices-14"]);
 
 export function getProductGallery(product: ProductImageSource): [string, ...string[]] {
   const base = PRODUCT_GALLERIES[product.slug] ?? [product.category.image, packaging, jar];
