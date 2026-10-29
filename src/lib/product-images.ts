@@ -43,11 +43,9 @@ import mustardPackaging from "@/assets/mustard-packaging.jpg";
 import corianderProduct from "@/assets/coriander-product.jpg";
 import corianderSpice from "@/assets/coriander-spice.jpg";
 import corianderUsage from "@/assets/coriander-usage.jpg";
-import corianderPackaging from "@/assets/coriander-packaging.jpg";
 import cuminProduct from "@/assets/cumin-product.jpg";
 import cuminSpice from "@/assets/cumin-spice.jpg";
 import cuminUsage from "@/assets/cumin-usage.jpg";
-import cuminPackaging from "@/assets/cumin-packaging.jpg";
 
 const STORAGE_PHOTO = storageInfo.url;
 
@@ -65,13 +63,11 @@ const LIGHT_STORAGE_SLIDES = new Set<string>([
   hmeliPackaging,
   clovePackaging,
   mustardPackaging,
-  corianderPackaging,
-  cuminPackaging,
 ]);
 
 const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
-  "spices-14": [cuminProduct, cuminSpice, cuminUsage, cuminPackaging],
-  "spices-13": [corianderProduct, corianderSpice, corianderUsage, corianderPackaging],
+  "spices-14": [cuminProduct, cuminSpice, cuminUsage],
+  "spices-13": [corianderProduct, corianderSpice, corianderUsage],
   "spices-12": [mustardProduct, mustardSpice, mustardWeight, mustardPackaging],
   "spices-11": [cloveProduct, cloveSpice, cloveWeight, clovePackaging],
   "spices-5": [garlicProduct, garlicUsage, garlicGranules, garlicPackaging],
@@ -86,8 +82,12 @@ const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
 
 type ProductImageSource = { slug: string; category: { image: string } };
 
+// Товары, у которых фото «Удобно хранить» в карточке быть не должно.
+const NO_STORAGE_SLUGS = new Set<string>(["spices-13", "spices-14"]);
+
 export function getProductGallery(product: ProductImageSource): [string, ...string[]] {
   const base = PRODUCT_GALLERIES[product.slug] ?? [product.category.image, packaging, jar];
+  if (NO_STORAGE_SLUGS.has(product.slug)) return base;
   const hasStorageSlide =
     base.includes(STORAGE_PHOTO) || base.some((src) => LIGHT_STORAGE_SLIDES.has(src));
   return hasStorageSlide ? base : ([...base, STORAGE_PHOTO] as [string, ...string[]]);

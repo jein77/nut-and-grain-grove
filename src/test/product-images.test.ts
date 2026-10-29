@@ -7,6 +7,7 @@ import storageInfo from "@/assets/jar-storage.jpg.asset.json";
 import pepperPackaging from "@/assets/pepper-packaging.jpg";
 import gingerPackaging from "@/assets/ginger-packaging.jpg";
 import corianderPackaging from "@/assets/coriander-packaging.jpg";
+import cuminPackaging from "@/assets/cumin-packaging.jpg";
 
 describe("Product preview photography", () => {
   it("always uses the first detail photo as the catalog preview for every product", () => {
@@ -51,11 +52,23 @@ describe("Storage infographic in product cards", () => {
   it("keeps the product's own light storage slide in the card", () => {
     const pepper = PRODUCTS.find((p) => p.slug === "spices-3");
     const ginger = PRODUCTS.find((p) => p.slug === "spices-6");
-    const coriander = PRODUCTS.find((p) => p.slug === "spices-13");
-    if (!pepper || !ginger || !coriander) throw new Error("Missing spice products");
+    if (!pepper || !ginger) throw new Error("Missing spice products");
     expect(getProductGallery(pepper)).toContain(pepperPackaging);
     expect(getProductGallery(ginger)).toContain(gingerPackaging);
-    expect(getProductGallery(coriander)).toContain(corianderPackaging);
+  });
+
+  it("has no storage infographic at all in the coriander and cumin cards", () => {
+    for (const [slug, ownSlide] of [
+      ["spices-13", corianderPackaging],
+      ["spices-14", cuminPackaging],
+    ] as const) {
+      const product = PRODUCTS.find((p) => p.slug === slug);
+      if (!product) throw new Error(`Missing product ${slug}`);
+      const gallery = getProductGallery(product);
+      expect(gallery).toHaveLength(3);
+      expect(gallery).not.toContain(ownSlide);
+      expect(gallery.filter((src) => src === storageInfo.url)).toHaveLength(0);
+    }
   });
 
   it("keeps the dark storage photo in cards that have no storage slide of their own", () => {
