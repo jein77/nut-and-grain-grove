@@ -31,8 +31,13 @@ import hmeliProduct from "@/assets/hmeli-product.jpg";
 import hmeliSpice from "@/assets/hmeli-spice.jpg";
 import hmeliGranules from "@/assets/hmeli-granules.jpg";
 import hmeliPackaging from "@/assets/hmeli-packaging.jpg";
+import cloveProduct from "@/assets/clove-product.jpg";
+import cloveSpice from "@/assets/clove-spice.jpg";
+import cloveWeight from "@/assets/clove-weight.jpg";
+import clovePackaging from "@/assets/clove-packaging.jpg";
 
 const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
+  "spices-11": [cloveProduct, cloveSpice, cloveWeight, clovePackaging],
   "spices-5": [garlicProduct, garlicUsage, garlicGranules, garlicPackaging],
   "spices-1": [paprikaProduct, paprikaSpice, paprikaPackaging],
   "spices-2": [turmericProduct, turmericSpice, turmericPackaging, turmericWeight],
