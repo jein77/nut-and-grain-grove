@@ -59,6 +59,9 @@ import carrotWeight from "@/assets/carrot-weight.jpg";
 import chickenProduct from "@/assets/chicken-product.jpg";
 import chickenSpice from "@/assets/chicken-spice.jpg";
 import chickenWeight from "@/assets/chicken-weight.jpg";
+import fishProduct from "@/assets/fish-product.jpg";
+import fishSpice from "@/assets/fish-spice.jpg";
+import fishWeight from "@/assets/fish-weight.jpg";
 
 const STORAGE_PHOTO = storageInfo.url;
 const LIGHT_STORAGE_PHOTO = storageLightInfo.url;
@@ -80,6 +83,7 @@ const LIGHT_STORAGE_SLIDES = new Set<string>([
 ]);
 
 const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
+  "spices-19": [fishProduct, fishSpice, fishWeight],
   "spices-18": [chickenProduct, chickenSpice, chickenWeight],
   "spices-16": [fivePeppersProduct, fivePeppersSpice, fivePeppersWeight],
   "spices-17": [carrotProduct, carrotSpice, carrotWeight],
