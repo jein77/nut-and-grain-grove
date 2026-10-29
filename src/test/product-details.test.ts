@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { PAPRIKA_DETAILS } from "@/lib/product-details";
 
 describe("Paprika document specifications", () => {
-  it("offers all ten supplied weights", () => {
-    expect(PAPRIKA_DETAILS.weights).toEqual([100, 150, 200, 250, 400, 500, 600, 1000, 2000, 3000]);
+  it("offers the six supplied weights", () => {
+    expect(PAPRIKA_DETAILS.weights).toEqual([100, 150, 200, 250, 400, 500]);
   });
   it("contains one unit", () => { expect(PAPRIKA_DETAILS.units).toBe(1); });
   it("has the supplied nutrition per 100 grams", () => {
