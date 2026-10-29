@@ -69,3 +69,22 @@ describe("Fried onion document specifications", () => {
     expect(PRODUCT_DETAILS["spices-4"]).toBe(ONION_DETAILS);
   });
 });
+
+describe("Universal seasoning document specifications", () => {
+  it("offers weights up to 600 grams without 1000, 2000 and 3000", () => {
+    expect(SEASONING_DETAILS.weights).toEqual([100, 150, 200, 250, 400, 500, 600]);
+  });
+  it("contains the supplied composition", () => {
+    expect(SEASONING_DETAILS.composition).toBe("лук репчатый; морковь; семена горчицы; чеснок; куркума; зелень укропа; зелень петрушки; перец красный острый");
+  });
+  it("is ground", () => { expect(SEASONING_DETAILS.form).toBe("Молотый"); });
+  it("contains one unit", () => { expect(SEASONING_DETAILS.units).toBe(1); });
+  it("has the supplied nutrition per 100 grams", () => {
+    expect(SEASONING_DETAILS.nutrition).toEqual({ protein: 10.1, fat: 2.8, carbohydrate: 30.7, kcal: 188 });
+  });
+  it("has a maximum storage temperature of 25 degrees", () => { expect(SEASONING_DETAILS.maximumTemperature).toBe(25); });
+  it("has a maximum humidity of 75 percent", () => { expect(SEASONING_DETAILS.maximumHumidity).toBe(75); });
+  it("is registered under its own slug", () => {
+    expect(PRODUCT_DETAILS["spices-10"]).toBe(SEASONING_DETAILS);
+  });
+});
