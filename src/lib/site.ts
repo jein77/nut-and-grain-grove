@@ -57,7 +57,7 @@ export const CATEGORIES = [
   { id: "beer", title: "Закуски к пиву", image: beer, text: "Солёные орехи, фисташки, сухарики и рыбка.", items: ["Арахис солёный", "Фисташка жареная солёная", "Сухарики", "Рыбка сушёная"] },
 ];
 
-export type SearchItem = { title: string; hint: string; to: string };
+export type SearchItem = { title: string; hint: string; to: string; hash?: string };
 
 const PAGES: SearchItem[] = [
   { title: "Главная", hint: "расфасовка орехов, семечек, круп в банки", to: "/" },
@@ -75,7 +75,7 @@ export const SEARCH_INDEX: SearchItem[] = [
   ...PAGES,
   ...CATEGORIES.flatMap((c) => [
     { title: c.title, hint: c.text, to: "/produkciya" },
-    ...c.items.map((i) => ({ title: i, hint: c.title, to: "/produkciya" })),
+    ...c.items.map((i, index) => ({ title: i, hint: c.title, to: "/produkciya", hash: `product-${c.id}-${index + 1}` })),
   ]),
 ];
 

@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import { searchSite } from "@/lib/site";
 
-export function SearchBox({ placeholder = "Поиск по сайту" }: { placeholder?: string }) {
+export function SearchBox({ placeholder = "Поиск по сайту", onSelect }: { placeholder?: string; onSelect?: () => void }) {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const results = searchSite(q);
@@ -25,7 +25,7 @@ export function SearchBox({ placeholder = "Поиск по сайту" }: { plac
             <p className="px-4 py-3 text-sm text-muted-foreground">Ничего не найдено</p>
           ) : (
             results.map((r, i) => (
-              <Link key={i} to={r.to} onClick={() => setQ("")} className="block px-4 py-2.5 hover:bg-accent">
+              <Link key={i} to={r.to} hash={r.hash} hashScrollIntoView={r.hash ? false : undefined} onClick={() => { setQ(""); setOpen(false); onSelect?.(); }} className="block px-4 py-2.5 hover:bg-accent">
                 <span className="block text-sm font-semibold">{r.title}</span>
                 <span className="block truncate text-xs text-muted-foreground">{r.hint}</span>
               </Link>

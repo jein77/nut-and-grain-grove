@@ -98,7 +98,7 @@ export function SiteHeader() {
       </nav>
       {open && (
         <div className="container-site space-y-3 border-t pb-4 pt-3 md:hidden">
-          <SearchBox />
+          <SearchBox onSelect={() => setOpen(false)} />
           <ul className="grid gap-1">
             {NAV.map((n) => (
               <li key={n.to}>

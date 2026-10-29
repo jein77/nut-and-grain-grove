@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { createFileRoute, Link, useLocation } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { CATEGORIES, PRODUCTS } from "@/lib/site";
 import { getProductPreview } from "@/lib/product-images";
@@ -23,6 +24,20 @@ const FIRST_OF_CATEGORY = new Set(
 );
 
 function Page() {
+  const location = useLocation();
+  const selectedSlug = location.hash.startsWith("product-") ? location.hash.slice("product-".length) : undefined;
+
+  useEffect(() => {
+    if (!selectedSlug) return;
+    const frame = requestAnimationFrame(() => {
+      const card = document.getElementById(`product-${selectedSlug}`);
+      if (!card) return;
+      card.scrollIntoView({ behavior: "instant", block: "center" });
+      card.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [selectedSlug, location.state.__TSR_key]);
+
   return (
     <PageShell title="Продукция" lead="Всё в прозрачных банках разного объёма. Полные цены и граммовки — в прайсе.">
       <div className="flex flex-wrap items-center gap-2">
@@ -35,9 +50,12 @@ function Page() {
         {PRODUCTS.map(({ slug, title: i, category: c }) => (
           <li
             key={slug}
-            id={FIRST_OF_CATEGORY.has(slug) ? c.id : undefined}
-            className="flex scroll-mt-40 flex-col"
+            id={`product-${slug}`}
+            tabIndex={-1}
+            aria-label={i}
+            className={`relative flex scroll-mt-40 flex-col rounded-lg outline-none ${selectedSlug === slug ? "bg-accent ring-2 ring-primary ring-offset-4 ring-offset-background" : ""}`}
           >
+            {FIRST_OF_CATEGORY.has(slug) && <span id={c.id} className="absolute top-0 scroll-mt-40" aria-hidden="true" />}
             <Link to="/produkciya/$slug" params={{ slug }} className="group block overflow-hidden rounded-2xl bg-cream">
               <img src={getProductPreview({ slug, category: c })} alt={i} loading="lazy" width={816} height={816} className="aspect-[3/4] w-full object-cover transition duration-500 group-hover:scale-105" />
             </Link>
