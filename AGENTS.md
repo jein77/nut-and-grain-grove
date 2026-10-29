@@ -12,5 +12,6 @@
 - Define all site corner radii centrally through semantic Tailwind radius tokens so every element follows the same corner treatment.
 - Use reference-edited product photography through shared category data so the homepage and catalog always show the same packaging.
 - Keep product-specific specifications in shared product detail data, keyed by stable slug, so edits affect only the intended product and can be tested independently.
+- New product-specific usage guidance belongs in the shared product details record; the detail page prefers it over legacy per-product fallbacks to keep new products isolated.
 - Keep product galleries in shared product image data keyed by stable slug; derive catalog previews from the first gallery image so photo updates cannot diverge.
 - Product search results use stable product hash anchors in the catalog; the catalog handles scrolling and highlighting on each navigation so repeated selections work below the sticky header.
