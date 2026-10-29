@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PAPRIKA_DETAILS, TURMERIC_DETAILS, PEPPER_DETAILS, ONION_DETAILS, SEASONING_DETAILS, GARLIC_DETAILS, GINGER_DETAILS, HMELI_DETAILS, CLOVE_DETAILS, PRODUCT_DETAILS } from "@/lib/product-details";
+import { PAPRIKA_DETAILS, TURMERIC_DETAILS, PEPPER_DETAILS, ONION_DETAILS, SEASONING_DETAILS, GARLIC_DETAILS, GINGER_DETAILS, HMELI_DETAILS, CLOVE_DETAILS, MUSTARD_DETAILS, PRODUCT_DETAILS } from "@/lib/product-details";
 
 describe("Paprika document specifications", () => {
   it("offers the six supplied weights", () => {
@@ -130,4 +130,12 @@ describe("Clove document specifications", () => {
   it("is whole", () => { expect(CLOVE_DETAILS.form).toBe("Цельный"); });
   it("has the supplied nutrition per 100 grams", () => { expect(CLOVE_DETAILS.nutrition).toEqual({ protein: 6, fat: 20, carbohydrate: 27, kcal: 312 }); });
   it("is registered independently", () => { expect(PRODUCT_DETAILS["spices-11"]).toBe(CLOVE_DETAILS); });
+});
+
+describe("Mustard seed document specifications", () => {
+  it("offers weights 80 to 500 grams", () => { expect(MUSTARD_DETAILS.weights).toEqual([80, 100, 150, 200, 350, 500]); });
+  it("contains only yellow mustard seeds", () => { expect(MUSTARD_DETAILS.composition).toBe("семена горчицы желтой"); });
+  it("is whole", () => { expect(MUSTARD_DETAILS.form).toBe("Цельный"); });
+  it("has the supplied nutrition per 100 grams", () => { expect(MUSTARD_DETAILS.nutrition).toEqual({ protein: 25.8, fat: 30.8, carbohydrate: 23.4, kcal: 474 }); });
+  it("is registered independently", () => { expect(PRODUCT_DETAILS["spices-12"]).toBe(MUSTARD_DETAILS); });
 });
