@@ -43,12 +43,8 @@ import corianderProduct from "@/assets/coriander-product.jpg";
 import corianderSpice from "@/assets/coriander-spice.jpg";
 import corianderUsage from "@/assets/coriander-usage.jpg";
 import corianderPackaging from "@/assets/coriander-packaging.jpg";
-import cinnamonProduct from "@/assets/cinnamon-product.jpg";
-import cinnamonSpice from "@/assets/cinnamon-spice.jpg";
-import cinnamonUsage from "@/assets/cinnamon-usage.jpg";
 
 const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
-  "spices-14": [cinnamonProduct, cinnamonSpice, cinnamonUsage, corianderPackaging],
   "spices-13": [corianderProduct, corianderSpice, corianderUsage, corianderPackaging],
   "spices-12": [mustardProduct, mustardSpice, mustardWeight, mustardPackaging],
   "spices-11": [cloveProduct, cloveSpice, cloveWeight, clovePackaging],
