@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PAPRIKA_DETAILS, TURMERIC_DETAILS, PEPPER_DETAILS, ONION_DETAILS, SEASONING_DETAILS, GARLIC_DETAILS, GINGER_DETAILS, PRODUCT_DETAILS } from "@/lib/product-details";
+import { PAPRIKA_DETAILS, TURMERIC_DETAILS, PEPPER_DETAILS, ONION_DETAILS, SEASONING_DETAILS, GARLIC_DETAILS, GINGER_DETAILS, HMELI_DETAILS, PRODUCT_DETAILS } from "@/lib/product-details";
 
 describe("Paprika document specifications", () => {
   it("offers the six supplied weights", () => {
@@ -111,4 +111,15 @@ describe("Ginger document specifications", () => {
   it("has maximum storage temperature 25 degrees", () => { expect(GINGER_DETAILS.maximumTemperature).toBe(25); });
   it("has maximum humidity 75 percent", () => { expect(GINGER_DETAILS.maximumHumidity).toBe(75); });
   it("is registered independently", () => { expect(PRODUCT_DETAILS["spices-6"]).toBe(GINGER_DETAILS); });
+});
+
+describe("Khmeli-suneli document specifications", () => {
+  it("offers the supplied weights 100 to 650 grams", () => { expect(HMELI_DETAILS.weights).toEqual([100, 150, 200, 250, 500, 650]); });
+  it("contains the supplied composition", () => { expect(HMELI_DETAILS.composition).toBe("кориандр; куркума; пажитник; перец красный острый; лавровый лист; семена укропа; лук порей; базилик; зелень укропа; майоран"); });
+  it("is ground", () => { expect(HMELI_DETAILS.form).toBe("Молотый"); });
+  it("contains one unit", () => { expect(HMELI_DETAILS.units).toBe(1); });
+  it("has the supplied nutrition per 100 grams", () => { expect(HMELI_DETAILS.nutrition).toEqual({ protein: 3.3, fat: 2.2, carbohydrate: 16.6, kcal: 99 }); });
+  it("has maximum storage temperature 25 degrees", () => { expect(HMELI_DETAILS.maximumTemperature).toBe(25); });
+  it("has maximum humidity 75 percent", () => { expect(HMELI_DETAILS.maximumHumidity).toBe(75); });
+  it("is registered independently", () => { expect(PRODUCT_DETAILS["spices-7"]).toBe(HMELI_DETAILS); });
 });
