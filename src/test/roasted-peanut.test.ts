@@ -3,6 +3,7 @@ import { PRODUCT_DETAILS } from "../lib/product-details";
 
 describe("Roasted peanut document specifications", () => {
   const d = PRODUCT_DETAILS["nuts-1"];
+  if (!d) throw new Error("Roasted peanut details are missing");
   it("offers only the documented 200 g, excluding 1000, 2000 and 3000 g", () => expect(d.weights).toEqual([200]));
   it("selects 200 g by default", () => expect(d.defaultWeight).toBe(200));
   it("contains peanuts", () => expect(d.composition).toBe("арахис"));
