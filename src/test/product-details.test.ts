@@ -90,7 +90,7 @@ describe("Universal seasoning document specifications", () => {
 });
 
 describe("Garlic document specifications", () => {
-  it("offers the pictured weights excluding 1000, 2000 and 3000", () => { expect(GARLIC_DETAILS.weights).toEqual([120, 200, 240, 250, 300, 480, 500, 720, 800, 1600, 3125]); });
+  it("offers the weights 120, 200, 300, 350, 500 and 800 grams", () => { expect(GARLIC_DETAILS.weights).toEqual([120, 200, 300, 350, 500, 800]); });
   it("defaults to 200 grams", () => { expect(GARLIC_DETAILS.defaultWeight).toBe(200); });
   it("contains only dried garlic", () => { expect(GARLIC_DETAILS.composition).toBe("чеснок сушенный"); });
   it("is crushed", () => { expect(GARLIC_DETAILS.form).toBe("Измельченный"); });
