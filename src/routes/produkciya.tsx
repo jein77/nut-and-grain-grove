@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { createFileRoute, Link, useLocation } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { CATEGORIES, PRODUCTS } from "@/lib/site";
 import { getProductPreview } from "@/lib/product-images";
@@ -23,6 +24,35 @@ const FIRST_OF_CATEGORY = new Set(
 );
 
 function Page() {
+  const location = useLocation();
+  const selectedSlug = location.hash.startsWith("product-") ? location.hash.slice("product-".length) : undefined;
+
+  useEffect(() => {
+    let frame = 0;
+    const reveal = (id: string) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const card = document.getElementById(id);
+        if (!card) return;
+        const headerHeight = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
+        const bounds = card.getBoundingClientRect();
+        const availableHeight = window.innerHeight - headerHeight;
+        const offset = headerHeight + Math.max(16, (availableHeight - bounds.height) / 2);
+        window.scrollTo({ top: window.scrollY + bounds.top - offset, behavior: "instant" });
+        card.focus({ preventScroll: true });
+      });
+    };
+    const onSelect = (event: Event) => {
+      if (event instanceof CustomEvent && typeof event.detail === "string") reveal(event.detail);
+    };
+    window.addEventListener("catalog-product-selected", onSelect);
+    if (selectedSlug) reveal(`product-${selectedSlug}`);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("catalog-product-selected", onSelect);
+    };
+  }, [selectedSlug, location.state.__TSR_key]);
+
   return (
     <PageShell title="Продукция" lead="Всё в прозрачных банках разного объёма. Полные цены и граммовки — в прайсе.">
       <div className="flex flex-wrap items-center gap-2">
@@ -35,9 +65,12 @@ function Page() {
         {PRODUCTS.map(({ slug, title: i, category: c }) => (
           <li
             key={slug}
-            id={FIRST_OF_CATEGORY.has(slug) ? c.id : undefined}
-            className="flex scroll-mt-40 flex-col"
+            id={`product-${slug}`}
+            tabIndex={-1}
+            aria-label={i}
+            className={`relative flex scroll-mt-40 flex-col rounded-lg outline-none ${selectedSlug === slug ? "bg-accent ring-2 ring-primary ring-offset-4 ring-offset-background" : ""}`}
           >
+            {FIRST_OF_CATEGORY.has(slug) && <span id={c.id} className="absolute top-0 scroll-mt-40" aria-hidden="true" />}
             <Link to="/produkciya/$slug" params={{ slug }} className="group block overflow-hidden rounded-2xl bg-cream">
               <img src={getProductPreview({ slug, category: c })} alt={i} loading="lazy" width={816} height={816} className="aspect-[3/4] w-full object-cover transition duration-500 group-hover:scale-105" />
             </Link>
