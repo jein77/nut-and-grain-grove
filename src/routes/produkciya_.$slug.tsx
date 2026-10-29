@@ -3,21 +3,8 @@ import { useState } from "react";
 import { ArrowRight, Package } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { COMPANY, PRODUCTS, USAGE, getProduct } from "@/lib/site";
-import packaging from "@/assets/packaging-easyopen.jpg";
-import jar from "@/assets/jar-1000.png";
-import paprikaProduct from "@/assets/paprika-product.jpg";
-import paprikaSpice from "@/assets/paprika-spice.jpg";
-import paprikaPackaging from "@/assets/paprika-packaging.jpg";
-import turmericProduct from "@/assets/turmeric-product.jpg";
-import turmericSpice from "@/assets/turmeric-spice.jpg";
-import turmericPackaging from "@/assets/turmeric-packaging.jpg";
-import turmericWeight from "@/assets/turmeric-weight.jpg";
-import { PAPRIKA_DETAILS, TURMERIC_DETAILS, PRODUCT_DETAILS } from "@/lib/product-details";
-
-const PRODUCT_GALLERIES: Record<string, string[]> = {
-  [PAPRIKA_DETAILS.slug]: [paprikaProduct, paprikaSpice, paprikaPackaging],
-  [TURMERIC_DETAILS.slug]: [turmericProduct, turmericSpice, turmericPackaging, turmericWeight],
-};
+import { TURMERIC_DETAILS, PRODUCT_DETAILS } from "@/lib/product-details";
+import { getProductGallery } from "@/lib/product-images";
 
 export const Route = createFileRoute("/produkciya_/$slug")({
   loader: ({ params }) => {
@@ -58,7 +45,7 @@ function ProductPage() {
   if (!p) return null;
   const c = p.category;
   const details = PRODUCT_DETAILS[slug];
-  const gallery = PRODUCT_GALLERIES[slug] ?? [c.image, packaging, jar];
+  const gallery = getProductGallery(p);
   const specs: [string, string][] = [
     ...(details ? [
       ["Тип", "Моно приправы, специи и травы"],
