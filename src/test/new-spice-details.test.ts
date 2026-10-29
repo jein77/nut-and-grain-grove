@@ -26,7 +26,7 @@ describe("Dried carrot supplied rules", () => {
   it("starts at 500 g", () => { expect(details?.defaultWeight).toBe(500); });
   it("has minimum temperature 5", () => { expect(details?.minimumTemperature).toBe(5); });
 });
-for (const [slug, title, preview] of [["spices-16", "5 перцев", fivePeppers], ["spices-17", "Морковь сушеная", carrot]]) {
+for (const [slug, title, preview] of [["spices-16", "5 перцев", fivePeppers], ["spices-17", "Морковь сушеная", carrot]] as const) {
   describe(title, () => {
     it("contains one unit", () => { expect(PRODUCT_DETAILS[slug]?.units).toBe(1); });
     it("has maximum temperature 25", () => { expect(PRODUCT_DETAILS[slug]?.maximumTemperature).toBe(25); });
