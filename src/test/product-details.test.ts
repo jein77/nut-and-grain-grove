@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PAPRIKA_DETAILS, TURMERIC_DETAILS, PEPPER_DETAILS, ONION_DETAILS, SEASONING_DETAILS, GARLIC_DETAILS, GINGER_DETAILS, HMELI_DETAILS, CLOVE_DETAILS, MUSTARD_DETAILS, CORIANDER_DETAILS, PRODUCT_DETAILS } from "@/lib/product-details";
+import { PAPRIKA_DETAILS, TURMERIC_DETAILS, PEPPER_DETAILS, ONION_DETAILS, SEASONING_DETAILS, GARLIC_DETAILS, GINGER_DETAILS, HMELI_DETAILS, CLOVE_DETAILS, MUSTARD_DETAILS, CORIANDER_DETAILS, CUMIN_DETAILS, PRODUCT_DETAILS } from "@/lib/product-details";
 
 describe("Paprika document specifications", () => {
   it("offers the six supplied weights", () => {
@@ -149,4 +149,20 @@ describe("Coriander document specifications", () => {
   it("has maximum storage temperature 25 degrees", () => { expect(CORIANDER_DETAILS.maximumTemperature).toBe(25); });
   it("has maximum humidity 75 percent", () => { expect(CORIANDER_DETAILS.maximumHumidity).toBe(75); });
   it("is registered independently", () => { expect(PRODUCT_DETAILS["spices-13"]).toBe(CORIANDER_DETAILS); });
+});
+
+describe("Cumin document specifications", () => {
+  it("offers the nine confirmed weights up to 800 grams", () => {
+    expect(CUMIN_DETAILS.weights).toEqual([120, 200, 240, 250, 300, 480, 500, 720, 800]);
+  });
+  it("defaults to 200 grams", () => { expect(CUMIN_DETAILS.defaultWeight).toBe(200); });
+  it("contains only cumin seeds", () => { expect(CUMIN_DETAILS.composition).toBe("тмин семена"); });
+  it("is whole", () => { expect(CUMIN_DETAILS.form).toBe("Цельный"); });
+  it("contains one unit", () => { expect(CUMIN_DETAILS.units).toBe(1); });
+  it("has no nutrition figures until the client supplies them", () => {
+    expect(PRODUCT_DETAILS["spices-14"]?.nutrition).toBeUndefined();
+  });
+  it("has maximum storage temperature 25 degrees", () => { expect(CUMIN_DETAILS.maximumTemperature).toBe(25); });
+  it("has maximum humidity 75 percent", () => { expect(CUMIN_DETAILS.maximumHumidity).toBe(75); });
+  it("is registered independently", () => { expect(PRODUCT_DETAILS["spices-14"]).toBe(CUMIN_DETAILS); });
 });

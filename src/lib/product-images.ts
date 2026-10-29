@@ -1,5 +1,6 @@
 import packaging from "@/assets/packaging-easyopen.jpg";
 import jar from "@/assets/jar-1000.png";
+import storageInfo from "@/assets/jar-storage.jpg.asset.json";
 import paprikaProduct from "@/assets/paprika-product.jpg";
 import paprikaSpice from "@/assets/paprika-spice.jpg";
 import paprikaPackaging from "@/assets/paprika-packaging.jpg";
@@ -43,8 +44,15 @@ import corianderProduct from "@/assets/coriander-product.jpg";
 import corianderSpice from "@/assets/coriander-spice.jpg";
 import corianderUsage from "@/assets/coriander-usage.jpg";
 import corianderPackaging from "@/assets/coriander-packaging.jpg";
+import cuminProduct from "@/assets/cumin-product.jpg";
+import cuminSpice from "@/assets/cumin-spice.jpg";
+import cuminUsage from "@/assets/cumin-usage.jpg";
+import cuminPackaging from "@/assets/cumin-packaging.jpg";
+
+const STORAGE_PHOTO = storageInfo.url;
 
 const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
+  "spices-14": [cuminProduct, cuminSpice, cuminUsage, cuminPackaging],
   "spices-13": [corianderProduct, corianderSpice, corianderUsage, corianderPackaging],
   "spices-12": [mustardProduct, mustardSpice, mustardWeight, mustardPackaging],
   "spices-11": [cloveProduct, cloveSpice, cloveWeight, clovePackaging],
@@ -61,7 +69,8 @@ const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
 type ProductImageSource = { slug: string; category: { image: string } };
 
 export function getProductGallery(product: ProductImageSource): [string, ...string[]] {
-  return PRODUCT_GALLERIES[product.slug] ?? [product.category.image, packaging, jar];
+  const base = PRODUCT_GALLERIES[product.slug] ?? [product.category.image, packaging, jar];
+  return base.includes(STORAGE_PHOTO) ? base : ([...base, STORAGE_PHOTO] as [string, ...string[]]);
 }
 
 export function getProductPreview(product: ProductImageSource): string {
