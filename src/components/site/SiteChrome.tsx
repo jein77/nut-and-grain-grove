@@ -6,7 +6,7 @@ import { SearchBox } from "./SearchBox";
 import { LeadForm } from "./LeadForm";
 import { Button } from "@/components/ui/button";
 
-const LOGO_TAGLINE = "фасовка в банки";
+const LOGO_TAGLINE = "фасовка в банках";
 
 function JarMark({ className }: { className?: string }) {
   return (
