@@ -9,9 +9,9 @@ export const Route = createFileRoute("/produkciya")({
   head: () => ({
     meta: [
       { title: "Продукция — каталог Органик Опт" },
-      { name: "description", content: "Специи, орехи, семечки, сухофрукты, сублимированные ягоды, крупы и макароны, соль, чай, товары для кондитеров и закуски к пиву." },
+      { name: "description", content: "Специи, орехи, семечки, сухофрукты, сублимированные ягоды, сушёные грибы, крупы и макароны, соль, чай, товары для кондитеров и закуски к пиву." },
       { property: "og:title", content: "Каталог продукции Органик Опт" },
-      { property: "og:description", content: "Девять направлений продукции в прозрачных банках оптом." },
+      { property: "og:description", content: "Десять направлений продукции в прозрачных банках оптом." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

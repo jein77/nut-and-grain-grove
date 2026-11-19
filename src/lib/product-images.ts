@@ -83,6 +83,11 @@ import peanutNutrition from "@/assets/peanut-nutrition.jpg";
 import saltedPeanutProduct from "@/assets/salted-peanut-product.jpg";
 import saltedPeanutWeight from "@/assets/salted-peanut-weight.jpg";
 import saltedPeanutNutrition from "@/assets/salted-peanut-nutrition.jpg";
+import mushroomWhite from "@/assets/mushroom-white-product.jpg";
+import mushroomBoletus from "@/assets/mushroom-boletus-product.jpg";
+import mushroomChampignon from "@/assets/mushroom-champignon-product.jpg";
+import mushroomMix from "@/assets/mushroom-mix-product.jpg";
+import mushroomPackaging from "@/assets/mushroom-packaging.jpg";
 
 const STORAGE_PHOTO = storageInfo.url;
 const LIGHT_STORAGE_PHOTO = storageLightInfo.url;
@@ -104,6 +109,10 @@ const LIGHT_STORAGE_SLIDES = new Set<string>([
 ]);
 
 const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
+  "mushrooms-1": [mushroomWhite, mushroomPackaging, jar],
+  "mushrooms-2": [mushroomBoletus, mushroomPackaging, jar],
+  "mushrooms-3": [mushroomChampignon, mushroomPackaging, jar],
+  "mushrooms-4": [mushroomMix, mushroomPackaging, jar],
   "beer-1": [saltedPeanutProduct, saltedPeanutWeight, saltedPeanutNutrition],
   "nuts-1": [peanutProduct, peanutWeight, peanutNutrition],
   "spices-22": [provenceProduct, provenceSpice, provenceWeight],
