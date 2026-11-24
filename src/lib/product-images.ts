@@ -88,9 +88,9 @@ import mushroomBoletus from "@/assets/mushroom-boletus-product.jpg";
 import mushroomChampignon from "@/assets/mushroom-champignon-product.jpg";
 import mushroomMix from "@/assets/mushroom-mix-product.jpg";
 import mushroomPackaging from "@/assets/mushroom-packaging.jpg";
-import badiyanProduct from "@/assets/badiyan-product.jpg.asset.json";
-import badiyanSpice from "@/assets/badiyan-spice.jpg.asset.json";
-import badiyanWeight from "@/assets/badiyan-weight.jpg.asset.json";
+import badiyanHero from "@/assets/badiyan-hero.png.asset.json";
+import badiyanProps from "@/assets/badiyan-props.png.asset.json";
+import badiyanStorage from "@/assets/badiyan-storage.png.asset.json";
 
 const STORAGE_PHOTO = storageInfo.url;
 const LIGHT_STORAGE_PHOTO = storageLightInfo.url;
@@ -109,10 +109,11 @@ const LIGHT_STORAGE_SLIDES = new Set<string>([
   hmeliPackaging,
   clovePackaging,
   mustardPackaging,
+  badiyanStorage.url,
 ]);
 
 const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
-  "spices-23": [badiyanProduct.url, badiyanSpice.url, badiyanWeight.url],
+  "spices-23": [badiyanHero.url, badiyanProps.url, badiyanStorage.url],
   "mushrooms-1": [mushroomWhite, mushroomPackaging, jar],
   "mushrooms-2": [mushroomBoletus, mushroomPackaging, jar],
   "mushrooms-3": [mushroomChampignon, mushroomPackaging, jar],

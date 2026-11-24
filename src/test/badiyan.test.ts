@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 import { PRODUCT_DETAILS } from "@/lib/product-details";
 import { getProduct } from "@/lib/site";
 import { getProductGallery, getProductPreview } from "@/lib/product-images";
-import badiyanProduct from "@/assets/badiyan-product.jpg.asset.json";
-import storage from "@/assets/jar-storage-light.jpg.asset.json";
+import badiyanHero from "@/assets/badiyan-hero.png.asset.json";
+import badiyanProps from "@/assets/badiyan-props.png.asset.json";
+import badiyanStorage from "@/assets/badiyan-storage.png.asset.json";
+import storageLight from "@/assets/jar-storage-light.jpg.asset.json";
 
 describe("Бадьян supplied rules", () => {
   const details = PRODUCT_DETAILS["spices-23"];
@@ -48,8 +50,10 @@ describe("Бадьян supplied rules", () => {
   it("has a preview equal to the first gallery photo and exactly one storage photo", () => {
     const product = getProduct("spices-23");
     if (!product) throw new Error("Missing product");
-    expect(getProductPreview(product)).toBe(badiyanProduct.url);
-    expect(getProductGallery(product)).toHaveLength(4);
-    expect(getProductGallery(product).filter((src) => src === storage.url)).toHaveLength(1);
+    const gallery = getProductGallery(product);
+    expect(getProductPreview(product)).toBe(badiyanHero.url);
+    expect(gallery).toEqual([badiyanHero.url, badiyanProps.url, badiyanStorage.url]);
+    expect(gallery.filter((src) => src === badiyanStorage.url)).toHaveLength(1);
+    expect(gallery).not.toContain(storageLight.url);
   });
 });
