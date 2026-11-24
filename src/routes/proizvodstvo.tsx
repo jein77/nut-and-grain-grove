@@ -8,7 +8,7 @@ import jar500 from "@/assets/jar-500.png";
 import jar500w from "@/assets/jar-500w.png";
 import jar1000 from "@/assets/jar-1000.png";
 import jar1550 from "@/assets/jar-1550.png";
-import hands from "@/assets/hands-jars.png.asset.json";
+import hands from "@/assets/hands-jars-v2.png.asset.json";
 import { useState } from "react";
 import { CheckCircle2, Maximize2 } from "lucide-react";
 import { PageShell } from "@/components/site/SiteChrome";
@@ -144,8 +144,8 @@ function Page() {
           <img
             src={hands.url}
             alt="Сотрудница держит прозрачные банки RMK Organic с грецким орехом, тыквенными семечками, сушёной клюквой и киноа"
-            width={717}
-            height={585}
+            width={1360}
+            height={768}
             loading="lazy"
             className="block h-auto w-full"
           />
