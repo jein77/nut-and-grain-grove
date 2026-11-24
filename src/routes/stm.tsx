@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { FileText, Package, Palette, Scale, Tag, Timer, Truck, Wallet, type LucideIcon } from "lucide-react";
-import img from "@/assets/stm-hero.jpg.asset.json";
+import img from "@/assets/stm-hero-vasha-marka.png.asset.json";
 import partners from "@/assets/partners-mono.png";
 import { LeadForm } from "@/components/site/LeadForm";
 import { PageShell } from "@/components/site/SiteChrome";
