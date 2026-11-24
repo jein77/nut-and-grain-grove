@@ -118,6 +118,11 @@ function Page() {
         </div>
       </div>
 
+      <section className="rounded-3xl border bg-card p-6 md:p-8">
+        <h2 className="text-2xl font-semibold text-foreground">Фулфилмент</h2>
+        <p className="mt-3 text-foreground/85">Принимаем товар на хранение, комплектуем и упаковываем заказы, отгружаем партиями в распределительные центры торговых сетей и на маркетплейсы. Продажами занимаетесь вы — складские операции берём на себя.</p>
+      </section>
+
       <section className="space-y-3">
         <h2 className="text-2xl font-semibold text-foreground">Часто задаваемые вопросы и ответы</h2>
         <Accordion type="multiple" className="mt-2 rounded-3xl border bg-card px-6 md:px-8">
