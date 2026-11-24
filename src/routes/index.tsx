@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Beer, Leaf, ShieldCheck, Factory, PackageCheck, Package, Tag, Truck, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import hero from "@/assets/hero-rmk-jars.png.asset.json";
-import beerHome from "@/assets/beer-snacks-home-v2.jpg";
+import beerHome from "@/assets/beer-snacks-home-v3.png.asset.json";
 import { CATEGORIES } from "@/lib/site";
 import { LeadForm } from "@/components/site/LeadForm";
 
@@ -91,7 +91,7 @@ function Index() {
 
       <section className="bg-cream">
         <div className="container-site grid items-center gap-10 py-12 md:grid-cols-2 md:py-16">
-          <img src={beerHome} alt="Закуски к пиву — арахис, фисташки, сухарики и рыбка в прозрачных банках RMK Organic" loading="lazy" width={1920} height={960} className="w-full rounded-3xl object-cover shadow-soft" />
+          <img src={beerHome.url} alt="Закуски к пиву — сырая фисташка, жареный солёный арахис и вяленая курица ломтиками в прозрачных банках RMK Organic" loading="lazy" width={1920} height={1084} className="w-full rounded-3xl object-cover shadow-soft" />
           <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent-foreground">
               <Beer className="h-3.5 w-3.5" /> Закуски к пиву
