@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Beer, Leaf, ShieldCheck, Factory, PackageCheck, Package, Tag, Truck, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import hero from "@/assets/hero-rmk.jpg";
+import hero from "@/assets/hero-rmk-jars.png.asset.json";
 import beerHome from "@/assets/beer-snacks-home-v2.jpg";
 import { CATEGORIES } from "@/lib/site";
 import { LeadForm } from "@/components/site/LeadForm";
@@ -53,7 +53,7 @@ function Index() {
               </Button>
             </div>
           </div>
-          <img src={hero} alt="Орехи, семечки и сухофрукты в прозрачных банках" width={1200} height={1008} className="w-full rounded-3xl object-cover shadow-soft" />
+          <img src={hero.url} alt="Банки RMK Organic с чаем, грибами, курагой, солью, миндалём, орзо и курицей" width={698} height={559} className="w-full rounded-3xl object-cover shadow-soft" />
         </div>
       </section>
 
