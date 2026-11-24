@@ -6,7 +6,7 @@ import mushrooms from "@/assets/cat-mushrooms-jars.jpg.asset.json";
 import grains from "@/assets/cat-grains-jars.jpg.asset.json";
 import salt from "@/assets/cat-salt-rmk.jpg";
 import tea from "@/assets/cat-tea-rmk.jpg";
-import bakery from "@/assets/cat-bakery-rmk.jpg";
+import bakery from "@/assets/cat-bakery-jars.jpg.asset.json";
 import beer from "@/assets/cat-beer-rmk.jpg";
 
 export const COMPANY = {
@@ -55,7 +55,7 @@ export const CATEGORIES = [
   { id: "grains", title: "Крупы, макароны", image: grains.url, text: "Крупы, рис и макаронные изделия в прозрачных банках.", items: ["Булгур", "Киноа белая", "Орзо", "Птитим", "Рис басмати", "Гречка", "Кускус", "Макароны"] },
   { id: "salt", title: "Соль", image: salt, text: "Соль морская, пищевая и с травами в прозрачных банках.", items: ["Соль пищевая", "Соль морская", "Соль чёрная", "Соль с травами"] },
   { id: "tea", title: "Чай, напитки", image: tea, text: "Чай листовой, травяные сборы, какао и цикорий.", items: ["Чай чёрный", "Чай зелёный", "Иван-чай", "Чай травяной", "Какао-порошок", "Цикорий растворимый"] },
-  { id: "bakery", title: "Кондитерам", image: bakery, text: "Цукаты, мак, кунжут и дроблёные орехи для выпечки.", items: ["Цукаты", "Мак пищевой", "Кунжут белый и чёрный", "Орехи дроблёные"] },
+  { id: "bakery", title: "Кондитерам", image: bakery.url, text: "Цукаты, мак, кунжут и дроблёные орехи для выпечки.", items: ["Цукаты", "Мак пищевой", "Кунжут белый и чёрный", "Орехи дроблёные"] },
   { id: "beer", title: "Закуски к пиву", image: beer, text: "Солёные орехи, фисташки, сухарики и рыбка.", items: ["Арахис жареный соленый", "Фисташка жареная солёная", "Сухарики", "Рыбка сушёная"] },
 ];
 
