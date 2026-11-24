@@ -2,7 +2,7 @@ import spicesAsset from "@/assets/cat-spices-jars.png.asset.json";
 import nuts from "@/assets/cat-nuts-jars.jpg.asset.json";
 import dried from "@/assets/cat-dried-jars.jpg.asset.json";
 import berries from "@/assets/cat-berries-final.jpg";
-import mushrooms from "@/assets/cat-mushrooms-square.jpg";
+import mushrooms from "@/assets/cat-mushrooms-jars.jpg.asset.json";
 import grains from "@/assets/cat-grains-jars.jpg.asset.json";
 import salt from "@/assets/cat-salt-rmk.jpg";
 import tea from "@/assets/cat-tea-rmk.jpg";
@@ -51,7 +51,7 @@ export const CATEGORIES = [
   { id: "nuts", title: "Орехи, семечки", image: nuts.url, text: "Жареные и сырые орехи, семена тыквы, чиа, кунжут.", items: ["Арахис жареный", "Грецкий орех", "Миндаль жареный", "Кешью жареный", "Фундук", "Пекан", "Тыквенные семечки", "Чиа", "Кунжут"] },
   { id: "dried", title: "Сухофрукты и смеси", image: dried.url, text: "Курага, чернослив, изюм, клюква и ореховые смеси.", items: ["Курага Экстра", "Чернослив без косточки", "Изюм Голден", "Изюм Малаяр", "Клюква сушёная", "Ореховые смеси"] },
   { id: "berries", title: "Сублимированные ягоды", image: berries, text: "Клубника, малина, черника — вкус и цвет как у свежих.", items: ["Клубника", "Малина", "Черника", "Вишня"] },
-  { id: "mushrooms", title: "Грибы", image: mushrooms, text: "Сушёные белые грибы, подберёзовики, шампиньоны и грибная смесь.", items: ["Белые грибы сушёные", "Подберёзовики сушёные", "Шампиньоны сушёные", "Грибы сушёные"] },
+  { id: "mushrooms", title: "Грибы", image: mushrooms.url, text: "Сушёные белые грибы, подберёзовики, шампиньоны и грибная смесь.", items: ["Белые грибы сушёные", "Подберёзовики сушёные", "Шампиньоны сушёные", "Грибы сушёные"] },
   { id: "grains", title: "Крупы, макароны", image: grains.url, text: "Крупы, рис и макаронные изделия в прозрачных банках.", items: ["Булгур", "Киноа белая", "Орзо", "Птитим", "Рис басмати", "Гречка", "Кускус", "Макароны"] },
   { id: "salt", title: "Соль", image: salt, text: "Соль морская, пищевая и с травами в прозрачных банках.", items: ["Соль пищевая", "Соль морская", "Соль чёрная", "Соль с травами"] },
   { id: "tea", title: "Чай, напитки", image: tea, text: "Чай листовой, травяные сборы, какао и цикорий.", items: ["Чай чёрный", "Чай зелёный", "Иван-чай", "Чай травяной", "Какао-порошок", "Цикорий растворимый"] },
