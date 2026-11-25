@@ -94,6 +94,9 @@ import badiyanStorage from "@/assets/badiyan-storage.png.asset.json";
 import zira1 from "@/assets/zira-ground-1.png.asset.json";
 import zira2 from "@/assets/zira-ground-2.png.asset.json";
 import zira3 from "@/assets/zira-ground-3.png.asset.json";
+import cardamom1 from "@/assets/cardamom-whole-1.png.asset.json";
+import cardamom2 from "@/assets/cardamom-whole-2.png.asset.json";
+import cardamom3 from "@/assets/cardamom-whole-3.png.asset.json";
 
 const STORAGE_PHOTO = storageInfo.url;
 const LIGHT_STORAGE_PHOTO = storageLightInfo.url;
@@ -118,6 +121,7 @@ const LIGHT_STORAGE_SLIDES = new Set<string>([
 const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
   "spices-23": [badiyanHero.url, badiyanProps.url, badiyanStorage.url],
   "spices-24": [zira1.url, zira2.url, zira3.url],
+  "spices-25": [cardamom1.url, cardamom2.url, cardamom3.url],
   "mushrooms-1": [mushroomWhite, mushroomPackaging, jar],
   "mushrooms-2": [mushroomBoletus, mushroomPackaging, jar],
   "mushrooms-3": [mushroomChampignon, mushroomPackaging, jar],

@@ -264,6 +264,22 @@ export const ZIRA_DETAILS = {
   usage: ["Для плова и риса.", "Для мяса и маринадов.", "Для бобовых и хумуса.", "Для супов и овощей."],
 };
 
+export const CARDAMOM_DETAILS = {
+  slug: "spices-25",
+  descriptionTitle: "Пряный свежий аромат для напитков, выпечки и горячих блюд.",
+  description: "Целый кардамон — сушёные зелёные коробочки с семенами внутри. Он придаёт блюдам и напиткам пряный аромат со свежими нотками. Подходит для чая и кофе, выпечки и десертов, плова и мясных блюд. Перед добавлением коробочки можно слегка раздавить, чтобы аромат раскрылся полнее.",
+  storage: "Храните плотно закрытой, в сухом месте, вдали от света и тепла.",
+  composition: "",
+  weights: [] as number[],
+  type: "Моно приправы, специи и травы",
+  form: "Цельный",
+  units: 1,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  hashtags: "#специи #пряности #кардамон #кардамон_целый #специи_для_кофе #специи_для_выпечки",
+  usage: ["Для чая и кофе.", "Для выпечки и десертов.", "Для плова и мяса."],
+};
+
 export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   "beer-1": {
     slug: "beer-1",
@@ -485,4 +501,5 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [CUMIN_DETAILS.slug]: CUMIN_DETAILS,
   [BADIYAN_DETAILS.slug]: BADIYAN_DETAILS,
   [ZIRA_DETAILS.slug]: ZIRA_DETAILS,
+  [CARDAMOM_DETAILS.slug]: CARDAMOM_DETAILS,
 };
