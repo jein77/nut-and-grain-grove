@@ -16,7 +16,7 @@ export const Route = createFileRoute("/produkciya_/$slug")({
     const p = loaderData ? getProduct(loaderData.slug) : undefined;
     const t = p ? `${p.title} оптом — Органик Опт` : "Товар — Органик Опт";
     const details = p ? PRODUCT_DETAILS[p.slug] : undefined;
-    const d = p && details ? `${p.title}: состав, хранение, пищевая ценность и граммовки от ${details.weights[0]} до ${details.weights.at(-1)} г. Органик Опт.` : p ? `${p.title} (${p.category.title}) в ПЭТ-банках Easy-Open оптом. Склад в Боголюбово.` : "Карточка товара Органик Опт";
+    const d = p && details ? (details.weights.length ? `${p.title}: состав, хранение, пищевая ценность и граммовки от ${details.weights[0]} до ${details.weights.at(-1)} г. Органик Опт.` : `${p.title}: состав, хранение и способы применения. Органик Опт.`) : p ? `${p.title} (${p.category.title}) в ПЭТ-банках Easy-Open оптом. Склад в Боголюбово.` : "Карточка товара Органик Опт";
     return {
       meta: [
         { title: t },
@@ -61,8 +61,8 @@ function ProductPage() {
       ...(details.processing ? [["Способ обработки", details.processing]] : []),
       ...(c.id === "spices" ? [["Специи и пряности", p.title]] : []),
       ...(details.form ? [[c.id === "spices" ? "Форма выпуска специи и пряности" : "Форма выпуска", details.form]] : []),
-      ["Единиц в одном товаре", String(details.units)],
-      ["Вес товара, г", String(weight)],
+      ...(details.units != null ? [["Единиц в одном товаре", String(details.units)]] : []),
+      ...(details.weights.length ? [["Вес товара, г", String(weight)]] : []),
       ...("minimumTemperature" in details ? [["Минимальная температура", `${details.minimumTemperature}°C`]] : []),
     ] as [string, string][] : []),
     ["Упаковка", "прозрачная ПЭТ-банка, Easy-Open"],
@@ -99,12 +99,16 @@ function ProductPage() {
           <p className="text-sm text-muted-foreground">{c.title}</p>
           <h1 className="mt-2 text-3xl font-semibold leading-tight md:text-4xl">{p.title}</h1>
           <p className="mt-5 border-l-2 border-primary pl-4 text-lg italic text-muted-foreground">{details?.descriptionTitle ?? c.text}</p>
-          {details && (
+          {details && (details.weights.length > 0 || details.nutrition) && (
             <div className="mt-6">
-              <p className="text-sm font-semibold">Вес товара, г: <span className="text-primary">{weight}</span></p>
-              <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Вес товара, г">
-                {details.weights.map((value) => <Button key={value} size="sm" variant={weight === value ? "default" : "outline"} aria-pressed={weight === value} onClick={() => setWeight(value)}>{value}</Button>)}
-              </div>
+              {details.weights.length > 0 && (
+                <>
+                  <p className="text-sm font-semibold">Вес товара, г: <span className="text-primary">{weight}</span></p>
+                  <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Вес товара, г">
+                    {details.weights.map((value) => <Button key={value} size="sm" variant={weight === value ? "default" : "outline"} aria-pressed={weight === value} onClick={() => setWeight(value)}>{value}</Button>)}
+                  </div>
+                </>
+              )}
               {details.nutrition && (
                 <div className="mt-6 border-t pt-5">
                   <h2 className="text-sm font-semibold">Пищевая ценность продукта на 100 г</h2>

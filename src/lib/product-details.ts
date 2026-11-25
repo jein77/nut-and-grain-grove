@@ -9,10 +9,10 @@ export type ProductDetails = {
   weights: number[];
   defaultWeight?: number;
   form?: string;
-  units: number;
+  units?: number;
   minimumTemperature?: number;
-  maximumTemperature: number;
-  maximumHumidity: number;
+  maximumTemperature?: number;
+  maximumHumidity?: number;
   nutrition?: ProductNutrition;
   hashtags: string;
   usage?: string[];
@@ -248,6 +248,19 @@ export const BADIYAN_DETAILS = {
   usage: ["Добавляйте звёздочки в чай, кофе, компоты и глинтвейн во время заваривания.", "Подходит для маринадов, домашних заготовок, выпечки и мясных блюд.", "Перед подачей напитка или блюда звёздочки можно извлечь."],
 };
 
+export const ZIRA_DETAILS = {
+  slug: "spices-24",
+  descriptionTitle: "Зира молотая — тёплый пряный аромат для мяса, риса, овощей и бобовых.",
+  description: "Молотая зира (кумин) — ароматная специя с тёплым, землистым вкусом и лёгкой характерной горчинкой. Она подчёркивает вкус мяса и птицы, риса и плова, овощей, бобовых, супов и соусов. Подходит для маринадов и пряных смесей.",
+  storage: "Хранить плотно закрытым в сухом, прохладном и защищённом от света месте, вдали от источников тепла и влаги.",
+  composition: "зира молотая (кумин)",
+  weights: [],
+  type: "Моно приправы, специи и травы",
+  form: "Молотая",
+  hashtags: "#еда #специи #специи_и_приправы #приправа #продукты #зира #зира_молотая #кумин #зира_для_плова #пряности #специи_в_баночках #приправы_в_баночках #зира_натуральная #специи_для_мяса #специи_в_банках #зира_для_плова #приправа_для_плова",
+  usage: ["Добавляйте по вкусу в блюда из мяса и птицы, рис и плов, овощи, бобовые, супы и соусы.", "Используйте как приправу для маринадов и домашних пряных смесей.", "Для более равномерного вкуса сначала смешайте порошок с другими сухими специями или ингредиентами блюда."],
+};
+
 export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   "beer-1": {
     slug: "beer-1",
@@ -468,4 +481,5 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [HMELI_DETAILS.slug]: HMELI_DETAILS,
   [CUMIN_DETAILS.slug]: CUMIN_DETAILS,
   [BADIYAN_DETAILS.slug]: BADIYAN_DETAILS,
+  [ZIRA_DETAILS.slug]: ZIRA_DETAILS,
 };
