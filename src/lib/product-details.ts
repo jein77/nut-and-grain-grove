@@ -5,14 +5,14 @@ export type ProductDetails = {
   descriptionTitle: string;
   description: string;
   storage: string;
-  composition?: string;
+  composition: string;
   weights: number[];
   defaultWeight?: number;
   form?: string;
   units: number;
   minimumTemperature?: number;
-  maximumTemperature?: number;
-  maximumHumidity?: number;
+  maximumTemperature: number;
+  maximumHumidity: number;
   nutrition?: ProductNutrition;
   hashtags: string;
   usage?: string[];
@@ -248,23 +248,6 @@ export const BADIYAN_DETAILS = {
   usage: ["Добавляйте звёздочки в чай, кофе, компоты и глинтвейн во время заваривания.", "Подходит для маринадов, домашних заготовок, выпечки и мясных блюд.", "Перед подачей напитка или блюда звёздочки можно извлечь."],
 };
 
-// Состав, граммовки и пищевая ценность по этикетке не подтверждены — по правилу
-// клиента неподтверждённые поля не заполняем догадками и не показываем.
-export const ZIRA_DETAILS = {
-  slug: "spices-24",
-  descriptionTitle: "Тёплый пряный аромат для плова и восточных блюд.",
-  description: "Молотая зира — пряность с выраженным тёплым ароматом и насыщенным пряным вкусом. Её добавляют в плов, мясо и птицу, супы, тушёные овощи и блюда из бобовых. Используйте по вкусу, чтобы подчеркнуть характер блюда.",
-  storage: "Хранить в плотно закрытой упаковке в сухом месте, вдали от источников тепла и света. Срок годности — согласно маркировке упаковки.",
-  weights: [],
-  form: "Молотая",
-  units: 1,
-  type: "Моно приправы, специи и травы",
-  taste: "тёплый, пряный, с землистыми и ореховыми оттенками",
-  purpose: "плов, мясо и птица, супы, овощи, бобовые",
-  hashtags: "#еда #специи #специи_и_приправы #приправа #продукты #зира #зира_молотая #кумин #кумин_молотый #зира_для_плова #пряности #восточные_специи #специи_для_плова #специи_в_баночках #приправы_в_баночках #зира_натуральная #специи_для_мяса #специи_в_банках",
-  usage: ["Добавляйте понемногу по вкусу в плов, блюда из мяса и птицы, супы, тушёные овощи и бобовые.", "Для равномерного аромата вмешайте молотую зиру в блюдо во время приготовления."],
-};
-
 export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   "beer-1": {
     slug: "beer-1",
@@ -485,5 +468,4 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [HMELI_DETAILS.slug]: HMELI_DETAILS,
   [CUMIN_DETAILS.slug]: CUMIN_DETAILS,
   [BADIYAN_DETAILS.slug]: BADIYAN_DETAILS,
-  [ZIRA_DETAILS.slug]: ZIRA_DETAILS,
 };

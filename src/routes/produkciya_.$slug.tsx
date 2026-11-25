@@ -16,7 +16,7 @@ export const Route = createFileRoute("/produkciya_/$slug")({
     const p = loaderData ? getProduct(loaderData.slug) : undefined;
     const t = p ? `${p.title} оптом — Органик Опт` : "Товар — Органик Опт";
     const details = p ? PRODUCT_DETAILS[p.slug] : undefined;
-    const d = p && details && details.weights.length ? `${p.title}: состав, хранение, пищевая ценность и граммовки от ${details.weights[0]} до ${details.weights.at(-1)} г. Органик Опт.` : p ? `${p.title} (${p.category.title}) в ПЭТ-банках Easy-Open оптом. Склад в Боголюбово.` : "Карточка товара Органик Опт";
+    const d = p && details ? `${p.title}: состав, хранение, пищевая ценность и граммовки от ${details.weights[0]} до ${details.weights.at(-1)} г. Органик Опт.` : p ? `${p.title} (${p.category.title}) в ПЭТ-банках Easy-Open оптом. Склад в Боголюбово.` : "Карточка товара Органик Опт";
     return {
       meta: [
         { title: t },
@@ -62,7 +62,7 @@ function ProductPage() {
       ...(c.id === "spices" ? [["Специи и пряности", p.title]] : []),
       ...(details.form ? [[c.id === "spices" ? "Форма выпуска специи и пряности" : "Форма выпуска", details.form]] : []),
       ["Единиц в одном товаре", String(details.units)],
-      ...(details.weights.length ? [["Вес товара, г", String(weight)]] : []),
+      ["Вес товара, г", String(weight)],
       ...("minimumTemperature" in details ? [["Минимальная температура", `${details.minimumTemperature}°C`]] : []),
     ] as [string, string][] : []),
     ["Упаковка", "прозрачная ПЭТ-банка, Easy-Open"],
@@ -101,12 +101,10 @@ function ProductPage() {
           <p className="mt-5 border-l-2 border-primary pl-4 text-lg italic text-muted-foreground">{details?.descriptionTitle ?? c.text}</p>
           {details && (
             <div className="mt-6">
-              {details.weights.length > 0 && <>
-                <p className="text-sm font-semibold">Вес товара, г: <span className="text-primary">{weight}</span></p>
-                <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Вес товара, г">
-                  {details.weights.map((value) => <Button key={value} size="sm" variant={weight === value ? "default" : "outline"} aria-pressed={weight === value} onClick={() => setWeight(value)}>{value}</Button>)}
-                </div>
-              </>}
+              <p className="text-sm font-semibold">Вес товара, г: <span className="text-primary">{weight}</span></p>
+              <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Вес товара, г">
+                {details.weights.map((value) => <Button key={value} size="sm" variant={weight === value ? "default" : "outline"} aria-pressed={weight === value} onClick={() => setWeight(value)}>{value}</Button>)}
+              </div>
               {details.nutrition && (
                 <div className="mt-6 border-t pt-5">
                   <h2 className="text-sm font-semibold">Пищевая ценность продукта на 100 г</h2>
@@ -150,10 +148,8 @@ function ProductPage() {
             {details ? <><strong className="mb-3 block">{details.descriptionTitle}</strong>{details.description}<span hidden>{details.hashtags}</span></> : <>{p.title} — из раздела «{c.title}». {c.text} Упаковываем в прозрачные ПЭТ-банки с лёгким вскрытием Easy-Open: покупатель видит продукт на полке.</>}
           </p>
           {details && <>
-            {details.composition && <>
-              <h2 className="mt-8 text-2xl font-semibold">Состав</h2>
-              <p className="mt-4 text-sm leading-relaxed">{details.composition}</p>
-            </>}
+            <h2 className="mt-8 text-2xl font-semibold">Состав</h2>
+            <p className="mt-4 text-sm leading-relaxed">{details.composition}</p>
             <h2 className="mt-8 text-2xl font-semibold">Условия хранения</h2>
             <p className="mt-4 text-sm leading-relaxed">{details.storage}</p>
           </>}
