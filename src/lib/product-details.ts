@@ -248,6 +248,22 @@ export const BADIYAN_DETAILS = {
   usage: ["Добавляйте звёздочки в чай, кофе, компоты и глинтвейн во время заваривания.", "Подходит для маринадов, домашних заготовок, выпечки и мясных блюд.", "Перед подачей напитка или блюда звёздочки можно извлечь."],
 };
 
+export const ZIRA_DETAILS = {
+  slug: "spices-24",
+  descriptionTitle: "Тёплый пряный аромат для любимых блюд.",
+  description: "Молотая зира, или кумин, придаёт блюдам насыщенный пряный аромат с ореховыми и землистыми нотками. Подходит для плова, мяса, бобовых, соусов и маринадов.",
+  storage: "Храните плотно закрытой, в сухом месте, вдали от света и тепла.",
+  composition: "",
+  weights: [] as number[],
+  type: "Моно приправы, специи и травы",
+  form: "Молотый",
+  units: 1,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  hashtags: "#специи #пряности #зира #кумин #зира_молотая #специи_для_плова",
+  usage: ["Для плова и риса.", "Для мяса и маринадов.", "Для бобовых и хумуса.", "Для супов и овощей."],
+};
+
 export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   "beer-1": {
     slug: "beer-1",
@@ -468,4 +484,5 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [HMELI_DETAILS.slug]: HMELI_DETAILS,
   [CUMIN_DETAILS.slug]: CUMIN_DETAILS,
   [BADIYAN_DETAILS.slug]: BADIYAN_DETAILS,
+  [ZIRA_DETAILS.slug]: ZIRA_DETAILS,
 };
