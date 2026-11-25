@@ -8,9 +8,9 @@ describe("Зира молотая", () => {
   it("is spices-24 with client texts and no invented weights or composition", () => {
     expect(getProduct("spices-24")?.title).toBe("Зира молотая");
     const d = PRODUCT_DETAILS["spices-24"];
-    expect(d?.weights).toEqual([]);
+    expect(d?.weights).toEqual([100, 150, 200, 250, 300, 400, 500]);
+    expect(d?.nutrition).toEqual({ protein: 7.9, fat: 2.4, carbohydrate: 39.7, kcal: 186 });
     expect(d?.composition).toBe("");
-    expect(d?.nutrition).toBeUndefined();
   });
   it("uses the first new slide as preview", () => {
     const p = getProduct("spices-24")!;
