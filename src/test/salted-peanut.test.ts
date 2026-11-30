@@ -6,10 +6,10 @@ describe("Salted roasted peanut document", () => {
   const d = PRODUCT_DETAILS["beer-1"];
   if (!d) throw new Error("Salted peanut details missing");
   it("uses the requested product name", () => expect(getProduct("beer-1")?.title).toBe("Арахис жареный соленый"));
-  it("offers only documented 200 g excluding 1000, 2000, 3000", () => expect(d.weights).toEqual([200]));
+  it("offers all nine confirmed weights", () => expect(d.weights).toEqual([50, 100, 150, 200, 350, 500, 750, 1000, 1550]));
   it("defaults to 200 g", () => expect(d.defaultWeight).toBe(200));
-  it("contains peanuts and salt", () => expect(d.composition).toBe("Арахис, соль"));
-  it("has documented nutrition", () => expect(d.nutrition).toEqual({ protein: 28, fat: 48, carbohydrate: 11, kcal: 585 }));
+  it("contains peanuts and salt", () => expect(d.composition).toBe("арахис, соль"));
+  it("has documented nutrition", () => expect(d.nutrition).toEqual({ protein: 27, fat: 48, carbohydrate: 10, kcal: 580 }));
   it("is nuts", () => expect(d.type).toBe("Орехи"));
   it("has peanut taste", () => expect(d.taste).toBe("Арахис"));
   it("has peanut kind", () => expect(d.nutKind).toBe("Арахис"));

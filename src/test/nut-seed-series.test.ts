@@ -1,0 +1,44 @@
+import { describe, expect, it } from "vitest";
+import { PRODUCT_DETAILS, getProductComposition } from "@/lib/product-details";
+import { getProduct } from "@/lib/site";
+import { getProductGallery, getProductPreview } from "@/lib/product-images";
+
+for (const [slug, title, composition, nutrition] of [
+  ["nuts-5", "Фундук орех", "орех фундук", { protein: 16, fat: 63, carbohydrate: 18, kcal: 648 }],
+  ["nuts-6", "Пекан орех", "орех пекан", { protein: 9, fat: 72, carbohydrate: 14, kcal: 690 }],
+  ["nuts-7", "Тыквенные семечки", "семечки тыквенные", { protein: 30, fat: 49.1, carbohydrate: 4.7, kcal: 556 }],
+  ["nuts-8", "Семена чиа", "семена чиа", { protein: 16.5, fat: 30.7, carbohydrate: 42.1, kcal: 512 }],
+  ["nuts-10", "Фисташка сырая", "фисташка орех", { protein: 22, fat: 52, carbohydrate: 17, kcal: 620 }],
+  ["nuts-11", "Фисташка сырая очищенная", "фисташка орех", { protein: 22, fat: 52, carbohydrate: 17, kcal: 620 }],
+  ["beer-2", "Фисташка жареная соленая", "фисташка орех, соль", { protein: 21.1, fat: 45.8, carbohydrate: 17.3, kcal: 566 }],
+] as const) {
+  describe(slug, () => {
+    it("сохраняет отдельный товар", () => expect(getProduct(slug)?.title).toBe(title));
+    it("содержит состав клиента", () => expect(getProductComposition(slug)).toBe(composition));
+    it("предлагает девять подтверждённых фасовок", () => {
+      expect(PRODUCT_DETAILS[slug]?.weights).toEqual([50, 100, 150, 200, 350, 500, 750, 1000, 1550]);
+    });
+    it("показывает пищевую ценность клиента", () => expect(PRODUCT_DETAILS[slug]?.nutrition).toEqual(nutrition));
+    it("показывает собственные фото и одно фото хранения", () => {
+      const product = getProduct(slug);
+      if (!product) throw new Error(`Missing ${slug}`);
+      const gallery = getProductGallery(product);
+      expect(gallery).toHaveLength(4);
+      expect(getProductPreview(product)).toBe(gallery[0]);
+      expect(gallery[0]).not.toBe(product.category.image);
+      expect(new Set(gallery).size).toBe(4);
+    });
+  });
+}
+
+it("не переносит жареную обработку на сырые фисташки", () => {
+  expect(PRODUCT_DETAILS["nuts-10"]?.processing).toBe("Сырые");
+  expect(PRODUCT_DETAILS["nuts-11"]?.processing).toBe("Сырые");
+});
+it("не выдумывает обработку фундука и пекана", () => {
+  expect(PRODUCT_DETAILS["nuts-5"]?.processing).toBeUndefined();
+  expect(PRODUCT_DETAILS["nuts-6"]?.processing).toBeUndefined();
+});
+it("оставляет жареную обработку у солёной фисташки", () => {
+  expect(PRODUCT_DETAILS["beer-2"]?.processing).toBe("Жареные");
+});

@@ -1,3 +1,24 @@
+import hazelnutProduct from "@/assets/hazelnut-product.jpg.asset.json";
+import hazelnutWeight from "@/assets/hazelnut-weight.jpg.asset.json";
+import hazelnutNutrition from "@/assets/hazelnut-nutrition.jpg.asset.json";
+import pecanProduct from "@/assets/pecan-product.jpg.asset.json";
+import pecanWeight from "@/assets/pecan-weight.jpg.asset.json";
+import pecanNutrition from "@/assets/pecan-nutrition.jpg.asset.json";
+import pumpkinProduct from "@/assets/pumpkin-product.jpg.asset.json";
+import pumpkinWeight from "@/assets/pumpkin-weight.jpg.asset.json";
+import pumpkinNutrition from "@/assets/pumpkin-nutrition.jpg.asset.json";
+import chiaProduct from "@/assets/chia-product.jpg.asset.json";
+import chiaWeight from "@/assets/chia-weight.jpg.asset.json";
+import chiaNutrition from "@/assets/chia-nutrition.jpg.asset.json";
+import rawPistachioProduct from "@/assets/raw-pistachio-product.jpg.asset.json";
+import rawPistachioWeight from "@/assets/raw-pistachio-weight.jpg.asset.json";
+import rawPistachioNutrition from "@/assets/raw-pistachio-nutrition.jpg.asset.json";
+import peeledPistachioProduct from "@/assets/peeled-pistachio-product.jpg.asset.json";
+import peeledPistachioWeight from "@/assets/peeled-pistachio-weight.jpg.asset.json";
+import peeledPistachioNutrition from "@/assets/peeled-pistachio-nutrition.jpg.asset.json";
+import saltedPistachioProduct from "@/assets/salted-pistachio-product.jpg.asset.json";
+import saltedPistachioWeight from "@/assets/salted-pistachio-weight.jpg.asset.json";
+import saltedPistachioNutrition from "@/assets/salted-pistachio-nutrition.jpg.asset.json";
 import packaging from "@/assets/packaging-easyopen.jpg";
 import jar from "@/assets/jar-1000.png";
 import storageInfo from "@/assets/jar-storage.jpg.asset.json";
@@ -80,9 +101,9 @@ import provenceWeight from "@/assets/provence-weight.jpg";
 import peanutProduct from "@/assets/peanut-product.jpg";
 import peanutWeight from "@/assets/peanut-weight.jpg";
 import peanutNutrition from "@/assets/peanut-nutrition.jpg";
-import saltedPeanutProduct from "@/assets/salted-peanut-product.jpg";
-import saltedPeanutWeight from "@/assets/salted-peanut-weight.jpg";
-import saltedPeanutNutrition from "@/assets/salted-peanut-nutrition.jpg";
+import saltedPeanutProduct from "@/assets/salted-peanut-new-product.jpg.asset.json";
+import saltedPeanutWeight from "@/assets/salted-peanut-new-weight.jpg.asset.json";
+import saltedPeanutNutrition from "@/assets/salted-peanut-new-nutrition.jpg.asset.json";
 import mushroomWhite from "@/assets/mushroom-white-product.jpg";
 import badiyanHero from "@/assets/badiyan-hero.png.asset.json";
 import badiyanProps from "@/assets/badiyan-props.png.asset.json";
@@ -195,6 +216,12 @@ import shiitakeNutrition from "@/assets/shiitake-nutrition.jpg.asset.json";
 import walnutProduct from "@/assets/walnut-product.jpg.asset.json";
 import walnutWeight from "@/assets/walnut-weight.jpg.asset.json";
 import walnutNutrition from "@/assets/walnut-nutrition.jpg.asset.json";
+import almondProduct from "@/assets/almond-product.jpg.asset.json";
+import almondWeight from "@/assets/almond-weight.jpg.asset.json";
+import almondNutrition from "@/assets/almond-nutrition.jpg.asset.json";
+import cashewProduct from "@/assets/cashew-product.jpg.asset.json";
+import cashewWeight from "@/assets/cashew-weight.jpg.asset.json";
+import cashewNutrition from "@/assets/cashew-nutrition.jpg.asset.json";
 import fennelUsage from "@/assets/fennel-usage.jpg.asset.json";
 import fennelWeight from "@/assets/fennel-weight.jpg.asset.json";
 import fennelNutrition from "@/assets/fennel-nutrition.jpg.asset.json";
@@ -220,6 +247,14 @@ const LIGHT_STORAGE_SLIDES = new Set<string>([
 ]);
 
 const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
+  "nuts-5": [hazelnutProduct.url, hazelnutWeight.url, hazelnutNutrition.url],
+  "nuts-6": [pecanProduct.url, pecanWeight.url, pecanNutrition.url],
+  "nuts-7": [pumpkinProduct.url, pumpkinWeight.url, pumpkinNutrition.url],
+  "nuts-8": [chiaProduct.url, chiaWeight.url, chiaNutrition.url],
+  "nuts-10": [rawPistachioProduct.url, rawPistachioWeight.url, rawPistachioNutrition.url],
+  "nuts-11": [peeledPistachioProduct.url, peeledPistachioWeight.url, peeledPistachioNutrition.url],
+  "beer-2": [saltedPistachioProduct.url, saltedPistachioWeight.url, saltedPistachioNutrition.url],
+
   "spices-23": [badiyanHero.url, badiyanProps.url, badiyanStorage.url],
   "spices-24": [zira1.url, zira2.url, zira3.url],
   "spices-25": [cardamom1.url, cardamom2.url, cardamom3.url],
@@ -257,9 +292,11 @@ const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
   "mushrooms-8": [groundCordycepsProduct.url, groundCordycepsWeight.url, groundCordycepsNutrition.url],
   "mushrooms-9": [trametesProduct.url, trametesWeight.url, trametesNutrition.url],
   "mushrooms-10": [shiitakeProduct.url, shiitakeWeight.url, shiitakeNutrition.url],
-  "beer-1": [saltedPeanutProduct, saltedPeanutWeight, saltedPeanutNutrition],
+  "beer-1": [saltedPeanutProduct.url, saltedPeanutWeight.url, saltedPeanutNutrition.url],
   "nuts-1": [peanutProduct, peanutWeight, peanutNutrition],
   "nuts-2": [walnutProduct.url, walnutWeight.url, walnutNutrition.url],
+  "nuts-3": [almondProduct.url, almondWeight.url, almondNutrition.url],
+  "nuts-4": [cashewProduct.url, cashewWeight.url, cashewNutrition.url],
   "spices-22": [provenceProduct, provenceSpice, provenceWeight],
   "spices-8": [cinnamonSticksProduct, cinnamonSticksSpice, cinnamonSticksWeight],
   "spices-21": [italianProduct, italianSpice, italianWeight],
