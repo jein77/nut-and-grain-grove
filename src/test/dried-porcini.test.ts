@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { PRODUCT_DETAILS } from "@/lib/product-details";
 import { getProduct } from "@/lib/site";
 import { getProductGallery, getProductPreview } from "@/lib/product-images";
-import usagePhoto from "@/assets/dried-porcini-usage.jpg.asset.json";
+import usagePhoto from "@/assets/dried-porcini-new-dishes.jpg.asset.json";
 import weightPhoto from "@/assets/dried-porcini-weight.jpg.asset.json";
 import nutritionPhoto from "@/assets/dried-porcini-nutrition.jpg.asset.json";
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CATEGORIES, PRODUCTS, searchSite } from "@/lib/site";
 import { getProductGallery, getProductPreview } from "@/lib/product-images";
-import driedPorciniUsage from "@/assets/dried-porcini-usage.jpg.asset.json";
+import driedPorciniUsage from "@/assets/dried-porcini-new-dishes.jpg.asset.json";
 import groundPorciniUsage from "@/assets/ground-porcini-usage.jpg.asset.json";
 import mushroomBoletus from "@/assets/mushroom-boletus-product.jpg";
 import mushroomChampignon from "@/assets/mushroom-champignon-product.jpg";
@@ -19,12 +19,13 @@ describe("Раздел «Грибы»", () => {
       "Шампиньоны сушёные",
       "Грибы сушёные",
       "Гриб белый молотый",
+      "Ежовик Гребенчатый молотый",
     ]);
   });
 
   it("даёт каждому виду грибов свою карточку в каталоге", () => {
     const slugs = PRODUCTS.filter((p) => p.category.id === "mushrooms").map((p) => p.slug);
-    expect(slugs).toEqual(["mushrooms-1", "mushrooms-2", "mushrooms-3", "mushrooms-4", "mushrooms-5"]);
+    expect(slugs).toEqual(["mushrooms-1", "mushrooms-2", "mushrooms-3", "mushrooms-4", "mushrooms-5", "mushrooms-6"]);
   });
 
   it("находит сушёные белые грибы через поиск по сайту", () => {

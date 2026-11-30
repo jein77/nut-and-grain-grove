@@ -13,6 +13,7 @@
 - Use reference-edited product photography through shared category data so the homepage and catalog always show the same packaging.
 - Keep product-specific specifications in shared product detail data, keyed by stable slug, so edits affect only the intended product and can be tested independently.
 - New product-specific usage guidance belongs in the shared product details record; the detail page prefers it over legacy per-product fallbacks to keep new products isolated.
+- An explicitly empty product usage array hides the usage section, so products without confirmed instructions do not inherit unrelated guidance.
 - Optional product type, grind and purpose specifications live in shared detail records; the page renders them only when supplied to avoid applying mixture attributes to other products.
 - Optional nut taste, kind and processing specifications live in shared detail records; render only supplied fields and omit absent forms to avoid inventing product attributes.
 - Keep product galleries in shared product image data keyed by stable slug; derive catalog previews from the first gallery image so photo updates cannot diverge.
