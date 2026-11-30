@@ -106,6 +106,9 @@ import groundBayLeafWeight from "@/assets/bay-leaf-ground-weight.jpg.asset.json"
 import groundWhiteOnionUsage from "@/assets/white-onion-ground-usage.jpg.asset.json";
 import groundWhiteOnionProperties from "@/assets/white-onion-ground-properties.jpg.asset.json";
 import groundWhiteOnionWeight from "@/assets/white-onion-ground-weight.jpg.asset.json";
+import sweetPaprikaUsage from "@/assets/sweet-paprika-usage.jpg.asset.json";
+import sweetPaprikaProperties from "@/assets/sweet-paprika-properties.jpg.asset.json";
+import sweetPaprikaWeight from "@/assets/sweet-paprika-weight.jpg.asset.json";
 
 const STORAGE_PHOTO = storageInfo.url;
 const LIGHT_STORAGE_PHOTO = storageLightInfo.url;
@@ -134,6 +137,7 @@ const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
   "spices-26": [groundCorianderUsage, groundCorianderProperties, groundCorianderStorage],
   "spices-27": [groundBayLeafUsage.url, groundBayLeafProperties.url, groundBayLeafWeight.url, clovePackaging],
   "spices-28": [groundWhiteOnionUsage.url, groundWhiteOnionProperties.url, groundWhiteOnionWeight.url, clovePackaging],
+  "spices-29": [sweetPaprikaUsage.url, sweetPaprikaProperties.url, sweetPaprikaWeight.url, clovePackaging],
   "mushrooms-1": [mushroomWhite, mushroomPackaging, jar],
   "mushrooms-2": [mushroomBoletus, mushroomPackaging, jar],
   "mushrooms-3": [mushroomChampignon, mushroomPackaging, jar],

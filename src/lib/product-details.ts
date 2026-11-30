@@ -344,6 +344,27 @@ export const GROUND_WHITE_ONION_DETAILS: ProductDetails = {
   ],
 };
 
+export const SWEET_PAPRIKA_DETAILS: ProductDetails = {
+  slug: "spices-29",
+  descriptionTitle: "Паприка сладкая — мягкий пряный вкус и насыщенный красный цвет.",
+  description: "Сладкая молотая паприка придаёт блюдам мягкий сладковато-перечный вкус, нежный пряный аромат и насыщенный красно-оранжевый оттенок. Её удобно добавлять в мясные и овощные блюда, супы, соусы и маринады: пряность равномерно распределяется и делает привычные рецепты более выразительными.",
+  storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+  composition: "",
+  weights: [100, 150, 200, 250, 300, 400, 500],
+  defaultWeight: 100,
+  form: "Молотый",
+  units: 1,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  nutrition: { protein: 15, fat: 13, carbohydrate: 35, kcal: 320 },
+  hashtags: "",
+  usage: [
+    "Добавляйте во время приготовления или вместе с небольшим количеством масла — так паприка полнее раскрывает вкус, аромат и цвет.",
+    "Подходит для мясных и овощных блюд, супов, соусов, маринадов и домашней выпечки.",
+    "Сочетайте с чесноком, чёрным перцем, кориандром, тимьяном и лавровым листом.",
+  ],
+};
+
 export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   "beer-1": {
     slug: "beer-1",
@@ -569,4 +590,5 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [GROUND_CORIANDER_DETAILS.slug]: GROUND_CORIANDER_DETAILS,
   [GROUND_BAY_LEAF_DETAILS.slug]: GROUND_BAY_LEAF_DETAILS,
   [GROUND_WHITE_ONION_DETAILS.slug]: GROUND_WHITE_ONION_DETAILS,
+  [SWEET_PAPRIKA_DETAILS.slug]: SWEET_PAPRIKA_DETAILS,
 };
