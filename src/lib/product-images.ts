@@ -84,8 +84,6 @@ import saltedPeanutProduct from "@/assets/salted-peanut-product.jpg";
 import saltedPeanutWeight from "@/assets/salted-peanut-weight.jpg";
 import saltedPeanutNutrition from "@/assets/salted-peanut-nutrition.jpg";
 import mushroomWhite from "@/assets/mushroom-white-product.jpg";
-import mushroomBoletus from "@/assets/mushroom-boletus-product.jpg";
-import mushroomPackaging from "@/assets/mushroom-packaging.jpg";
 import badiyanHero from "@/assets/badiyan-hero.png.asset.json";
 import badiyanProps from "@/assets/badiyan-props.png.asset.json";
 import badiyanStorage from "@/assets/badiyan-storage.png.asset.json";
@@ -185,6 +183,9 @@ import chanterellesNutrition from "@/assets/chanterelles-nutrition.jpg.asset.jso
 import maitakeProduct from "@/assets/maitake-product.jpg.asset.json";
 import maitakeWeight from "@/assets/maitake-weight.jpg.asset.json";
 import maitakeNutrition from "@/assets/maitake-nutrition.jpg.asset.json";
+import reishiProduct from "@/assets/reishi-product.jpg.asset.json";
+import reishiWeight from "@/assets/reishi-weight.jpg.asset.json";
+import reishiNutrition from "@/assets/reishi-nutrition.jpg.asset.json";
 import fennelUsage from "@/assets/fennel-usage.jpg.asset.json";
 import fennelWeight from "@/assets/fennel-weight.jpg.asset.json";
 import fennelNutrition from "@/assets/fennel-nutrition.jpg.asset.json";
@@ -238,7 +239,7 @@ const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
   "salt-1": [orangeLentilsUsage.url, orangeLentilsWeight.url, orangeLentilsNutrition.url],
   "spices-36": [fennelUsage.url, fennelWeight.url, fennelNutrition.url],
   "mushrooms-1": [driedPorciniUsage.url, driedPorciniWeight.url, driedPorciniNutrition.url],
-  "mushrooms-2": [mushroomBoletus, mushroomPackaging, jar],
+  "mushrooms-2": [reishiProduct.url, reishiWeight.url, reishiNutrition.url],
   "mushrooms-3": [chanterellesUsage.url, chanterellesWeight.url, chanterellesNutrition.url],
   "mushrooms-4": [maitakeProduct.url, maitakeWeight.url, maitakeNutrition.url],
   "mushrooms-5": [groundPorciniUsage.url, groundPorciniWeight.url, groundPorciniNutrition.url],

@@ -3,10 +3,9 @@ import { CATEGORIES, PRODUCTS, searchSite } from "@/lib/site";
 import { getProductGallery, getProductPreview } from "@/lib/product-images";
 import driedPorciniUsage from "@/assets/dried-porcini-new-dishes.jpg.asset.json";
 import groundPorciniUsage from "@/assets/ground-porcini-usage.jpg.asset.json";
-import mushroomBoletus from "@/assets/mushroom-boletus-product.jpg";
+import reishiProduct from "@/assets/reishi-product.jpg.asset.json";
 import chanterellesUsage from "@/assets/chanterelles-usage.jpg.asset.json";
 import maitakeProduct from "@/assets/maitake-product.jpg.asset.json";
-import mushroomPackaging from "@/assets/mushroom-packaging.jpg";
 import berryPackaging from "@/assets/packaging-easyopen.jpg";
 
 describe("Раздел «Грибы»", () => {
@@ -15,7 +14,7 @@ describe("Раздел «Грибы»", () => {
     expect(mushrooms?.title).toBe("Грибы");
     expect(mushrooms?.items).toEqual([
       "Гриб белый сушеный",
-      "Подберёзовики сушёные",
+      "Рейши гриб молотый",
       "Лисички грибы сушеные",
       "Мейтаке гриб молотый",
       "Гриб белый молотый",
@@ -40,7 +39,7 @@ describe("Раздел «Грибы»", () => {
     const expected: Record<string, string> = {
       "mushrooms-1": driedPorciniUsage.url,
       "mushrooms-5": groundPorciniUsage.url,
-      "mushrooms-2": mushroomBoletus,
+      "mushrooms-2": reishiProduct.url,
       "mushrooms-3": chanterellesUsage.url,
       "mushrooms-4": maitakeProduct.url,
     };
@@ -56,9 +55,6 @@ describe("Раздел «Грибы»", () => {
     for (const product of PRODUCTS.filter((p) => p.category.id === "mushrooms")) {
       const gallery = getProductGallery(product);
       expect(gallery).not.toContain(berryPackaging);
-      if (["mushrooms-2"].includes(product.slug)) {
-        expect(gallery).toContain(mushroomPackaging);
-      }
     }
   });
 });
