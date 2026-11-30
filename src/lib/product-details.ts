@@ -407,6 +407,27 @@ export const ALLSPICE_DETAILS: ProductDetails = {
   ],
 };
 
+export const GREEN_PEPPERCORN_DETAILS: ProductDetails = {
+  slug: "spices-32",
+  descriptionTitle: "Перец зеленый горошек — свежие пряные нотки и мягкая перечная острота.",
+  description: "Зелёный перец горошком придаёт блюдам свежий пряный аромат и мягкую перечную остроту. Его используют в супах, соусах, мясных и рыбных блюдах, маринадах и овощных гарнирах. Целые горошины можно добавлять во время приготовления, а для более выразительного аромата — слегка измельчать перед добавлением.",
+  storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+  composition: "",
+  weights: [100, 150, 200, 250, 300, 400, 500],
+  defaultWeight: 100,
+  form: "Цельный (горошек)",
+  units: 1,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  nutrition: { protein: 12, fat: 2, carbohydrate: 75, kcal: 376 },
+  hashtags: "",
+  usage: [
+    "Слегка измельчайте горошины перед добавлением во время приготовления — так зелёный перец полнее раскрывает аромат.",
+    "Подходит для супов, соусов, мясных и рыбных блюд, маринадов и овощных гарниров.",
+    "Сочетайте с чесноком, тимьяном, розмарином, сливками и лимоном.",
+  ],
+};
+
 export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   "beer-1": {
     slug: "beer-1",
@@ -635,4 +656,5 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [SWEET_PAPRIKA_DETAILS.slug]: SWEET_PAPRIKA_DETAILS,
   [WHITE_PEPPERCORN_DETAILS.slug]: WHITE_PEPPERCORN_DETAILS,
   [ALLSPICE_DETAILS.slug]: ALLSPICE_DETAILS,
+  [GREEN_PEPPERCORN_DETAILS.slug]: GREEN_PEPPERCORN_DETAILS,
 };
