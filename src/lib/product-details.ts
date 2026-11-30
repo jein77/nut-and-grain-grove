@@ -553,6 +553,27 @@ export const BULGUR_DETAILS: ProductDetails = {
   ],
 };
 
+export const QUINOA_DETAILS: ProductDetails = {
+  slug: "grains-2",
+  descriptionTitle: "Киноа — нежные зёрна с мягким ореховым вкусом.",
+  description: "Белая киноа обладает мягким ореховым вкусом и нежной текстурой после приготовления. Она подходит для салатов, гарниров, супов и боулов, хорошо сочетается с овощами, рыбой, курицей и зеленью.",
+  storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+  composition: "",
+  weights: [200, 350, 500, 750, 1000, 1550],
+  defaultWeight: 500,
+  type: "Крупа",
+  units: 1,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  nutrition: { protein: 13, fat: 6, carbohydrate: 61, kcal: 360 },
+  hashtags: "",
+  usage: [
+    "Промойте киноа перед варкой и готовьте до мягкости — так вкус станет мягче, а зёрна сохранят нежную текстуру.",
+    "Подходит для салатов, гарниров, супов, боулов и фаршированных овощей.",
+    "Сочетайте с томатами, огурцами, рыбой, курицей, зеленью и лимонным соком.",
+  ],
+};
+
 export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   "beer-1": {
     slug: "beer-1",
@@ -788,4 +809,5 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [FENNEL_DETAILS.slug]: FENNEL_DETAILS,
   [BASMATI_DETAILS.slug]: BASMATI_DETAILS,
   [BULGUR_DETAILS.slug]: BULGUR_DETAILS,
+  [QUINOA_DETAILS.slug]: QUINOA_DETAILS,
 };
