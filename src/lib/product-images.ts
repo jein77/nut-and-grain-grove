@@ -145,6 +145,9 @@ import ptitimNutrition from "@/assets/ptitim-nutrition.jpg.asset.json";
 import brothNoodlesUsage from "@/assets/broth-noodles-usage.jpg.asset.json";
 import brothNoodlesWeight from "@/assets/broth-noodles-weight.jpg.asset.json";
 import brothNoodlesNutrition from "@/assets/broth-noodles-nutrition.jpg.asset.json";
+import splitPeasUsage from "@/assets/split-peas-usage.jpg.asset.json";
+import splitPeasWeight from "@/assets/split-peas-weight.jpg.asset.json";
+import splitPeasNutrition from "@/assets/split-peas-nutrition.jpg.asset.json";
 import fennelUsage from "@/assets/fennel-usage.jpg.asset.json";
 import fennelWeight from "@/assets/fennel-weight.jpg.asset.json";
 import fennelNutrition from "@/assets/fennel-nutrition.jpg.asset.json";
@@ -189,6 +192,7 @@ const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
   "grains-3": [orzoUsage.url, orzoWeight.url, orzoNutrition.url],
   "grains-4": [ptitimUsage.url, ptitimWeight.url, ptitimNutrition.url],
   "grains-9": [brothNoodlesUsage.url, brothNoodlesWeight.url, brothNoodlesNutrition.url],
+  "grains-10": [splitPeasUsage.url, splitPeasWeight.url, splitPeasNutrition.url],
   "spices-36": [fennelUsage.url, fennelWeight.url, fennelNutrition.url],
   "mushrooms-1": [mushroomWhite, mushroomPackaging, jar],
   "mushrooms-2": [mushroomBoletus, mushroomPackaging, jar],

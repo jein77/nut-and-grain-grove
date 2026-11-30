@@ -637,6 +637,26 @@ export const BROTH_NOODLES_DETAILS: ProductDetails = {
   ],
 };
 
+export const SPLIT_PEAS_DETAILS: ProductDetails = {
+  slug: "grains-10",
+  descriptionTitle: "Горох колотый — для густых супов и нежного пюре.",
+  description: "Колотый горох подходит для домашних супов, каш, пюре и начинок. При варке он становится мягким, придавая блюдам густую текстуру, и хорошо сочетается с овощами, мясом, грибами и зеленью.",
+  storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+  composition: "",
+  weights: [200, 350, 500, 750, 1000, 1550],
+  defaultWeight: 500,
+  units: 1,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  nutrition: { protein: 11, fat: 8.2, carbohydrate: 67, kcal: 370 },
+  hashtags: "",
+  usage: [
+    "Промойте горох перед варкой и готовьте на слабом огне до мягкости — так он равномерно разварится и придаст блюду нежную текстуру.",
+    "Подходит для гороховых супов, каш, пюре, начинок и овощных рагу.",
+    "Сочетайте с морковью, луком, грибами, мясом, чесноком и зеленью.",
+  ],
+};
+
 export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   "beer-1": {
     slug: "beer-1",
@@ -876,4 +896,5 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [ORZO_DETAILS.slug]: ORZO_DETAILS,
   [PTITIM_DETAILS.slug]: PTITIM_DETAILS,
   [BROTH_NOODLES_DETAILS.slug]: BROTH_NOODLES_DETAILS,
+  [SPLIT_PEAS_DETAILS.slug]: SPLIT_PEAS_DETAILS,
 };
