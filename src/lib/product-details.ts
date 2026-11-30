@@ -737,6 +737,26 @@ export const GREEN_LENTILS_DETAILS: ProductDetails = {
   ],
 };
 
+export const RICE_FLAKES_DETAILS: ProductDetails = {
+  slug: "grains-8",
+  descriptionTitle: "Рисовые хлопья — для каш, запеканок и десертов.",
+  description: "Рисовые хлопья подходят для домашних каш, запеканок, супов и десертов. Их мягкий вкус хорошо сочетается с молоком, фруктами, ягодами и овощами.",
+  storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+  composition: "",
+  weights: [200, 350, 500, 750, 1000, 1550],
+  defaultWeight: 500,
+  units: 1,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  nutrition: { protein: 7, fat: 1, carbohydrate: 74, kcal: 340 },
+  hashtags: "",
+  usage: [
+    "Готовьте хлопья в воде или молоке по инструкции на упаковке и помешивайте во время варки — так каша получится однородной.",
+    "Подходит для каш, запеканок, супов и десертов.",
+    "Сочетайте с молоком, яблоками, бананами, ягодами, тыквой и корицей.",
+  ],
+};
+
 export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   "beer-1": {
     slug: "beer-1",
@@ -981,4 +1001,5 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [GREEN_BUCKWHEAT_DETAILS.slug]: GREEN_BUCKWHEAT_DETAILS,
   [COUSCOUS_DETAILS.slug]: COUSCOUS_DETAILS,
   [GREEN_LENTILS_DETAILS.slug]: GREEN_LENTILS_DETAILS,
+  [RICE_FLAKES_DETAILS.slug]: RICE_FLAKES_DETAILS,
 };
