@@ -797,6 +797,26 @@ export const GROUND_PORCINI_DETAILS: ProductDetails = {
   ],
 };
 
+export const DRIED_PORCINI_DETAILS: ProductDetails = {
+  slug: "mushrooms-1",
+  descriptionTitle: "Гриб белый сушеный — для супов, соусов и ризотто.",
+  description: "Сушёный белый гриб придаёт насыщенный грибной аромат супам, соусам, гарнирам и ризотто. После замачивания его удобно добавлять в горячие блюда, сочетать с крупами, овощами и сливками.",
+  storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+  composition: "",
+  weights: [50, 80, 100, 150, 200, 350, 500],
+  defaultWeight: 100,
+  units: 1,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  nutrition: { protein: 30, fat: 6.8, carbohydrate: 27.9, kcal: 286 },
+  hashtags: "",
+  usage: [
+    "Промойте грибы, замочите в тёплой воде до размягчения и затем готовьте в супе или соусе — так кусочки станут мягкими и раскроют аромат.",
+    "Подходит для супов, соусов, гарниров, ризотто и запеканок.",
+    "Сочетайте с картофелем, рисом, гречкой, луком, сливками и зеленью.",
+  ],
+};
+
 export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   "beer-1": {
     slug: "beer-1",
@@ -1044,4 +1064,5 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [RICE_FLAKES_DETAILS.slug]: RICE_FLAKES_DETAILS,
   [ORANGE_LENTILS_DETAILS.slug]: ORANGE_LENTILS_DETAILS,
   [GROUND_PORCINI_DETAILS.slug]: GROUND_PORCINI_DETAILS,
+  [DRIED_PORCINI_DETAILS.slug]: DRIED_PORCINI_DETAILS,
 };

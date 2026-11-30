@@ -15,7 +15,7 @@ describe("Гриб белый молотый", () => {
   });
   it("adds a separate product with its own search anchor", () => {
     expect(getProduct("mushrooms-5")?.title).toBe("Гриб белый молотый");
-    expect(getProduct("mushrooms-1")?.title).toBe("Белые грибы сушёные");
+    expect(getProduct("mushrooms-1")?.title).toBe("Гриб белый сушеный");
     expect(searchSite("Гриб белый молотый")[0]?.hash).toBe("product-mushrooms-5");
   });
   it("uses the basmati gallery order and first photo as preview", () => {

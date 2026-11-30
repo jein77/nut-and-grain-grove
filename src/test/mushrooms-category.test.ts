@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { CATEGORIES, PRODUCTS, searchSite } from "@/lib/site";
 import { getProductGallery, getProductPreview } from "@/lib/product-images";
-import mushroomWhite from "@/assets/mushroom-white-product.jpg";
+import driedPorciniUsage from "@/assets/dried-porcini-usage.jpg.asset.json";
+import groundPorciniUsage from "@/assets/ground-porcini-usage.jpg.asset.json";
 import mushroomBoletus from "@/assets/mushroom-boletus-product.jpg";
 import mushroomChampignon from "@/assets/mushroom-champignon-product.jpg";
 import mushroomMix from "@/assets/mushroom-mix-product.jpg";
@@ -13,27 +14,29 @@ describe("Раздел «Грибы»", () => {
     const mushrooms = CATEGORIES.find((c) => c.id === "mushrooms");
     expect(mushrooms?.title).toBe("Грибы");
     expect(mushrooms?.items).toEqual([
-      "Белые грибы сушёные",
+      "Гриб белый сушеный",
       "Подберёзовики сушёные",
       "Шампиньоны сушёные",
       "Грибы сушёные",
+      "Гриб белый молотый",
     ]);
   });
 
   it("даёт каждому виду грибов свою карточку в каталоге", () => {
     const slugs = PRODUCTS.filter((p) => p.category.id === "mushrooms").map((p) => p.slug);
-    expect(slugs).toEqual(["mushrooms-1", "mushrooms-2", "mushrooms-3", "mushrooms-4"]);
+    expect(slugs).toEqual(["mushrooms-1", "mushrooms-2", "mushrooms-3", "mushrooms-4", "mushrooms-5"]);
   });
 
   it("находит сушёные белые грибы через поиск по сайту", () => {
-    const result = searchSite("Белые грибы").find((i) => i.title === "Белые грибы сушёные");
+    const result = searchSite("Гриб белый сушеный").find((i) => i.title === "Гриб белый сушеный");
     expect(result?.to).toBe("/produkciya");
     expect(result?.hash).toBe("product-mushrooms-1");
   });
 
   it("показывает у каждого вида грибов своё фото и в карточке, и в превью", () => {
     const expected: Record<string, string> = {
-      "mushrooms-1": mushroomWhite,
+      "mushrooms-1": driedPorciniUsage.url,
+      "mushrooms-5": groundPorciniUsage.url,
       "mushrooms-2": mushroomBoletus,
       "mushrooms-3": mushroomChampignon,
       "mushrooms-4": mushroomMix,
@@ -50,7 +53,9 @@ describe("Раздел «Грибы»", () => {
     for (const product of PRODUCTS.filter((p) => p.category.id === "mushrooms")) {
       const gallery = getProductGallery(product);
       expect(gallery).not.toContain(berryPackaging);
-      expect(gallery).toContain(mushroomPackaging);
+      if (["mushrooms-2", "mushrooms-3", "mushrooms-4"].includes(product.slug)) {
+        expect(gallery).toContain(mushroomPackaging);
+      }
     }
   });
 });
