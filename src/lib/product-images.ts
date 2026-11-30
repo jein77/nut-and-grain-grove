@@ -97,7 +97,9 @@ import zira3 from "@/assets/zira-ground-3.png.asset.json";
 import cardamom1 from "@/assets/cardamom-whole-1.png.asset.json";
 import cardamom2 from "@/assets/cardamom-whole-2.png.asset.json";
 import cardamom3 from "@/assets/cardamom-whole-3.png.asset.json";
-import groundCoriander from "@/assets/coriander-ground.jpg.asset.json";
+import groundCorianderUsage from "@/assets/coriander-ground-usage.jpg";
+import groundCorianderProperties from "@/assets/coriander-ground-properties.jpg";
+import groundCorianderStorage from "@/assets/coriander-ground-storage.jpg";
 
 const STORAGE_PHOTO = storageInfo.url;
 const LIGHT_STORAGE_PHOTO = storageLightInfo.url;
@@ -123,7 +125,7 @@ const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
   "spices-23": [badiyanHero.url, badiyanProps.url, badiyanStorage.url],
   "spices-24": [zira1.url, zira2.url, zira3.url],
   "spices-25": [cardamom1.url, cardamom2.url, cardamom3.url],
-  "spices-26": [groundCoriander.url],
+  "spices-26": [groundCorianderUsage, groundCorianderProperties, groundCorianderStorage],
   "mushrooms-1": [mushroomWhite, mushroomPackaging, jar],
   "mushrooms-2": [mushroomBoletus, mushroomPackaging, jar],
   "mushrooms-3": [mushroomChampignon, mushroomPackaging, jar],

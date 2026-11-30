@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import { PRODUCT_DETAILS, CORIANDER_DETAILS } from "@/lib/product-details";
 import { getProduct } from "@/lib/site";
 import { getProductGallery, getProductPreview } from "@/lib/product-images";
-import photo from "@/assets/coriander-ground.jpg.asset.json";
+import usagePhoto from "@/assets/coriander-ground-usage.jpg";
+import propertiesPhoto from "@/assets/coriander-ground-properties.jpg";
+import storagePhoto from "@/assets/coriander-ground-storage.jpg";
 
 describe("Кориандр молотый", () => {
   it("has all seven requested weights", () => {
@@ -16,11 +18,11 @@ describe("Кориандр молотый", () => {
     expect(PRODUCT_DETAILS["spices-13"]).toBe(CORIANDER_DETAILS);
     expect(CORIANDER_DETAILS.weights).toEqual([80, 100, 150, 200, 350, 500]);
   });
-  it("uses the uploaded photo for the gallery and catalog preview", () => {
+  it("uses the three matching posters and derives the preview from the first", () => {
     const product = getProduct("spices-26");
     if (!product) throw new Error("Missing ground coriander");
-    expect(getProductPreview(product)).toBe(photo.url);
-    expect(getProductGallery(product)[0]).toBe(photo.url);
-    expect(getProductGallery(product)).toHaveLength(2);
+    expect(getProductPreview(product)).toBe(usagePhoto);
+    expect(getProductGallery(product).slice(0, 3)).toEqual([usagePhoto, propertiesPhoto, storagePhoto]);
+    expect(getProductGallery(product)).toHaveLength(4);
   });
 });
