@@ -616,6 +616,27 @@ export const PTITIM_DETAILS: ProductDetails = {
   ],
 };
 
+export const BROTH_NOODLES_DETAILS: ProductDetails = {
+  slug: "grains-9",
+  descriptionTitle: "Лапша для бульона — тонкие макароны для домашних супов.",
+  description: "Тонкая короткая лапша подходит для бульонов и супов. Она хорошо сочетается с курицей, овощами, грибами и зеленью, дополняя привычные домашние блюда.",
+  storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+  composition: "",
+  weights: [200, 350, 500, 750, 1000, 1550],
+  defaultWeight: 500,
+  type: "Макаронные изделия",
+  units: 1,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  nutrition: { protein: 11.3, fat: 2.1, carbohydrate: 68, kcal: 345 },
+  hashtags: "",
+  usage: [
+    "Добавляйте лапшу в кипящий бульон ближе к концу приготовления и варите до мягкости — так она сохранит форму и не разварится.",
+    "Подходит для куриных бульонов, овощных, грибных и мясных супов.",
+    "Сочетайте с курицей, морковью, луком, грибами, петрушкой и укропом.",
+  ],
+};
+
 export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   "beer-1": {
     slug: "beer-1",
@@ -854,4 +875,5 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [QUINOA_DETAILS.slug]: QUINOA_DETAILS,
   [ORZO_DETAILS.slug]: ORZO_DETAILS,
   [PTITIM_DETAILS.slug]: PTITIM_DETAILS,
+  [BROTH_NOODLES_DETAILS.slug]: BROTH_NOODLES_DETAILS,
 };
