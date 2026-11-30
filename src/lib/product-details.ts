@@ -532,6 +532,27 @@ export const BASMATI_DETAILS: ProductDetails = {
   ],
 };
 
+export const BULGUR_DETAILS: ProductDetails = {
+  slug: "grains-1",
+  descriptionTitle: "Булгур — золотистая крупа с мягким ореховым вкусом.",
+  description: "Булгур — пшеничная крупа с мягким ореховым вкусом и приятной текстурой. Он подходит для гарниров, плова, салатов и супов, хорошо сочетается с овощами, мясом, грибами и зеленью.",
+  storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+  composition: "",
+  weights: [200, 350, 500, 750, 1000, 1550],
+  defaultWeight: 500,
+  type: "Крупа",
+  units: 1,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  nutrition: { protein: 14, fat: 1, carbohydrate: 72, kcal: 360 },
+  hashtags: "",
+  usage: [
+    "Варите булгур под крышкой до мягкости и дайте немного настояться — так крупа впитает влагу и сохранит приятную текстуру.",
+    "Подходит для гарниров, плова, салатов, супов и фаршированных овощей.",
+    "Сочетайте с томатами, грибами, курицей, зеленью, чесноком и зирой.",
+  ],
+};
+
 export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   "beer-1": {
     slug: "beer-1",
@@ -766,4 +787,5 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [DRIED_TOMATO_DETAILS.slug]: DRIED_TOMATO_DETAILS,
   [FENNEL_DETAILS.slug]: FENNEL_DETAILS,
   [BASMATI_DETAILS.slug]: BASMATI_DETAILS,
+  [BULGUR_DETAILS.slug]: BULGUR_DETAILS,
 };
