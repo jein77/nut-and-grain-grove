@@ -697,6 +697,26 @@ export const GREEN_BUCKWHEAT_DETAILS: ProductDetails = {
   ],
 };
 
+export const COUSCOUS_DETAILS: ProductDetails = {
+  slug: "grains-7",
+  descriptionTitle: "Кускус — для гарниров, салатов и домашних супов.",
+  description: "Кускус — небольшие крупинки с мягким вкусом, которые подходят для гарниров, салатов, супов и запеканок. Он хорошо сочетается с овощами, мясом, рыбой и зеленью.",
+  storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+  composition: "",
+  weights: [200, 350, 500, 750, 1000, 1550],
+  defaultWeight: 500,
+  units: 1,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  nutrition: { protein: 11, fat: 0.5, carbohydrate: 74, kcal: 350 },
+  hashtags: "",
+  usage: [
+    "Готовьте кускус в горячей воде или бульоне по инструкции на упаковке и разрыхлите вилкой перед подачей — так крупинки не слипнутся.",
+    "Подходит для гарниров, салатов, супов и запеканок.",
+    "Сочетайте с томатами, огурцами, курицей, рыбой, зеленью и оливковым маслом.",
+  ],
+};
+
 export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   "beer-1": {
     slug: "beer-1",
@@ -939,4 +959,5 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [SPLIT_PEAS_DETAILS.slug]: SPLIT_PEAS_DETAILS,
   [OAT_FLAKES_DETAILS.slug]: OAT_FLAKES_DETAILS,
   [GREEN_BUCKWHEAT_DETAILS.slug]: GREEN_BUCKWHEAT_DETAILS,
+  [COUSCOUS_DETAILS.slug]: COUSCOUS_DETAILS,
 };
