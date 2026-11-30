@@ -717,6 +717,26 @@ export const COUSCOUS_DETAILS: ProductDetails = {
   ],
 };
 
+export const GREEN_LENTILS_DETAILS: ProductDetails = {
+  slug: "grains-6",
+  descriptionTitle: "Чечевица зеленая — для сытных супов, гарниров и салатов.",
+  description: "Зелёная чечевица подходит для супов, гарниров, салатов и рагу. После варки она становится мягкой и хорошо сочетается с овощами, мясом, грибами и зеленью.",
+  storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+  composition: "",
+  weights: [200, 350, 500, 750, 1000, 1550],
+  defaultWeight: 500,
+  units: 1,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  nutrition: { protein: 20, fat: 1, carbohydrate: 55, kcal: 330 },
+  hashtags: "",
+  usage: [
+    "Промойте чечевицу перед варкой и готовьте на слабом огне до мягкости — так она приготовится равномерно и сохранит форму.",
+    "Подходит для супов, гарниров, салатов и овощного рагу.",
+    "Сочетайте с морковью, луком, томатами, грибами, чесноком и зеленью.",
+  ],
+};
+
 export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   "beer-1": {
     slug: "beer-1",
@@ -960,4 +980,5 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [OAT_FLAKES_DETAILS.slug]: OAT_FLAKES_DETAILS,
   [GREEN_BUCKWHEAT_DETAILS.slug]: GREEN_BUCKWHEAT_DETAILS,
   [COUSCOUS_DETAILS.slug]: COUSCOUS_DETAILS,
+  [GREEN_LENTILS_DETAILS.slug]: GREEN_LENTILS_DETAILS,
 };

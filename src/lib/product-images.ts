@@ -157,6 +157,9 @@ import greenBuckwheatNutrition from "@/assets/green-buckwheat-nutrition.jpg.asse
 import couscousUsage from "@/assets/couscous-usage.jpg.asset.json";
 import couscousWeight from "@/assets/couscous-weight.jpg.asset.json";
 import couscousNutrition from "@/assets/couscous-nutrition.jpg.asset.json";
+import greenLentilsUsage from "@/assets/green-lentils-usage.jpg.asset.json";
+import greenLentilsWeight from "@/assets/green-lentils-weight.jpg.asset.json";
+import greenLentilsNutrition from "@/assets/green-lentils-nutrition.jpg.asset.json";
 import fennelUsage from "@/assets/fennel-usage.jpg.asset.json";
 import fennelWeight from "@/assets/fennel-weight.jpg.asset.json";
 import fennelNutrition from "@/assets/fennel-nutrition.jpg.asset.json";
@@ -205,6 +208,7 @@ const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
   "grains-11": [oatFlakesUsage.url, oatFlakesWeight.url, oatFlakesNutrition.url],
   "grains-12": [greenBuckwheatUsage.url, greenBuckwheatWeight.url, greenBuckwheatNutrition.url],
   "grains-7": [couscousUsage.url, couscousWeight.url, couscousNutrition.url],
+  "grains-6": [greenLentilsUsage.url, greenLentilsWeight.url, greenLentilsNutrition.url],
   "spices-36": [fennelUsage.url, fennelWeight.url, fennelNutrition.url],
   "mushrooms-1": [mushroomWhite, mushroomPackaging, jar],
   "mushrooms-2": [mushroomBoletus, mushroomPackaging, jar],

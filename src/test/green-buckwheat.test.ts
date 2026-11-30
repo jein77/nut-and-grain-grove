@@ -20,8 +20,8 @@ describe("Гречка зеленая", () => {
     expect(getProductPreview(product)).toBe(usagePhoto.url);
     expect(searchSite("Гречка зеленая")[0]?.hash).toBe("product-grains-12");
   });
-  it("preserves the existing buckwheat product separately", () => {
-    expect(getProduct("grains-6")?.title).toBe("Гречка");
+  it("stays separate from green lentils", () => {
+    expect(getProduct("grains-6")?.title).toBe("Чечевица зеленая");
     expect(getProduct("grains-12")?.slug).toBe("grains-12");
   });
 });
