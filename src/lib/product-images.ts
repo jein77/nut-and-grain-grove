@@ -124,6 +124,9 @@ import cayenneWeight from "@/assets/cayenne-weight.jpg.asset.json";
 import blackPepperUsage from "@/assets/black-pepper-ground-usage.jpg.asset.json";
 import blackPepperProperties from "@/assets/black-pepper-ground-properties.jpg.asset.json";
 import blackPepperWeight from "@/assets/black-pepper-ground-weight.jpg.asset.json";
+import tomatoUsage from "@/assets/dried-tomato-usage.jpg.asset.json";
+import tomatoProperties from "@/assets/dried-tomato-properties.jpg.asset.json";
+import tomatoWeight from "@/assets/dried-tomato-weight.jpg.asset.json";
 
 const STORAGE_PHOTO = storageInfo.url;
 const LIGHT_STORAGE_PHOTO = storageLightInfo.url;
@@ -158,6 +161,7 @@ const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
   "spices-32": [greenPepperUsage.url, greenPepperProperties.url, pepperPackaging, greenPepperWeight.url],
   "spices-33": [cayenneUsage.url, cayenneProperties.url, pepperPackaging, cayenneWeight.url],
   "spices-34": [blackPepperUsage.url, blackPepperProperties.url, pepperPackaging, blackPepperWeight.url],
+  "spices-35": [tomatoUsage.url, tomatoProperties.url, pepperPackaging, tomatoWeight.url],
   "mushrooms-1": [mushroomWhite, mushroomPackaging, jar],
   "mushrooms-2": [mushroomBoletus, mushroomPackaging, jar],
   "mushrooms-3": [mushroomChampignon, mushroomPackaging, jar],

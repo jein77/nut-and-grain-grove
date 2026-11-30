@@ -470,6 +470,27 @@ export const GROUND_BLACK_PEPPER_DETAILS: ProductDetails = {
   ],
 };
 
+export const DRIED_TOMATO_DETAILS: ProductDetails = {
+  slug: "spices-35",
+  descriptionTitle: "Томаты сушеные — насыщенный томатный вкус в удобных хлопьях.",
+  description: "Сушеные томаты в хлопьях — простой способ добавить блюду насыщенный томатный вкус и яркий цвет. Их используют в пасте и пицце, соусах и супах, салатах, выпечке и овощных блюдах. Хлопья удобно дозировать, они быстро раскрывают вкус при готовке.",
+  storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+  composition: "",
+  weights: [100, 150, 200, 250, 300, 400, 500],
+  defaultWeight: 100,
+  form: "Хлопья",
+  units: 1,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  nutrition: { protein: 12, fat: 2, carbohydrate: 41, kcal: 230 },
+  hashtags: "",
+  usage: [
+    "Добавляйте в соусы и супы за 5–10 минут до готовности — хлопья успеют размягчиться и отдать вкус.",
+    "Подходит для пасты, пиццы, салатов, выпечки, омлетов и овощных блюд.",
+    "Сочетайте с базиликом, орегано, чесноком, оливковым маслом и сыром.",
+  ],
+};
+
 export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   "beer-1": {
     slug: "beer-1",
@@ -701,4 +722,5 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [GREEN_PEPPERCORN_DETAILS.slug]: GREEN_PEPPERCORN_DETAILS,
   [CAYENNE_DETAILS.slug]: CAYENNE_DETAILS,
   [GROUND_BLACK_PEPPER_DETAILS.slug]: GROUND_BLACK_PEPPER_DETAILS,
+  [DRIED_TOMATO_DETAILS.slug]: DRIED_TOMATO_DETAILS,
 };
