@@ -677,6 +677,26 @@ export const OAT_FLAKES_DETAILS: ProductDetails = {
   ],
 };
 
+export const GREEN_BUCKWHEAT_DETAILS: ProductDetails = {
+  slug: "grains-12",
+  descriptionTitle: "Гречка зеленая — для гарниров, каш и салатов.",
+  description: "Зелёная гречка обладает мягким вкусом и подходит для гарниров, каш, салатов и запеканок. Она хорошо сочетается с овощами, грибами и зеленью.",
+  storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+  composition: "",
+  weights: [200, 350, 500, 750, 1000, 1550],
+  defaultWeight: 500,
+  units: 1,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  nutrition: { protein: 13, fat: 3, carbohydrate: 68, kcal: 350 },
+  hashtags: "",
+  usage: [
+    "Промойте гречку перед варкой и готовьте на слабом огне до желаемой мягкости — так крупа приготовится равномерно и сохранит нежную текстуру.",
+    "Подходит для гарниров, каш, салатов и запеканок.",
+    "Сочетайте с грибами, морковью, луком, томатами, курицей и зеленью.",
+  ],
+};
+
 export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   "beer-1": {
     slug: "beer-1",
@@ -918,4 +938,5 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [BROTH_NOODLES_DETAILS.slug]: BROTH_NOODLES_DETAILS,
   [SPLIT_PEAS_DETAILS.slug]: SPLIT_PEAS_DETAILS,
   [OAT_FLAKES_DETAILS.slug]: OAT_FLAKES_DETAILS,
+  [GREEN_BUCKWHEAT_DETAILS.slug]: GREEN_BUCKWHEAT_DETAILS,
 };
