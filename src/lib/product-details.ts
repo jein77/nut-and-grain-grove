@@ -302,6 +302,27 @@ export const GROUND_CORIANDER_DETAILS: ProductDetails = {
   ],
 };
 
+export const GROUND_BAY_LEAF_DETAILS: ProductDetails = {
+  slug: "spices-27",
+  descriptionTitle: "Лавровый лист молотый — тёплый пряный аромат для любимых блюд.",
+  description: "Молотый лавровый лист придаёт блюдам тёплый пряный аромат с древесно-травяными нотками и лёгкой горчинкой. Его удобно добавлять в супы, бульоны, соусы, мясные и овощные блюда, а также в маринады. Молотый формат равномерно распределяется в блюде, поэтому достаточно небольшого количества.",
+  storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+  composition: "",
+  weights: [100, 150, 200, 250, 300, 400, 500],
+  defaultWeight: 100,
+  form: "Молотый",
+  units: 1,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  nutrition: { protein: 7.6, fat: 8.3, carbohydrate: 48.6, kcal: 313 },
+  hashtags: "",
+  usage: [
+    "Добавляйте в начале варки или тушения — так лавровый лист равномерно раскрывает аромат.",
+    "Подходит для супов, бульонов, мясных и овощных блюд, соусов и маринадов.",
+    "Сочетайте с чёрным перцем, гвоздикой, чесноком, тимьяном и петрушкой.",
+  ],
+};
+
 export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   "beer-1": {
     slug: "beer-1",
@@ -525,4 +546,5 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [ZIRA_DETAILS.slug]: ZIRA_DETAILS,
   [CARDAMOM_DETAILS.slug]: CARDAMOM_DETAILS,
   [GROUND_CORIANDER_DETAILS.slug]: GROUND_CORIANDER_DETAILS,
+  [GROUND_BAY_LEAF_DETAILS.slug]: GROUND_BAY_LEAF_DETAILS,
 };
