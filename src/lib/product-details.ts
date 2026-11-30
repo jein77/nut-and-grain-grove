@@ -657,6 +657,26 @@ export const SPLIT_PEAS_DETAILS: ProductDetails = {
   ],
 };
 
+export const OAT_FLAKES_DETAILS: ProductDetails = {
+  slug: "grains-11",
+  descriptionTitle: "Геркулес. Хлопья овсяные — для домашних каш и выпечки.",
+  description: "Овсяные хлопья подходят для каш, выпечки, запеканок и десертов. При приготовлении они становятся мягкими и хорошо сочетаются с молоком, фруктами, ягодами и орехами.",
+  storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+  composition: "",
+  weights: [200, 350, 500, 750, 1000, 1550],
+  defaultWeight: 500,
+  units: 1,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  nutrition: { protein: 12, fat: 6, carbohydrate: 62, kcal: 360 },
+  hashtags: "",
+  usage: [
+    "Всыпьте хлопья в горячую воду или молоко и готовьте до мягкости, помешивая — так каша получится нежной и однородной.",
+    "Подходит для каш, овсяного печенья, запеканок и десертов.",
+    "Сочетайте с молоком, яблоками, бананами, ягодами, орехами и корицей.",
+  ],
+};
+
 export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   "beer-1": {
     slug: "beer-1",
@@ -897,4 +917,5 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [PTITIM_DETAILS.slug]: PTITIM_DETAILS,
   [BROTH_NOODLES_DETAILS.slug]: BROTH_NOODLES_DETAILS,
   [SPLIT_PEAS_DETAILS.slug]: SPLIT_PEAS_DETAILS,
+  [OAT_FLAKES_DETAILS.slug]: OAT_FLAKES_DETAILS,
 };
