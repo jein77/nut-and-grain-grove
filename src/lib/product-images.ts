@@ -186,6 +186,15 @@ import maitakeNutrition from "@/assets/maitake-nutrition.jpg.asset.json";
 import reishiProduct from "@/assets/reishi-product.jpg.asset.json";
 import reishiWeight from "@/assets/reishi-weight.jpg.asset.json";
 import reishiNutrition from "@/assets/reishi-nutrition.jpg.asset.json";
+import trametesProduct from "@/assets/trametes-product.jpg.asset.json";
+import trametesWeight from "@/assets/trametes-weight.jpg.asset.json";
+import trametesNutrition from "@/assets/trametes-nutrition.jpg.asset.json";
+import shiitakeProduct from "@/assets/shiitake-product.jpg.asset.json";
+import shiitakeWeight from "@/assets/shiitake-weight.jpg.asset.json";
+import shiitakeNutrition from "@/assets/shiitake-nutrition.jpg.asset.json";
+import walnutProduct from "@/assets/walnut-product.jpg.asset.json";
+import walnutWeight from "@/assets/walnut-weight.jpg.asset.json";
+import walnutNutrition from "@/assets/walnut-nutrition.jpg.asset.json";
 import fennelUsage from "@/assets/fennel-usage.jpg.asset.json";
 import fennelWeight from "@/assets/fennel-weight.jpg.asset.json";
 import fennelNutrition from "@/assets/fennel-nutrition.jpg.asset.json";
@@ -246,8 +255,11 @@ const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
   "mushrooms-6": [lionsManeProduct.url, lionsManeWeight.url, lionsManeNutrition.url],
   "mushrooms-7": [cordycepsProduct.url, cordycepsWeight.url, cordycepsNutrition.url],
   "mushrooms-8": [groundCordycepsProduct.url, groundCordycepsWeight.url, groundCordycepsNutrition.url],
+  "mushrooms-9": [trametesProduct.url, trametesWeight.url, trametesNutrition.url],
+  "mushrooms-10": [shiitakeProduct.url, shiitakeWeight.url, shiitakeNutrition.url],
   "beer-1": [saltedPeanutProduct, saltedPeanutWeight, saltedPeanutNutrition],
   "nuts-1": [peanutProduct, peanutWeight, peanutNutrition],
+  "nuts-2": [walnutProduct.url, walnutWeight.url, walnutNutrition.url],
   "spices-22": [provenceProduct, provenceSpice, provenceWeight],
   "spices-8": [cinnamonSticksProduct, cinnamonSticksSpice, cinnamonSticksWeight],
   "spices-21": [italianProduct, italianSpice, italianWeight],

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { ArrowRight, Package } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { COMPANY, PRODUCTS, USAGE, getProduct } from "@/lib/site";
-import { TURMERIC_DETAILS, PEPPER_DETAILS, ONION_DETAILS, SEASONING_DETAILS, GARLIC_DETAILS, GINGER_DETAILS, HMELI_DETAILS, CLOVE_DETAILS, MUSTARD_DETAILS, CORIANDER_DETAILS, CUMIN_DETAILS, PRODUCT_DETAILS } from "@/lib/product-details";
+import { TURMERIC_DETAILS, PEPPER_DETAILS, ONION_DETAILS, SEASONING_DETAILS, GARLIC_DETAILS, GINGER_DETAILS, HMELI_DETAILS, CLOVE_DETAILS, MUSTARD_DETAILS, CORIANDER_DETAILS, CUMIN_DETAILS, PRODUCT_DETAILS, getProductComposition } from "@/lib/product-details";
 import { getProductGallery } from "@/lib/product-images";
 
 export const Route = createFileRoute("/produkciya_/$slug")({
@@ -149,11 +149,9 @@ function ProductPage() {
           <p className="mt-5 rounded-2xl border-l-2 border-primary bg-cream p-5 text-sm leading-relaxed">
             {details ? <><strong className="mb-3 block">{details.descriptionTitle}</strong>{details.description}<span hidden>{details.hashtags}</span></> : <>{p.title} — из раздела «{c.title}». {c.text} Упаковываем в прозрачные ПЭТ-банки с лёгким вскрытием Easy-Open: покупатель видит продукт на полке.</>}
           </p>
+          <h2 className="mt-8 text-2xl font-semibold">Состав</h2>
+          <p className="mt-4 text-sm leading-relaxed">{getProductComposition(slug) ?? "Уточняется"}</p>
           {details && <>
-            {details.composition && <>
-            <h2 className="mt-8 text-2xl font-semibold">Состав</h2>
-            <p className="mt-4 text-sm leading-relaxed">{details.composition}</p>
-            </>}
             <h2 className="mt-8 text-2xl font-semibold">Условия хранения</h2>
             <p className="mt-4 text-sm leading-relaxed">{details.storage}</p>
           </>}

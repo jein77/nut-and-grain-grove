@@ -865,6 +865,60 @@ export const GROUND_CORDYCEPS_DETAILS: ProductDetails = {
   usage: [],
 };
 
+export const TRAMETES_DETAILS: ProductDetails = {
+  slug: "mushrooms-9",
+  descriptionTitle: "Траметес гриб молотый.",
+  description: "Молотый мицелий траметеса разноцветного в прозрачной ПЭТ-банке с лёгким вскрытием Easy-Open.",
+  storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+  composition: "",
+  weights: [50, 80, 100, 150, 200, 350, 500],
+  defaultWeight: 100,
+  units: 1,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  nutrition: { protein: 2.9, fat: 0.2, carbohydrate: 3.5, kcal: 40 },
+  hashtags: "",
+  usage: [],
+};
+
+export const SHIITAKE_DETAILS: ProductDetails = {
+  slug: "mushrooms-10",
+  descriptionTitle: "Шиитаке гриб молотый.",
+  description: "Молотый мицелий шиитаке в прозрачной ПЭТ-банке с лёгким вскрытием Easy-Open.",
+  storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+  composition: "",
+  weights: [50, 80, 100, 150, 200, 350, 500],
+  defaultWeight: 100,
+  units: 1,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  nutrition: { protein: 2.2, fat: 0.3, carbohydrate: 5.2, kcal: 25.7 },
+  hashtags: "",
+  usage: [],
+};
+
+export const WALNUT_DETAILS: ProductDetails = {
+  slug: "nuts-2",
+  descriptionTitle: "Грецкий орех очищенный.",
+  description: "Очищенные ядра грецкого ореха в прозрачной ПЭТ-банке с лёгким вскрытием Easy-Open. Подходят для перекусов, салатов, завтраков и выпечки.",
+  storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+  composition: "",
+  weights: [50, 100, 150, 200, 350, 500, 750, 1000, 1550],
+  defaultWeight: 200,
+  type: "Орехи",
+  nutKind: "Грецкий орех",
+  units: 1,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  nutrition: { protein: 16.2, fat: 60.8, carbohydrate: 11.1, kcal: 656 },
+  hashtags: "",
+  usage: [
+    "Добавляйте ядра в готовое блюдо перед подачей — так они сохранят свою текстуру и ореховый вкус.",
+    "Подходит для салатов, каш, выпечки и десертов.",
+    "Сочетайте с сыром, мёдом, сухофруктами, яблоками и свежей зеленью.",
+  ],
+};
+
 export const REISHI_DETAILS: ProductDetails = {
   slug: "mushrooms-2",
   descriptionTitle: "Рейши гриб молотый.",
@@ -1171,4 +1225,11 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [CHANTERELLES_DETAILS.slug]: CHANTERELLES_DETAILS,
   [MAITAKE_DETAILS.slug]: MAITAKE_DETAILS,
   [REISHI_DETAILS.slug]: REISHI_DETAILS,
+  [TRAMETES_DETAILS.slug]: TRAMETES_DETAILS,
+  [SHIITAKE_DETAILS.slug]: SHIITAKE_DETAILS,
+  [WALNUT_DETAILS.slug]: WALNUT_DETAILS,
 };
+
+export function getProductComposition(slug: string): string | undefined {
+  return PRODUCT_DETAILS[slug]?.composition.trim() || undefined;
+}
