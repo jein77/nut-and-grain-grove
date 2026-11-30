@@ -386,6 +386,27 @@ export const WHITE_PEPPERCORN_DETAILS: ProductDetails = {
   ],
 };
 
+export const ALLSPICE_DETAILS: ProductDetails = {
+  slug: "spices-31",
+  descriptionTitle: "Перец душистый горошек — тёплый пряный аромат с нотками гвоздики и корицы.",
+  description: "Душистый перец горошком придаёт блюдам тёплый пряный аромат с нотками гвоздики, корицы и мускатного ореха. Целые горошины используют в супах, бульонах, маринадах, мясных блюдах и домашних заготовках. При нагревании пряность постепенно раскрывает аромат; перед подачей целые горошины можно извлечь.",
+  storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+  composition: "",
+  weights: [100, 150, 200, 250, 300, 400, 500],
+  defaultWeight: 100,
+  form: "Цельный (горошек)",
+  units: 1,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  nutrition: { protein: 10, fat: 3.5, carbohydrate: 39, kcal: 228 },
+  hashtags: "",
+  usage: [
+    "Добавляйте целые горошины во время варки или тушения — так душистый перец постепенно раскрывает аромат.",
+    "Подходит для супов, бульонов, маринадов, мясных блюд и домашних заготовок.",
+    "Сочетайте с лавровым листом, гвоздикой, корицей, чесноком и чёрным перцем.",
+  ],
+};
+
 export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   "beer-1": {
     slug: "beer-1",
@@ -613,4 +634,5 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [GROUND_WHITE_ONION_DETAILS.slug]: GROUND_WHITE_ONION_DETAILS,
   [SWEET_PAPRIKA_DETAILS.slug]: SWEET_PAPRIKA_DETAILS,
   [WHITE_PEPPERCORN_DETAILS.slug]: WHITE_PEPPERCORN_DETAILS,
+  [ALLSPICE_DETAILS.slug]: ALLSPICE_DETAILS,
 };
