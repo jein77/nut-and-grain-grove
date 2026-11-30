@@ -491,6 +491,27 @@ export const DRIED_TOMATO_DETAILS: ProductDetails = {
   ],
 };
 
+export const FENNEL_DETAILS: ProductDetails = {
+  slug: "spices-36",
+  descriptionTitle: "Фенхель сушеный — мягкий сладковато-анисовый аромат.",
+  description: "Семена фенхеля обладают мягким сладковатым вкусом с анисовыми нотками. Их добавляют в выпечку и хлеб, блюда из рыбы и овощей, маринады, соусы и травяной чай. Целые семена хорошо сохраняют аромат и раскрываются при прогреве.",
+  storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+  composition: "",
+  weights: [100, 150, 200, 250, 300, 400, 500],
+  defaultWeight: 100,
+  form: "Целый",
+  units: 1,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  nutrition: { protein: 10, fat: 3, carbohydrate: 66, kcal: 311 },
+  hashtags: "",
+  usage: [
+    "Слегка прогрейте семена на сухой сковороде 1–2 минуты перед добавлением — так аромат раскроется ярче.",
+    "Подходит для хлеба и выпечки, рыбы, овощных блюд, маринадов, соусов и травяного чая.",
+    "Сочетайте с укропом, кориандром, тмином, цитрусовой цедрой и чесноком.",
+  ],
+};
+
 export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   "beer-1": {
     slug: "beer-1",
@@ -723,4 +744,5 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [CAYENNE_DETAILS.slug]: CAYENNE_DETAILS,
   [GROUND_BLACK_PEPPER_DETAILS.slug]: GROUND_BLACK_PEPPER_DETAILS,
   [DRIED_TOMATO_DETAILS.slug]: DRIED_TOMATO_DETAILS,
+  [FENNEL_DETAILS.slug]: FENNEL_DETAILS,
 };

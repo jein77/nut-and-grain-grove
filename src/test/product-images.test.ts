@@ -49,6 +49,7 @@ describe("Storage infographic in product cards", () => {
     "spices-33",
     "spices-34",
     "spices-35",
+    "spices-36",
   ];
 
   it("keeps only one storage infographic: cards with their own light slide drop the dark copy", () => {
