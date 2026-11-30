@@ -21,12 +21,13 @@ describe("Раздел «Грибы»", () => {
       "Гриб белый молотый",
       "Ежовик Гребенчатый молотый",
       "Ежовик+Кордицепс",
+      "Кордицепс молотый",
     ]);
   });
 
   it("даёт каждому виду грибов свою карточку в каталоге", () => {
     const slugs = PRODUCTS.filter((p) => p.category.id === "mushrooms").map((p) => p.slug);
-    expect(slugs).toEqual(["mushrooms-1", "mushrooms-2", "mushrooms-3", "mushrooms-4", "mushrooms-5", "mushrooms-6", "mushrooms-7"]);
+    expect(slugs).toEqual(["mushrooms-1", "mushrooms-2", "mushrooms-3", "mushrooms-4", "mushrooms-5", "mushrooms-6", "mushrooms-7", "mushrooms-8"]);
   });
 
   it("находит сушёные белые грибы через поиск по сайту", () => {
