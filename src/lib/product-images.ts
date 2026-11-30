@@ -85,7 +85,6 @@ import saltedPeanutWeight from "@/assets/salted-peanut-weight.jpg";
 import saltedPeanutNutrition from "@/assets/salted-peanut-nutrition.jpg";
 import mushroomWhite from "@/assets/mushroom-white-product.jpg";
 import mushroomBoletus from "@/assets/mushroom-boletus-product.jpg";
-import mushroomMix from "@/assets/mushroom-mix-product.jpg";
 import mushroomPackaging from "@/assets/mushroom-packaging.jpg";
 import badiyanHero from "@/assets/badiyan-hero.png.asset.json";
 import badiyanProps from "@/assets/badiyan-props.png.asset.json";
@@ -183,6 +182,9 @@ import groundCordycepsNutrition from "@/assets/ground-cordyceps-nutrition.jpg.as
 import chanterellesUsage from "@/assets/chanterelles-usage.jpg.asset.json";
 import chanterellesWeight from "@/assets/chanterelles-weight.jpg.asset.json";
 import chanterellesNutrition from "@/assets/chanterelles-nutrition.jpg.asset.json";
+import maitakeProduct from "@/assets/maitake-product.jpg.asset.json";
+import maitakeWeight from "@/assets/maitake-weight.jpg.asset.json";
+import maitakeNutrition from "@/assets/maitake-nutrition.jpg.asset.json";
 import fennelUsage from "@/assets/fennel-usage.jpg.asset.json";
 import fennelWeight from "@/assets/fennel-weight.jpg.asset.json";
 import fennelNutrition from "@/assets/fennel-nutrition.jpg.asset.json";
@@ -238,7 +240,7 @@ const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
   "mushrooms-1": [driedPorciniUsage.url, driedPorciniWeight.url, driedPorciniNutrition.url],
   "mushrooms-2": [mushroomBoletus, mushroomPackaging, jar],
   "mushrooms-3": [chanterellesUsage.url, chanterellesWeight.url, chanterellesNutrition.url],
-  "mushrooms-4": [mushroomMix, mushroomPackaging, jar],
+  "mushrooms-4": [maitakeProduct.url, maitakeWeight.url, maitakeNutrition.url],
   "mushrooms-5": [groundPorciniUsage.url, groundPorciniWeight.url, groundPorciniNutrition.url],
   "mushrooms-6": [lionsManeProduct.url, lionsManeWeight.url, lionsManeNutrition.url],
   "mushrooms-7": [cordycepsProduct.url, cordycepsWeight.url, cordycepsNutrition.url],

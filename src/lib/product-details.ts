@@ -865,6 +865,22 @@ export const GROUND_CORDYCEPS_DETAILS: ProductDetails = {
   usage: [],
 };
 
+export const MAITAKE_DETAILS: ProductDetails = {
+  slug: "mushrooms-4",
+  descriptionTitle: "Мейтаке гриб молотый.",
+  description: "Молотый мицелий мейтаке в прозрачной ПЭТ-банке с лёгким вскрытием Easy-Open.",
+  storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+  composition: "",
+  weights: [50, 80, 100, 150, 200, 350, 500],
+  defaultWeight: 100,
+  units: 1,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  nutrition: { protein: 3.1, fat: 0.1, carbohydrate: 3, kcal: 25 },
+  hashtags: "",
+  usage: [],
+};
+
 export const CHANTERELLES_DETAILS: ProductDetails = {
   slug: "mushrooms-3",
   descriptionTitle: "Лисички грибы сушеные — для супов, соусов и ризотто.",
@@ -1137,4 +1153,5 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [LIONS_CORDYCEPS_DETAILS.slug]: LIONS_CORDYCEPS_DETAILS,
   [GROUND_CORDYCEPS_DETAILS.slug]: GROUND_CORDYCEPS_DETAILS,
   [CHANTERELLES_DETAILS.slug]: CHANTERELLES_DETAILS,
+  [MAITAKE_DETAILS.slug]: MAITAKE_DETAILS,
 };
