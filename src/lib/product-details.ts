@@ -777,6 +777,26 @@ export const ORANGE_LENTILS_DETAILS: ProductDetails = {
   ],
 };
 
+export const GROUND_PORCINI_DETAILS: ProductDetails = {
+  slug: "mushrooms-5",
+  descriptionTitle: "Гриб белый молотый — для супов, соусов и ризотто.",
+  description: "Молотый белый гриб добавляет грибной аромат супам, соусам, гарнирам и ризотто. Его удобно использовать в горячих блюдах и сочетать с овощами, крупами и сливками.",
+  storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+  composition: "",
+  weights: [50, 80, 100, 150, 200, 350, 500, 750, 1000],
+  defaultWeight: 200,
+  units: 1,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  nutrition: { protein: 30.3, fat: 14.3, carbohydrate: 9, kcal: 286 },
+  hashtags: "",
+  usage: [
+    "Добавляйте молотый гриб в горячий суп или соус во время приготовления и тщательно перемешивайте — так грибной аромат распределится по всему блюду.",
+    "Подходит для супов, соусов, гарниров, ризотто и запеканок.",
+    "Сочетайте с картофелем, рисом, гречкой, луком, сливками и зеленью.",
+  ],
+};
+
 export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   "beer-1": {
     slug: "beer-1",
@@ -1023,4 +1043,5 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [GREEN_LENTILS_DETAILS.slug]: GREEN_LENTILS_DETAILS,
   [RICE_FLAKES_DETAILS.slug]: RICE_FLAKES_DETAILS,
   [ORANGE_LENTILS_DETAILS.slug]: ORANGE_LENTILS_DETAILS,
+  [GROUND_PORCINI_DETAILS.slug]: GROUND_PORCINI_DETAILS,
 };

@@ -166,6 +166,9 @@ import riceFlakesNutrition from "@/assets/rice-flakes-nutrition.jpg.asset.json";
 import orangeLentilsUsage from "@/assets/orange-lentils-usage.jpg.asset.json";
 import orangeLentilsWeight from "@/assets/orange-lentils-weight.jpg.asset.json";
 import orangeLentilsNutrition from "@/assets/orange-lentils-nutrition.jpg.asset.json";
+import groundPorciniUsage from "@/assets/ground-porcini-usage.jpg.asset.json";
+import groundPorciniWeight from "@/assets/ground-porcini-weight.jpg.asset.json";
+import groundPorciniNutrition from "@/assets/ground-porcini-nutrition.jpg.asset.json";
 import fennelUsage from "@/assets/fennel-usage.jpg.asset.json";
 import fennelWeight from "@/assets/fennel-weight.jpg.asset.json";
 import fennelNutrition from "@/assets/fennel-nutrition.jpg.asset.json";
@@ -222,6 +225,7 @@ const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
   "mushrooms-2": [mushroomBoletus, mushroomPackaging, jar],
   "mushrooms-3": [mushroomChampignon, mushroomPackaging, jar],
   "mushrooms-4": [mushroomMix, mushroomPackaging, jar],
+  "mushrooms-5": [groundPorciniUsage.url, groundPorciniWeight.url, groundPorciniNutrition.url],
   "beer-1": [saltedPeanutProduct, saltedPeanutWeight, saltedPeanutNutrition],
   "nuts-1": [peanutProduct, peanutWeight, peanutNutrition],
   "spices-22": [provenceProduct, provenceSpice, provenceWeight],
