@@ -365,6 +365,27 @@ export const SWEET_PAPRIKA_DETAILS: ProductDetails = {
   ],
 };
 
+export const WHITE_PEPPERCORN_DETAILS: ProductDetails = {
+  slug: "spices-30",
+  descriptionTitle: "Перец белый горошек — выразительная острота и пряный аромат.",
+  description: "Белый перец горошком придаёт блюдам выразительную остроту и пряный аромат. Его используют в супах, светлых соусах, рыбных и мясных блюдах. Горошины можно добавлять целиком во время приготовления или измельчать непосредственно перед подачей, чтобы полнее раскрыть аромат.",
+  storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+  composition: "",
+  weights: [100, 150, 200, 250, 300, 400, 500],
+  defaultWeight: 100,
+  form: "Цельный (горошек)",
+  units: 1,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  nutrition: { protein: 10, fat: 2, carbohydrate: 42, kcal: 283 },
+  hashtags: "",
+  usage: [
+    "Измельчайте горошины перед добавлением или подачей — так белый перец полнее раскрывает аромат.",
+    "Подходит для супов, светлых соусов, рыбных и мясных блюд, овощных гарниров.",
+    "Сочетайте с чесноком, тимьяном, лавровым листом, сливками и лимоном.",
+  ],
+};
+
 export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   "beer-1": {
     slug: "beer-1",
@@ -591,4 +612,5 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [GROUND_BAY_LEAF_DETAILS.slug]: GROUND_BAY_LEAF_DETAILS,
   [GROUND_WHITE_ONION_DETAILS.slug]: GROUND_WHITE_ONION_DETAILS,
   [SWEET_PAPRIKA_DETAILS.slug]: SWEET_PAPRIKA_DETAILS,
+  [WHITE_PEPPERCORN_DETAILS.slug]: WHITE_PEPPERCORN_DETAILS,
 };
