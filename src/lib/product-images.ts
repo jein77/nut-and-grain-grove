@@ -127,6 +127,9 @@ import blackPepperWeight from "@/assets/black-pepper-ground-weight.jpg.asset.jso
 import tomatoUsage from "@/assets/dried-tomato-usage-v2.jpg.asset.json";
 import tomatoWeight from "@/assets/dried-tomato-weight-v2.jpg.asset.json";
 import tomatoNutrition from "@/assets/dried-tomato-nutrition-v2.jpg.asset.json";
+import basmatiUsage from "@/assets/basmati-usage.jpg.asset.json";
+import basmatiWeight from "@/assets/basmati-weight.jpg.asset.json";
+import basmatiNutrition from "@/assets/basmati-nutrition.jpg.asset.json";
 import fennelUsage from "@/assets/fennel-usage.jpg.asset.json";
 import fennelWeight from "@/assets/fennel-weight.jpg.asset.json";
 import fennelNutrition from "@/assets/fennel-nutrition.jpg.asset.json";
@@ -165,6 +168,7 @@ const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
   "spices-33": [cayenneUsage.url, cayenneProperties.url, pepperPackaging, cayenneWeight.url],
   "spices-34": [blackPepperUsage.url, blackPepperProperties.url, pepperPackaging, blackPepperWeight.url],
   "spices-35": [tomatoUsage.url, tomatoWeight.url, tomatoNutrition.url],
+  "grains-5": [basmatiUsage.url, basmatiWeight.url, basmatiNutrition.url],
   "spices-36": [fennelUsage.url, fennelWeight.url, fennelNutrition.url],
   "mushrooms-1": [mushroomWhite, mushroomPackaging, jar],
   "mushrooms-2": [mushroomBoletus, mushroomPackaging, jar],

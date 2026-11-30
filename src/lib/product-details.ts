@@ -512,6 +512,26 @@ export const FENNEL_DETAILS: ProductDetails = {
   ],
 };
 
+export const BASMATI_DETAILS: ProductDetails = {
+  slug: "grains-5",
+  descriptionTitle: "Басмати рис — длинные ароматные зёрна, которые остаются рассыпчатыми.",
+  description: "Басмати — длиннозерный рис с тонким ореховым ароматом. После варки зёрна вытягиваются в длину и остаются рассыпчатыми, поэтому рис хорошо подходит для плова, гарниров, салатов и блюд азиатской кухни.",
+  storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+  composition: "",
+  weights: [200, 350, 500, 750, 1000, 1550],
+  defaultWeight: 500,
+  units: 1,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  nutrition: { protein: 7, fat: 0.5, carbohydrate: 79, kcal: 350 },
+  hashtags: "",
+  usage: [
+    "Промойте рис до прозрачной воды и варите под крышкой 12–15 минут — зёрна останутся рассыпчатыми.",
+    "Подходит для плова, гарниров к мясу и рыбе, салатов и блюд азиатской кухни.",
+    "Сочетайте с овощами, курицей, карри, зирой, куркумой и зеленью.",
+  ],
+};
+
 export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   "beer-1": {
     slug: "beer-1",
@@ -745,4 +765,5 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [GROUND_BLACK_PEPPER_DETAILS.slug]: GROUND_BLACK_PEPPER_DETAILS,
   [DRIED_TOMATO_DETAILS.slug]: DRIED_TOMATO_DETAILS,
   [FENNEL_DETAILS.slug]: FENNEL_DETAILS,
+  [BASMATI_DETAILS.slug]: BASMATI_DETAILS,
 };
