@@ -85,7 +85,6 @@ import saltedPeanutWeight from "@/assets/salted-peanut-weight.jpg";
 import saltedPeanutNutrition from "@/assets/salted-peanut-nutrition.jpg";
 import mushroomWhite from "@/assets/mushroom-white-product.jpg";
 import mushroomBoletus from "@/assets/mushroom-boletus-product.jpg";
-import mushroomChampignon from "@/assets/mushroom-champignon-product.jpg";
 import mushroomMix from "@/assets/mushroom-mix-product.jpg";
 import mushroomPackaging from "@/assets/mushroom-packaging.jpg";
 import badiyanHero from "@/assets/badiyan-hero.png.asset.json";
@@ -181,6 +180,9 @@ import cordycepsNutrition from "@/assets/cordyceps-nutrition.jpg.asset.json";
 import groundCordycepsProduct from "@/assets/ground-cordyceps-product.jpg.asset.json";
 import groundCordycepsWeight from "@/assets/ground-cordyceps-weight.jpg.asset.json";
 import groundCordycepsNutrition from "@/assets/ground-cordyceps-nutrition.jpg.asset.json";
+import chanterellesUsage from "@/assets/chanterelles-usage.jpg.asset.json";
+import chanterellesWeight from "@/assets/chanterelles-weight.jpg.asset.json";
+import chanterellesNutrition from "@/assets/chanterelles-nutrition.jpg.asset.json";
 import fennelUsage from "@/assets/fennel-usage.jpg.asset.json";
 import fennelWeight from "@/assets/fennel-weight.jpg.asset.json";
 import fennelNutrition from "@/assets/fennel-nutrition.jpg.asset.json";
@@ -235,7 +237,7 @@ const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
   "spices-36": [fennelUsage.url, fennelWeight.url, fennelNutrition.url],
   "mushrooms-1": [driedPorciniUsage.url, driedPorciniWeight.url, driedPorciniNutrition.url],
   "mushrooms-2": [mushroomBoletus, mushroomPackaging, jar],
-  "mushrooms-3": [mushroomChampignon, mushroomPackaging, jar],
+  "mushrooms-3": [chanterellesUsage.url, chanterellesWeight.url, chanterellesNutrition.url],
   "mushrooms-4": [mushroomMix, mushroomPackaging, jar],
   "mushrooms-5": [groundPorciniUsage.url, groundPorciniWeight.url, groundPorciniNutrition.url],
   "mushrooms-6": [lionsManeProduct.url, lionsManeWeight.url, lionsManeNutrition.url],

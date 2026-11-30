@@ -4,7 +4,7 @@ import { getProductGallery, getProductPreview } from "@/lib/product-images";
 import driedPorciniUsage from "@/assets/dried-porcini-new-dishes.jpg.asset.json";
 import groundPorciniUsage from "@/assets/ground-porcini-usage.jpg.asset.json";
 import mushroomBoletus from "@/assets/mushroom-boletus-product.jpg";
-import mushroomChampignon from "@/assets/mushroom-champignon-product.jpg";
+import chanterellesUsage from "@/assets/chanterelles-usage.jpg.asset.json";
 import mushroomMix from "@/assets/mushroom-mix-product.jpg";
 import mushroomPackaging from "@/assets/mushroom-packaging.jpg";
 import berryPackaging from "@/assets/packaging-easyopen.jpg";
@@ -16,7 +16,7 @@ describe("Раздел «Грибы»", () => {
     expect(mushrooms?.items).toEqual([
       "Гриб белый сушеный",
       "Подберёзовики сушёные",
-      "Шампиньоны сушёные",
+      "Лисички грибы сушеные",
       "Грибы сушёные",
       "Гриб белый молотый",
       "Ежовик Гребенчатый молотый",
@@ -41,7 +41,7 @@ describe("Раздел «Грибы»", () => {
       "mushrooms-1": driedPorciniUsage.url,
       "mushrooms-5": groundPorciniUsage.url,
       "mushrooms-2": mushroomBoletus,
-      "mushrooms-3": mushroomChampignon,
+      "mushrooms-3": chanterellesUsage.url,
       "mushrooms-4": mushroomMix,
     };
     for (const [slug, photo] of Object.entries(expected)) {
@@ -56,7 +56,7 @@ describe("Раздел «Грибы»", () => {
     for (const product of PRODUCTS.filter((p) => p.category.id === "mushrooms")) {
       const gallery = getProductGallery(product);
       expect(gallery).not.toContain(berryPackaging);
-      if (["mushrooms-2", "mushrooms-3", "mushrooms-4"].includes(product.slug)) {
+      if (["mushrooms-2", "mushrooms-4"].includes(product.slug)) {
         expect(gallery).toContain(mushroomPackaging);
       }
     }

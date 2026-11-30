@@ -865,6 +865,26 @@ export const GROUND_CORDYCEPS_DETAILS: ProductDetails = {
   usage: [],
 };
 
+export const CHANTERELLES_DETAILS: ProductDetails = {
+  slug: "mushrooms-3",
+  descriptionTitle: "Лисички грибы сушеные — для супов, соусов и ризотто.",
+  description: "Сушёные лисички подходят для супов, соусов, гарниров и ризотто. После замачивания их удобно добавлять в горячие блюда и сочетать с крупами, овощами и сливками.",
+  storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+  composition: "",
+  weights: [50, 80, 100, 150, 200, 350, 500],
+  defaultWeight: 100,
+  units: 1,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  nutrition: { protein: 22.3, fat: 7.6, carbohydrate: 24, kcal: 261 },
+  hashtags: "",
+  usage: [
+    "Промойте лисички, замочите в тёплой воде до размягчения и затем готовьте в супе или соусе — так грибы станут мягкими и раскроют аромат.",
+    "Подходит для супов, соусов, гарниров, ризотто и запеканок.",
+    "Сочетайте с картофелем, рисом, луком, сливками и зеленью.",
+  ],
+};
+
 export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   "beer-1": {
     slug: "beer-1",
@@ -1116,4 +1136,5 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [LIONS_MANE_DETAILS.slug]: LIONS_MANE_DETAILS,
   [LIONS_CORDYCEPS_DETAILS.slug]: LIONS_CORDYCEPS_DETAILS,
   [GROUND_CORDYCEPS_DETAILS.slug]: GROUND_CORDYCEPS_DETAILS,
+  [CHANTERELLES_DETAILS.slug]: CHANTERELLES_DETAILS,
 };
