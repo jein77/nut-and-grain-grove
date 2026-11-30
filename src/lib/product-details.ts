@@ -595,6 +595,27 @@ export const ORZO_DETAILS: ProductDetails = {
   ],
 };
 
+export const PTITIM_DETAILS: ProductDetails = {
+  slug: "grains-4",
+  descriptionTitle: "Птитим — небольшие макароны в форме круглых зёрнышек.",
+  description: "Птитим — мелкие макаронные изделия округлой формы. Они подходят для гарниров, салатов, супов и запеканок, хорошо сочетаются с овощами, грибами, мясом и соусами.",
+  storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+  composition: "",
+  weights: [200, 350, 500, 750, 1000, 1550],
+  defaultWeight: 500,
+  type: "Макаронные изделия",
+  units: 1,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  nutrition: { protein: 10.3, fat: 1, carbohydrate: 74, kcal: 345.3 },
+  hashtags: "",
+  usage: [
+    "Всыпьте птитим в кипящую воду и варите до желаемой мягкости, периодически помешивая — так макароны приготовятся равномерно и не слипнутся.",
+    "Подходит для гарниров, салатов, супов, запеканок и блюд с соусами.",
+    "Сочетайте с томатами, грибами, курицей, сыром, зеленью и оливковым маслом.",
+  ],
+};
+
 export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   "beer-1": {
     slug: "beer-1",
@@ -832,4 +853,5 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [BULGUR_DETAILS.slug]: BULGUR_DETAILS,
   [QUINOA_DETAILS.slug]: QUINOA_DETAILS,
   [ORZO_DETAILS.slug]: ORZO_DETAILS,
+  [PTITIM_DETAILS.slug]: PTITIM_DETAILS,
 };
