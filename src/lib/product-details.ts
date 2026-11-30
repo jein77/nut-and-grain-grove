@@ -449,6 +449,27 @@ export const CAYENNE_DETAILS: ProductDetails = {
   ],
 };
 
+export const GROUND_BLACK_PEPPER_DETAILS: ProductDetails = {
+  slug: "spices-34",
+  descriptionTitle: "Перец черный молотый — классическая острота и пряный аромат.",
+  description: "Молотый чёрный перец — универсальная пряность с классической остротой и насыщенным пряным ароматом. Его добавляют в супы, салаты, мясные и рыбные блюда, гарниры, соусы и маринады. Молотый формат равномерно распределяется в блюде, поэтому перец удобно использовать как во время приготовления, так и перед подачей.",
+  storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+  composition: "",
+  weights: [100, 150, 200, 250, 300, 400, 500],
+  defaultWeight: 100,
+  form: "Молотый",
+  units: 1,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  nutrition: { protein: 14.7, fat: 3, carbohydrate: 41.6, kcal: 252 },
+  hashtags: "",
+  usage: [
+    "Добавляйте в конце приготовления или перед подачей — так чёрный перец лучше сохраняет аромат.",
+    "Подходит для супов, салатов, мясных и рыбных блюд, гарниров, соусов и маринадов.",
+    "Сочетайте с солью, чесноком, паприкой, лавровым листом и тимьяном.",
+  ],
+};
+
 export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   "beer-1": {
     slug: "beer-1",
@@ -679,4 +700,5 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [ALLSPICE_DETAILS.slug]: ALLSPICE_DETAILS,
   [GREEN_PEPPERCORN_DETAILS.slug]: GREEN_PEPPERCORN_DETAILS,
   [CAYENNE_DETAILS.slug]: CAYENNE_DETAILS,
+  [GROUND_BLACK_PEPPER_DETAILS.slug]: GROUND_BLACK_PEPPER_DETAILS,
 };
