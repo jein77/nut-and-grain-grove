@@ -163,6 +163,9 @@ import greenLentilsNutrition from "@/assets/green-lentils-nutrition.jpg.asset.js
 import riceFlakesUsage from "@/assets/rice-flakes-usage.jpg.asset.json";
 import riceFlakesWeight from "@/assets/rice-flakes-weight.jpg.asset.json";
 import riceFlakesNutrition from "@/assets/rice-flakes-nutrition.jpg.asset.json";
+import orangeLentilsUsage from "@/assets/orange-lentils-usage.jpg.asset.json";
+import orangeLentilsWeight from "@/assets/orange-lentils-weight.jpg.asset.json";
+import orangeLentilsNutrition from "@/assets/orange-lentils-nutrition.jpg.asset.json";
 import fennelUsage from "@/assets/fennel-usage.jpg.asset.json";
 import fennelWeight from "@/assets/fennel-weight.jpg.asset.json";
 import fennelNutrition from "@/assets/fennel-nutrition.jpg.asset.json";
@@ -213,6 +216,7 @@ const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
   "grains-7": [couscousUsage.url, couscousWeight.url, couscousNutrition.url],
   "grains-6": [greenLentilsUsage.url, greenLentilsWeight.url, greenLentilsNutrition.url],
   "grains-8": [riceFlakesUsage.url, riceFlakesWeight.url, riceFlakesNutrition.url],
+  "salt-1": [orangeLentilsUsage.url, orangeLentilsWeight.url, orangeLentilsNutrition.url],
   "spices-36": [fennelUsage.url, fennelWeight.url, fennelNutrition.url],
   "mushrooms-1": [mushroomWhite, mushroomPackaging, jar],
   "mushrooms-2": [mushroomBoletus, mushroomPackaging, jar],

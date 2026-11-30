@@ -757,6 +757,26 @@ export const RICE_FLAKES_DETAILS: ProductDetails = {
   ],
 };
 
+export const ORANGE_LENTILS_DETAILS: ProductDetails = {
+  slug: "salt-1",
+  descriptionTitle: "Чечевица оранжевая — для супов, пюре и домашних гарниров.",
+  description: "Оранжевая чечевица подходит для супов, пюре, гарниров и овощного рагу. Её мягкий вкус хорошо сочетается с овощами, грибами, пряностями и зеленью.",
+  storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+  composition: "",
+  weights: [200, 350, 500, 750, 1000, 1550],
+  defaultWeight: 500,
+  units: 1,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  nutrition: { protein: 24, fat: 1, carbohydrate: 51, kcal: 310 },
+  hashtags: "",
+  usage: [
+    "Промойте чечевицу перед варкой и готовьте на слабом огне до нужной мягкости — так удобно получить нежную основу для супа или пюре.",
+    "Подходит для супов, пюре, гарниров и овощного рагу.",
+    "Сочетайте с морковью, луком, томатами, тыквой, чесноком и зеленью.",
+  ],
+};
+
 export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   "beer-1": {
     slug: "beer-1",
@@ -1002,4 +1022,5 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [COUSCOUS_DETAILS.slug]: COUSCOUS_DETAILS,
   [GREEN_LENTILS_DETAILS.slug]: GREEN_LENTILS_DETAILS,
   [RICE_FLAKES_DETAILS.slug]: RICE_FLAKES_DETAILS,
+  [ORANGE_LENTILS_DETAILS.slug]: ORANGE_LENTILS_DETAILS,
 };
