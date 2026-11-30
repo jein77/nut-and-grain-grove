@@ -136,6 +136,9 @@ import bulgurNutrition from "@/assets/bulgur-nutrition.jpg.asset.json";
 import quinoaUsage from "@/assets/quinoa-usage.jpg.asset.json";
 import quinoaWeight from "@/assets/quinoa-weight.jpg.asset.json";
 import quinoaNutrition from "@/assets/quinoa-nutrition.jpg.asset.json";
+import orzoUsage from "@/assets/orzo-usage.jpg.asset.json";
+import orzoWeight from "@/assets/orzo-weight.jpg.asset.json";
+import orzoNutrition from "@/assets/orzo-nutrition.jpg.asset.json";
 import fennelUsage from "@/assets/fennel-usage.jpg.asset.json";
 import fennelWeight from "@/assets/fennel-weight.jpg.asset.json";
 import fennelNutrition from "@/assets/fennel-nutrition.jpg.asset.json";
@@ -177,6 +180,7 @@ const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
   "grains-5": [basmatiUsage.url, basmatiWeight.url, basmatiNutrition.url],
   "grains-1": [bulgurUsage.url, bulgurWeight.url, bulgurNutrition.url],
   "grains-2": [quinoaUsage.url, quinoaWeight.url, quinoaNutrition.url],
+  "grains-3": [orzoUsage.url, orzoWeight.url, orzoNutrition.url],
   "spices-36": [fennelUsage.url, fennelWeight.url, fennelNutrition.url],
   "mushrooms-1": [mushroomWhite, mushroomPackaging, jar],
   "mushrooms-2": [mushroomBoletus, mushroomPackaging, jar],

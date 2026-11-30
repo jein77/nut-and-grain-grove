@@ -574,6 +574,27 @@ export const QUINOA_DETAILS: ProductDetails = {
   ],
 };
 
+export const ORZO_DETAILS: ProductDetails = {
+  slug: "grains-3",
+  descriptionTitle: "Орзо — небольшие макароны в форме рисовых зёрен.",
+  description: "Орзо — короткие макаронные изделия, напоминающие рисовые зёрна. Они подходят для супов, салатов, гарниров и запеканок, хорошо сочетаются с овощами, грибами, курицей и соусами.",
+  storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+  composition: "",
+  weights: [200, 350, 500, 750, 1000, 1550],
+  defaultWeight: 500,
+  type: "Макаронные изделия",
+  units: 1,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  nutrition: { protein: 14.5, fat: 1.6, carbohydrate: 69.5, kcal: 356 },
+  hashtags: "",
+  usage: [
+    "Всыпьте орзо в кипящую воду и варите до желаемой мягкости, периодически помешивая — так макароны приготовятся равномерно и не слипнутся.",
+    "Подходит для супов, салатов, гарниров, запеканок и блюд с соусами.",
+    "Сочетайте с томатами, грибами, курицей, сыром, зеленью и оливковым маслом.",
+  ],
+};
+
 export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   "beer-1": {
     slug: "beer-1",
@@ -810,4 +831,5 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [BASMATI_DETAILS.slug]: BASMATI_DETAILS,
   [BULGUR_DETAILS.slug]: BULGUR_DETAILS,
   [QUINOA_DETAILS.slug]: QUINOA_DETAILS,
+  [ORZO_DETAILS.slug]: ORZO_DETAILS,
 };
