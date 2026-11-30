@@ -428,6 +428,27 @@ export const GREEN_PEPPERCORN_DETAILS: ProductDetails = {
   ],
 };
 
+export const CAYENNE_DETAILS: ProductDetails = {
+  slug: "spices-33",
+  descriptionTitle: "Перец Кайенский — яркая жгучая острота и насыщенный красный цвет.",
+  description: "Молотый кайенский перец придаёт блюдам яркую жгучую остроту и насыщенный красно-оранжевый оттенок. Его используют в супах, соусах, мясных блюдах, маринадах и овощных гарнирах. Пряность очень острая, поэтому её добавляют понемногу, постепенно доводя блюдо до нужной остроты.",
+  storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+  composition: "",
+  weights: [100, 150, 200, 250, 300, 400, 500],
+  defaultWeight: 100,
+  form: "Молотый",
+  units: 1,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  nutrition: { protein: 12, fat: 17, carbohydrate: 29, kcal: 320 },
+  hashtags: "",
+  usage: [
+    "Добавляйте понемногу во время приготовления, пробуя блюдо, — так кайенский перец даёт нужную остроту.",
+    "Подходит для супов, соусов, мясных блюд, маринадов и овощных гарниров.",
+    "Сочетайте с чесноком, паприкой, зирой, кориандром и лаймом.",
+  ],
+};
+
 export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   "beer-1": {
     slug: "beer-1",
@@ -657,4 +678,5 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [WHITE_PEPPERCORN_DETAILS.slug]: WHITE_PEPPERCORN_DETAILS,
   [ALLSPICE_DETAILS.slug]: ALLSPICE_DETAILS,
   [GREEN_PEPPERCORN_DETAILS.slug]: GREEN_PEPPERCORN_DETAILS,
+  [CAYENNE_DETAILS.slug]: CAYENNE_DETAILS,
 };
