@@ -323,6 +323,27 @@ export const GROUND_BAY_LEAF_DETAILS: ProductDetails = {
   ],
 };
 
+export const GROUND_WHITE_ONION_DETAILS: ProductDetails = {
+  slug: "spices-28",
+  descriptionTitle: "Лук белый молотый — насыщенный вкус и мягкий сладковатый аромат.",
+  description: "Молотый белый лук придаёт блюдам насыщенный луковый вкус и мягкий сладковатый аромат. Его удобно добавлять в супы, соусы, маринады, мясные и овощные блюда: пряность не требует очистки и нарезки, равномерно распределяется и быстро раскрывается во время приготовления.",
+  storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+  composition: "",
+  weights: [100, 150, 200, 250, 300, 400, 500],
+  defaultWeight: 100,
+  form: "Молотый",
+  units: 1,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  nutrition: { protein: 13.6, fat: 2.7, carbohydrate: 50.8, kcal: 280 },
+  hashtags: "",
+  usage: [
+    "Добавляйте во время варки, тушения или обжаривания — так молотый лук равномерно раскрывает вкус и аромат.",
+    "Подходит для супов, соусов, маринадов, мясных и овощных блюд, котлет и домашних заготовок.",
+    "Сочетайте с чесноком, чёрным перцем, паприкой, тимьяном и лавровым листом.",
+  ],
+};
+
 export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   "beer-1": {
     slug: "beer-1",
@@ -547,4 +568,5 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [CARDAMOM_DETAILS.slug]: CARDAMOM_DETAILS,
   [GROUND_CORIANDER_DETAILS.slug]: GROUND_CORIANDER_DETAILS,
   [GROUND_BAY_LEAF_DETAILS.slug]: GROUND_BAY_LEAF_DETAILS,
+  [GROUND_WHITE_ONION_DETAILS.slug]: GROUND_WHITE_ONION_DETAILS,
 };
