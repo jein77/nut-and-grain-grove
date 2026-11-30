@@ -282,6 +282,26 @@ export const CARDAMOM_DETAILS = {
   usage: ["Перед добавлением слегка раздавите коробочки — так аромат раскроется полнее.", "Подходит для чая, кофе, выпечки, десертов, плова и мясных блюд.", "Сочетайте с корицей, гвоздикой, имбирём, бадьяном и ванилью."],
 };
 
+export const GROUND_CORIANDER_DETAILS: ProductDetails = {
+  slug: "spices-26",
+  descriptionTitle: "Кориандр молотый — тёплый пряный аромат для любимых блюд.",
+  description: "Молотый кориандр придаёт блюдам мягкий пряный вкус и лёгкие цитрусовые нотки. Его удобно добавлять в супы, соусы, маринады, мясные и овощные блюда, а также в несладкую выпечку.",
+  storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+  composition: "",
+  weights: [100, 150, 200, 250, 300, 400, 500],
+  form: "Молотый",
+  units: 1,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  nutrition: { protein: 12.4, fat: 17.8, carbohydrate: 13.1, kcal: 262 },
+  hashtags: "",
+  usage: [
+    "Добавляйте во время приготовления или вместе с небольшим количеством масла — так кориандр полнее раскрывает аромат.",
+    "Подходит для супов, соусов, маринадов, мясных и овощных блюд, несладкой выпечки.",
+    "Сочетайте с зирой, паприкой, чесноком, куркумой и чёрным перцем.",
+  ],
+};
+
 export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   "beer-1": {
     slug: "beer-1",
@@ -504,4 +524,5 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [BADIYAN_DETAILS.slug]: BADIYAN_DETAILS,
   [ZIRA_DETAILS.slug]: ZIRA_DETAILS,
   [CARDAMOM_DETAILS.slug]: CARDAMOM_DETAILS,
+  [GROUND_CORIANDER_DETAILS.slug]: GROUND_CORIANDER_DETAILS,
 };
