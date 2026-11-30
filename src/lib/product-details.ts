@@ -870,7 +870,7 @@ export const TRAMETES_DETAILS: ProductDetails = {
   descriptionTitle: "Траметес гриб молотый.",
   description: "Молотый мицелий траметеса разноцветного в прозрачной ПЭТ-банке с лёгким вскрытием Easy-Open.",
   storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
-  composition: "",
+  composition: "Траметес разноцветный мицелий 100%",
   weights: [50, 80, 100, 150, 200, 350, 500],
   defaultWeight: 100,
   units: 1,

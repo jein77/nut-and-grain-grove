@@ -8,7 +8,7 @@ describe("Подтверждённый состав", () => {
   it("не выводит название неизвестного товара как состав", () => {
     expect(getProductComposition("dried-6")).toBeUndefined();
   });
-  it("не придумывает состав траметеса", () => {
-    expect(getProductComposition("mushrooms-9")).toBeUndefined();
+  it("выводит подтверждённый клиентом состав траметеса", () => {
+    expect(getProductComposition("mushrooms-9")).toBe("Траметес разноцветный мицелий 100%");
   });
 });
