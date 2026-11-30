@@ -175,6 +175,9 @@ import driedPorciniNutrition from "@/assets/dried-porcini-nutrition.jpg.asset.js
 import lionsManeProduct from "@/assets/lions-mane-product.jpg.asset.json";
 import lionsManeWeight from "@/assets/lions-mane-weight.jpg.asset.json";
 import lionsManeNutrition from "@/assets/lions-mane-nutrition.jpg.asset.json";
+import cordycepsProduct from "@/assets/cordyceps-product.jpg.asset.json";
+import cordycepsWeight from "@/assets/cordyceps-weight.jpg.asset.json";
+import cordycepsNutrition from "@/assets/cordyceps-nutrition.jpg.asset.json";
 import fennelUsage from "@/assets/fennel-usage.jpg.asset.json";
 import fennelWeight from "@/assets/fennel-weight.jpg.asset.json";
 import fennelNutrition from "@/assets/fennel-nutrition.jpg.asset.json";
@@ -233,6 +236,7 @@ const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
   "mushrooms-4": [mushroomMix, mushroomPackaging, jar],
   "mushrooms-5": [groundPorciniUsage.url, groundPorciniWeight.url, groundPorciniNutrition.url],
   "mushrooms-6": [lionsManeProduct.url, lionsManeWeight.url, lionsManeNutrition.url],
+  "mushrooms-7": [cordycepsProduct.url, cordycepsWeight.url, cordycepsNutrition.url],
   "beer-1": [saltedPeanutProduct, saltedPeanutWeight, saltedPeanutNutrition],
   "nuts-1": [peanutProduct, peanutWeight, peanutNutrition],
   "spices-22": [provenceProduct, provenceSpice, provenceWeight],

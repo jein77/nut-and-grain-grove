@@ -833,6 +833,22 @@ export const LIONS_MANE_DETAILS: ProductDetails = {
   usage: [],
 };
 
+export const LIONS_CORDYCEPS_DETAILS: ProductDetails = {
+  slug: "mushrooms-7",
+  descriptionTitle: "Ежовик+Кордицепс.",
+  description: "Ежовик и кордицепс — молотый мицелий в прозрачной ПЭТ-банке с лёгким вскрытием Easy-Open.",
+  storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+  composition: "",
+  weights: [50, 80, 100, 150, 200, 350, 500],
+  defaultWeight: 100,
+  units: 1,
+  maximumTemperature: 25,
+  maximumHumidity: 75,
+  nutrition: { protein: 3.5, fat: 0.3, carbohydrate: 4.5, kcal: 33 },
+  hashtags: "",
+  usage: [],
+};
+
 export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   "beer-1": {
     slug: "beer-1",
@@ -1082,4 +1098,5 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [GROUND_PORCINI_DETAILS.slug]: GROUND_PORCINI_DETAILS,
   [DRIED_PORCINI_DETAILS.slug]: DRIED_PORCINI_DETAILS,
   [LIONS_MANE_DETAILS.slug]: LIONS_MANE_DETAILS,
+  [LIONS_CORDYCEPS_DETAILS.slug]: LIONS_CORDYCEPS_DETAILS,
 };
