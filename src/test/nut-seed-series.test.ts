@@ -76,3 +76,11 @@ it("не выдумывает обработку фундука и пекана"
 it("оставляет жареную обработку у солёной фисташки", () => {
   expect(PRODUCT_DETAILS["beer-2"]?.processing).toBe("Жареные");
 });
+describe("bakery-3", () => {
+  it("переименован в «Кунжутная смесь»", () => expect(getProduct("bakery-3")?.title).toBe("Кунжутная смесь"));
+  it("содержит состав клиента", () => expect(getProductComposition("bakery-3")).toBe("кунжут семена"));
+  it("фасовки и питание", () => {
+    expect(PRODUCT_DETAILS["bakery-3"]?.weights).toEqual([100, 150, 200, 350, 500, 750, 1000, 1550]);
+    expect(PRODUCT_DETAILS["bakery-3"]?.nutrition).toEqual({ protein: 19, fat: 49, carbohydrate: 12, kcal: 570 });
+  });
+});
