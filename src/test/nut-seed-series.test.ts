@@ -110,3 +110,11 @@ describe("dried-3", () => {
     expect(PRODUCT_DETAILS["dried-3"]?.nutrition).toEqual({ protein: 2.1, fat: 0.7, carbohydrate: 64, kcal: 271 });
   });
 });
+
+describe("dried-4", () => {
+  it("состав «виноград сушеный»", () => expect(getProductComposition("dried-4")).toBe("виноград сушеный"));
+  it("фасовки и питание «Изюм Малаяр»", () => {
+    expect(PRODUCT_DETAILS["dried-4"]?.weights).toEqual([100, 150, 200, 350, 500, 750, 1000, 1550]);
+    expect(PRODUCT_DETAILS["dried-4"]?.nutrition).toEqual({ protein: 6, fat: 11, carbohydrate: 52, kcal: 232 });
+  });
+});

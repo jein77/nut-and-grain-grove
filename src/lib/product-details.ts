@@ -1140,7 +1140,21 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
       "Сочетайте с йогуртом, фруктами, овощами и сухофруктами.",
     ],
   },
-  "dried-3": {
+  "dried-4": {
+    slug: "dried-4",
+    descriptionTitle: "Изюм Малаяр.",
+    description: "Изюм Малаяр в прозрачной ПЭТ-банке с лёгким вскрытием Easy-Open.",
+    storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+    composition: "виноград сушеный",
+    weights: [100, 150, 200, 350, 500, 750, 1000, 1550],
+    defaultWeight: 200,
+    units: 1,
+    maximumTemperature: 25,
+    maximumHumidity: 75,
+    nutrition: { protein: 6, fat: 11, carbohydrate: 52, kcal: 232 },
+    hashtags: "",
+    usage: [],
+  },  "dried-3": {
     slug: "dried-3",
     descriptionTitle: "Изюм Голден.",
     description: "Изюм Голден в прозрачной ПЭТ-банке с лёгким вскрытием Easy-Open.",
