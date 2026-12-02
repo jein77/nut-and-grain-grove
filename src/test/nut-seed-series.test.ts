@@ -102,3 +102,11 @@ describe("nuts-13", () => {
     expect(PRODUCT_DETAILS["nuts-13"]?.nutrition).toEqual({ protein: 20.7, fat: 52, carbohydrate: 3.4, kcal: 573 });
   });
 });
+
+describe("dried-3", () => {
+  it("состав «виноград сушеный»", () => expect(getProductComposition("dried-3")).toBe("виноград сушеный"));
+  it("фасовки и питание «Изюм Голден»", () => {
+    expect(PRODUCT_DETAILS["dried-3"]?.weights).toEqual([100, 150, 200, 350, 500, 750, 1000, 1550]);
+    expect(PRODUCT_DETAILS["dried-3"]?.nutrition).toEqual({ protein: 2.1, fat: 0.7, carbohydrate: 64, kcal: 271 });
+  });
+});
