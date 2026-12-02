@@ -4,6 +4,9 @@ import hazelnutNutrition from "@/assets/hazelnut-nutrition.jpg.asset.json";
 import pecanProduct from "@/assets/pecan-product.jpg.asset.json";
 import pecanWeight from "@/assets/pecan-weight.jpg.asset.json";
 import pecanNutrition from "@/assets/pecan-nutrition.jpg.asset.json";
+import candiedProduct from "@/assets/candied-fruit-product.jpg.asset.json";
+import candiedWeight from "@/assets/candied-fruit-weight.jpg.asset.json";
+import candiedNutrition from "@/assets/candied-fruit-nutrition.jpg.asset.json";
 import kuragaProduct from "@/assets/kuraga-extra-product.jpg.asset.json";
 import kuragaWeight from "@/assets/kuraga-extra-weight.jpg.asset.json";
 import kuragaNutrition from "@/assets/kuraga-extra-nutrition.jpg.asset.json";
@@ -273,6 +276,7 @@ const LIGHT_STORAGE_SLIDES = new Set<string>([
 const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
   "nuts-5": [hazelnutProduct.url, hazelnutWeight.url, hazelnutNutrition.url],
   "nuts-6": [pecanProduct.url, pecanWeight.url, pecanNutrition.url],
+  "bakery-1": [candiedProduct.url, candiedWeight.url, candiedNutrition.url],
   "dried-1": [kuragaProduct.url, kuragaWeight.url, kuragaNutrition.url],
   "dried-4": [malayerRaisinProduct.url, malayerRaisinWeight.url, malayerRaisinNutrition.url],
   "dried-3": [goldenRaisinProduct.url, goldenRaisinWeight.url, goldenRaisinNutrition.url],

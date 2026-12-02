@@ -126,3 +126,11 @@ describe("dried-1", () => {
     expect(PRODUCT_DETAILS["dried-1"]?.nutrition).toEqual({ protein: 6, fat: 0.5, carbohydrate: 51, kcal: 231 });
   });
 });
+
+describe("bakery-1", () => {
+  it("состав «Цукаты»", () => expect(getProductComposition("bakery-1")).toBe("Кубики ананаса, кубики папайи, натуральный пищевой краситель на основе глюкозы"));
+  it("фасовки и питание «Цукаты»", () => {
+    expect(PRODUCT_DETAILS["bakery-1"]?.weights).toEqual([100, 150, 200, 350, 500, 750, 1000, 1550]);
+    expect(PRODUCT_DETAILS["bakery-1"]?.nutrition).toEqual({ protein: 1, fat: 0.1, carbohydrate: 84, kcal: 340 });
+  });
+});
