@@ -158,3 +158,11 @@ describe("tea-3", () => {
     expect(PRODUCT_DETAILS["tea-3"]?.nutrition).toEqual({ protein: 4.6, fat: 1.8, carbohydrate: 31.6, kcal: 150 });
   });
 });
+
+describe("tea-1", () => {
+  it("состав «Эрл Грей»", () => expect(getProductComposition("tea-1")).toBe("Чай черный, цедра апельсина, ароматизатор пищевой"));
+  it("фасовки и питание «Эрл Грей»", () => {
+    expect(PRODUCT_DETAILS["tea-1"]?.weights).toEqual([100, 150, 200, 350, 500, 750, 1000, 1550]);
+    expect(PRODUCT_DETAILS["tea-1"]?.nutrition).toEqual({ protein: 2.05, fat: 0.5, carbohydrate: 0.5, kcal: 15 });
+  });
+});

@@ -1170,6 +1170,21 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
     hashtags: "",
     usage: [],
   },
+  "tea-1": {
+    slug: "tea-1",
+    descriptionTitle: "Эрл Грей черный чай.",
+    description: "Эрл Грей черный чай в прозрачной ПЭТ-банке с лёгким вскрытием Easy-Open.",
+    storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+    composition: "Чай черный, цедра апельсина, ароматизатор пищевой",
+    weights: [100, 150, 200, 350, 500, 750, 1000, 1550],
+    defaultWeight: 200,
+    units: 1,
+    maximumTemperature: 25,
+    maximumHumidity: 75,
+    nutrition: { protein: 2.05, fat: 0.5, carbohydrate: 0.5, kcal: 15 },
+    hashtags: "",
+    usage: [],
+  },
   "tea-3": {
     slug: "tea-3",
     descriptionTitle: "Иван-чай.",
@@ -1184,7 +1199,8 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
     nutrition: { protein: 4.6, fat: 1.8, carbohydrate: 31.6, kcal: 150 },
     hashtags: "",
     usage: [],
-  },  "tea-4": {
+  },
+  "tea-4": {
     slug: "tea-4",
     descriptionTitle: "Зеленый чай с жасмином.",
     description: "Зеленый чай с жасмином в прозрачной ПЭТ-банке с лёгким вскрытием Easy-Open.",
