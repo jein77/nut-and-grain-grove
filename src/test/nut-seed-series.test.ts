@@ -84,3 +84,12 @@ describe("bakery-3", () => {
     expect(PRODUCT_DETAILS["bakery-3"]?.nutrition).toEqual({ protein: 19, fat: 49, carbohydrate: 12, kcal: 570 });
   });
 });
+
+describe("bakery-2", () => {
+  it("переименован в «Мак кондитерский»", () => expect(getProduct("bakery-2")?.title).toBe("Мак кондитерский"));
+  it("содержит состав клиента", () => expect(getProductComposition("bakery-2")).toBe("Мак пищевой семена"));
+  it("фасовки и питание", () => {
+    expect(PRODUCT_DETAILS["bakery-2"]?.weights).toEqual([100, 150, 200, 350, 500, 750, 1000, 1550]);
+    expect(PRODUCT_DETAILS["bakery-2"]?.nutrition).toEqual({ protein: 18, fat: 42, carbohydrate: 28, kcal: 562 });
+  });
+});

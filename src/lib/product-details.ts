@@ -1140,7 +1140,26 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
       "Сочетайте с йогуртом, фруктами, овощами и сухофруктами.",
     ],
   },
-  "bakery-3": {
+  "bakery-2": {
+    slug: "bakery-2",
+    descriptionTitle: "Мак кондитерский.",
+    description: "Мак пищевой кондитерский в прозрачной ПЭТ-банке с лёгким вскрытием Easy-Open.",
+    storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+    composition: "Мак пищевой семена",
+    weights: [100, 150, 200, 350, 500, 750, 1000, 1550],
+    defaultWeight: 200,
+    type: "Семена",
+    units: 1,
+    maximumTemperature: 25,
+    maximumHumidity: 75,
+    nutrition: { protein: 18, fat: 42, carbohydrate: 28, kcal: 562 },
+    hashtags: "",
+    usage: [
+      "Добавляйте в готовое блюдо перед подачей — так продукт сохранит свою текстуру.",
+      "Подходит для салатов, завтраков, выпечки и десертов.",
+      "Сочетайте с йогуртом, фруктами, овощами и сухофруктами.",
+    ],
+  },  "bakery-3": {
     slug: "bakery-3",
     descriptionTitle: "Кунжутная смесь.",
     description: "Смесь белого и черного кунжута в прозрачной ПЭТ-банке с лёгким вскрытием Easy-Open.",

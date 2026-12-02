@@ -4,6 +4,9 @@ import hazelnutNutrition from "@/assets/hazelnut-nutrition.jpg.asset.json";
 import pecanProduct from "@/assets/pecan-product.jpg.asset.json";
 import pecanWeight from "@/assets/pecan-weight.jpg.asset.json";
 import pecanNutrition from "@/assets/pecan-nutrition.jpg.asset.json";
+import poppyProduct from "@/assets/poppy-product.jpg.asset.json";
+import poppyWeight from "@/assets/poppy-weight.jpg.asset.json";
+import poppyNutrition from "@/assets/poppy-nutrition.jpg.asset.json";
 import sesameMixProduct from "@/assets/sesame-mix-product.jpg.asset.json";
 import sesameMixWeight from "@/assets/sesame-mix-weight.jpg.asset.json";
 import sesameMixNutrition from "@/assets/sesame-mix-nutrition.jpg.asset.json";
@@ -258,6 +261,7 @@ const LIGHT_STORAGE_SLIDES = new Set<string>([
 const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
   "nuts-5": [hazelnutProduct.url, hazelnutWeight.url, hazelnutNutrition.url],
   "nuts-6": [pecanProduct.url, pecanWeight.url, pecanNutrition.url],
+  "bakery-2": [poppyProduct.url, poppyWeight.url, poppyNutrition.url],
   "bakery-3": [sesameMixProduct.url, sesameMixWeight.url, sesameMixNutrition.url],
   "nuts-12": [blackSesameProduct.url, blackSesameWeight.url, blackSesameNutrition.url],
   "nuts-9": [sesameProduct.url, sesameWeight.url, sesameNutrition.url],
