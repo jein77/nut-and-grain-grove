@@ -1169,7 +1169,8 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
     nutrition: { protein: 1, fat: 0.1, carbohydrate: 84, kcal: 340 },
     hashtags: "",
     usage: [],
-  },  "tea-4": {
+  },
+  "tea-4": {
     slug: "tea-4",
     descriptionTitle: "Зеленый чай с жасмином.",
     description: "Зеленый чай с жасмином в прозрачной ПЭТ-банке с лёгким вскрытием Easy-Open.",
@@ -1183,7 +1184,8 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
     nutrition: { protein: 2, fat: 4, carbohydrate: 1 },
     hashtags: "",
     usage: [],
-  },  "dried-1": {
+  },
+  "dried-1": {
     slug: "dried-1",
     descriptionTitle: "Курага Экстра.",
     description: "Курага Экстра в прозрачной ПЭТ-банке с лёгким вскрытием Easy-Open.",
@@ -1197,7 +1199,8 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
     nutrition: { protein: 6, fat: 0.5, carbohydrate: 51, kcal: 231 },
     hashtags: "",
     usage: [],
-  },  "dried-2": {
+  },
+  "dried-2": {
     slug: "dried-2",
     descriptionTitle: "Чернослив без косточки.",
     description: "Чернослив без косточки в прозрачной ПЭТ-банке с лёгким вскрытием Easy-Open.",
@@ -1209,20 +1212,6 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
     maximumTemperature: 25,
     maximumHumidity: 75,
     nutrition: { protein: 3, fat: 0.3, carbohydrate: 60, kcal: 250 },
-    hashtags: "",
-    usage: [],
-  },  "dried-1": {
-    slug: "dried-1",
-    descriptionTitle: "Курага Экстра.",
-    description: "Курага Экстра в прозрачной ПЭТ-банке с лёгким вскрытием Easy-Open.",
-    storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
-    composition: "абрикос сушеный",
-    weights: [100, 150, 200, 350, 500, 750, 1000, 1550],
-    defaultWeight: 200,
-    units: 1,
-    maximumTemperature: 25,
-    maximumHumidity: 75,
-    nutrition: { protein: 6, fat: 0.5, carbohydrate: 51, kcal: 231 },
     hashtags: "",
     usage: [],
   },
@@ -1280,7 +1269,8 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
       "Подходит для салатов, завтраков, выпечки и десертов.",
       "Сочетайте с йогуртом, фруктами, овощами и сухофруктами.",
     ],
-  },  "bakery-3": {
+  },
+  "bakery-3": {
     slug: "bakery-3",
     descriptionTitle: "Кунжутная смесь.",
     description: "Смесь белого и черного кунжута в прозрачной ПЭТ-банке с лёгким вскрытием Easy-Open.",
