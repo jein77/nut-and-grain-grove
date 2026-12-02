@@ -93,3 +93,12 @@ describe("bakery-2", () => {
     expect(PRODUCT_DETAILS["bakery-2"]?.nutrition).toEqual({ protein: 18, fat: 42, carbohydrate: 28, kcal: 562 });
   });
 });
+
+describe("nuts-13", () => {
+  it("добавлены «Семечки подсолнечника»", () => expect(getProduct("nuts-13")?.title).toBe("Семечки подсолнечника"));
+  it("содержит состав клиента", () => expect(getProductComposition("nuts-13")).toBe("Семечки подсолнечника"));
+  it("фасовки и питание", () => {
+    expect(PRODUCT_DETAILS["nuts-13"]?.weights).toEqual([100, 150, 200, 350, 500, 750, 1000, 1550]);
+    expect(PRODUCT_DETAILS["nuts-13"]?.nutrition).toEqual({ protein: 20.7, fat: 52, carbohydrate: 3.4, kcal: 573 });
+  });
+});
