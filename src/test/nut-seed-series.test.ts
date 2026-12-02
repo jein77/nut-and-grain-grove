@@ -134,3 +134,11 @@ describe("bakery-1", () => {
     expect(PRODUCT_DETAILS["bakery-1"]?.nutrition).toEqual({ protein: 1, fat: 0.1, carbohydrate: 84, kcal: 340 });
   });
 });
+
+describe("dried-2", () => {
+  it("состав «слива сушеная»", () => expect(getProductComposition("dried-2")).toBe("слива сушеная"));
+  it("фасовки и питание «Чернослив без косточки»", () => {
+    expect(PRODUCT_DETAILS["dried-2"]?.weights).toEqual([100, 150, 200, 350, 500, 750, 1000, 1550]);
+    expect(PRODUCT_DETAILS["dried-2"]?.nutrition).toEqual({ protein: 3, fat: 0.3, carbohydrate: 60, kcal: 250 });
+  });
+});
