@@ -118,3 +118,11 @@ describe("dried-4", () => {
     expect(PRODUCT_DETAILS["dried-4"]?.nutrition).toEqual({ protein: 6, fat: 11, carbohydrate: 52, kcal: 232 });
   });
 });
+
+describe("dried-1", () => {
+  it("состав «абрикос сушеный»", () => expect(getProductComposition("dried-1")).toBe("абрикос сушеный"));
+  it("фасовки и питание «Курага Экстра»", () => {
+    expect(PRODUCT_DETAILS["dried-1"]?.weights).toEqual([100, 150, 200, 350, 500, 750, 1000, 1550]);
+    expect(PRODUCT_DETAILS["dried-1"]?.nutrition).toEqual({ protein: 6, fat: 0.5, carbohydrate: 51, kcal: 231 });
+  });
+});
