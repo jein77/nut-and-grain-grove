@@ -150,3 +150,11 @@ describe("tea-4", () => {
     expect(PRODUCT_DETAILS["tea-4"]?.nutrition).toEqual({ protein: 2, fat: 4, carbohydrate: 1 });
   });
 });
+
+describe("tea-3", () => {
+  it("состав «Иван-чай ферментированный»", () => expect(getProductComposition("tea-3")).toBe("Иван-чай ферментированный"));
+  it("фасовки и питание «Иван-чай»", () => {
+    expect(PRODUCT_DETAILS["tea-3"]?.weights).toEqual([100, 150, 200, 350, 500, 750, 1000, 1550]);
+    expect(PRODUCT_DETAILS["tea-3"]?.nutrition).toEqual({ protein: 4.6, fat: 1.8, carbohydrate: 31.6, kcal: 150 });
+  });
+});
