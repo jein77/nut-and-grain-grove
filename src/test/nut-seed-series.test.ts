@@ -142,3 +142,11 @@ describe("dried-2", () => {
     expect(PRODUCT_DETAILS["dried-2"]?.nutrition).toEqual({ protein: 3, fat: 0.3, carbohydrate: 60, kcal: 250 });
   });
 });
+
+describe("tea-4", () => {
+  it("состав «Зеленый чай с жасмином»", () => expect(getProductComposition("tea-4")).toBe("Чай зеленый китайский рассыпной листовой крупнолистовой, цветки жасмина, пищевой ароматизатор"));
+  it("фасовки и питание без ккал", () => {
+    expect(PRODUCT_DETAILS["tea-4"]?.weights).toEqual([100, 150, 200, 350, 500, 750, 1000, 1550]);
+    expect(PRODUCT_DETAILS["tea-4"]?.nutrition).toEqual({ protein: 2, fat: 4, carbohydrate: 1 });
+  });
+});
