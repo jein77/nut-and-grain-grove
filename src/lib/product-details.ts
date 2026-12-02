@@ -1120,6 +1120,26 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
       "Сочетайте с йогуртом, фруктами, овощами и сухофруктами.",
     ],
   },
+  "nuts-12": {
+    slug: "nuts-12",
+    descriptionTitle: "Кунжут черный.",
+    description: "Черный кунжут в прозрачной ПЭТ-банке с лёгким вскрытием Easy-Open.",
+    storage: "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+    composition: "кунжут семена",
+    weights: [100, 150, 200, 350, 500, 750, 1000, 1550],
+    defaultWeight: 200,
+    type: "Семена",
+    units: 1,
+    maximumTemperature: 25,
+    maximumHumidity: 75,
+    nutrition: { protein: 19, fat: 49, carbohydrate: 12, kcal: 565 },
+    hashtags: "",
+    usage: [
+      "Добавляйте в готовое блюдо перед подачей — так продукт сохранит свою текстуру.",
+      "Подходит для салатов, завтраков, выпечки и десертов.",
+      "Сочетайте с йогуртом, фруктами, овощами и сухофруктами.",
+    ],
+  },
 
   "nuts-10": {
     slug: "nuts-10",

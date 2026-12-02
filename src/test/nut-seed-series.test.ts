@@ -21,6 +21,22 @@ describe("nuts-9", () => {
   });
 });
 
+describe("nuts-12", () => {
+  it("добавлен «Кунжут черный»", () => expect(getProduct("nuts-12")?.title).toBe("Кунжут черный"));
+  it("содержит состав клиента", () => expect(getProductComposition("nuts-12")).toBe("кунжут семена"));
+  it("предлагает восемь фасовок", () => {
+    expect(PRODUCT_DETAILS["nuts-12"]?.weights).toEqual([100, 150, 200, 350, 500, 750, 1000, 1550]);
+  });
+  it("показывает пищевую ценность клиента", () => {
+    expect(PRODUCT_DETAILS["nuts-12"]?.nutrition).toEqual({ protein: 19, fat: 49, carbohydrate: 12, kcal: 565 });
+  });
+  it("показывает собственные фото", () => {
+    const product = getProduct("nuts-12");
+    if (!product) throw new Error("Missing nuts-12");
+    expect(getProductGallery(product)).toHaveLength(4);
+  });
+});
+
 for (const [slug, title, composition, nutrition] of [
   ["nuts-5", "Фундук орех", "орех фундук", { protein: 16, fat: 63, carbohydrate: 18, kcal: 648 }],
   ["nuts-6", "Пекан орех", "орех пекан", { protein: 9, fat: 72, carbohydrate: 14, kcal: 690 }],
