@@ -22,6 +22,13 @@ describe("Perch roe confirmed data", () => {
   it("uses the confirmed composition", () => {
     expect(details.composition).toBe("икра окуня, нитритная соль");
   });
+  it("uses the confirmed storage limits", () => {
+    expect(details.storage).toBe(
+      "При температуре не выше 25°C и относительной влажности воздуха не более 75%",
+    );
+    expect(details.maximumTemperature).toBe(25);
+    expect(details.maximumHumidity).toBe(75);
+  });
   it("uses the supplied nutrition", () => {
     expect(details.nutrition).toEqual({ protein: 36, fat: 4, carbohydrate: 15, kcal: 240 });
   });
