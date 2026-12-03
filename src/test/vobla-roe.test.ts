@@ -18,4 +18,12 @@ describe("Vobla roe confirmed data", () => {
   it("uses the nutrition from the uploaded table", () => {
     expect(details.nutrition).toEqual({ protein: 46, fat: 3, carbohydrate: 15, kcal: 271 });
   });
+  it("uses the confirmed standard maximum temperature", () => {
+    expect(details.maximumTemperature).toBe(25);
+    expect(details.storage).toContain("не выше 25°C");
+  });
+  it("uses the confirmed standard maximum humidity", () => {
+    expect(details.maximumHumidity).toBe(75);
+    expect(details.storage).toContain("не более 75%");
+  });
 });
