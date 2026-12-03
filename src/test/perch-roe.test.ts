@@ -19,6 +19,9 @@ describe("Perch roe confirmed data", () => {
   it("offers exactly the supplied weights", () => {
     expect(details.weights).toEqual([100, 150, 200, 350, 500]);
   });
+  it("uses the confirmed composition", () => {
+    expect(details.composition).toBe("икра окуня, нитритная соль");
+  });
   it("uses the supplied nutrition", () => {
     expect(details.nutrition).toEqual({ protein: 36, fat: 4, carbohydrate: 15, kcal: 240 });
   });
