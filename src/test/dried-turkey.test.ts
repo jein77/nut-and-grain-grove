@@ -24,10 +24,8 @@ describe("Dried turkey confirmed data", () => {
   it("uses the confirmed composition", () => {
     expect(getProductComposition("beer-9")).toBe("индейка, нитритная соль");
   });
-  it("does not borrow unconfirmed storage limits", () => {
-    expect(details.minimumTemperature).toBeUndefined();
-    expect(details.maximumTemperature).toBeUndefined();
-    expect(details.maximumHumidity).toBeUndefined();
+  it("uses the standard confirmed storage conditions", () => {
+    expect(details.storage).toBe("При температуре не выше 25°C и относительной влажности воздуха не более 75%");
   });
   it("uses product-specific photos with a synchronized preview and one storage slide", () => {
     const product = getProduct("beer-9");
