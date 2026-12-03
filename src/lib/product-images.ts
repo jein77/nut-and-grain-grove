@@ -1,4 +1,7 @@
 import hazelnutProduct from "@/assets/hazelnut-product.jpg.asset.json";
+import pollockRoeProduct from "@/assets/pollock-roe-product.jpg.asset.json";
+import pollockRoeWeight from "@/assets/pollock-roe-weight.jpg.asset.json";
+import pollockRoeNutrition from "@/assets/pollock-roe-nutrition.jpg.asset.json";
 import voblaRoeProduct from "@/assets/vobla-roe-product-pearl.jpg.asset.json";
 import voblaRoeWeight from "@/assets/vobla-roe-weight-pearl.jpg.asset.json";
 import voblaRoeNutrition from "@/assets/vobla-roe-nutrition-pearl.jpg.asset.json";
@@ -289,6 +292,7 @@ const LIGHT_STORAGE_SLIDES = new Set<string>([
 ]);
 
 const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
+  "beer-3": [pollockRoeProduct.url, pollockRoeWeight.url, pollockRoeNutrition.url],
   "beer-4": [voblaRoeProduct.url, voblaRoeWeight.url, voblaRoeNutrition.url],
   "nuts-5": [hazelnutProduct.url, hazelnutWeight.url, hazelnutNutrition.url],
   "nuts-6": [pecanProduct.url, pecanWeight.url, pecanNutrition.url],
