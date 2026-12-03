@@ -24,6 +24,14 @@ describe("Navaga roe confirmed data", () => {
   it("uses nutrition from the supplied table", () => {
     expect(details.nutrition).toEqual({ protein: 46, fat: 8, carbohydrate: 15, kcal: 316 });
   });
+  it("limits storage temperature to the confirmed 25 degrees", () => {
+    expect(details.maximumTemperature).toBe(25);
+    expect(details.storage).toContain("не выше 25°C");
+  });
+  it("limits relative humidity to the confirmed 75 percent", () => {
+    expect(details.maximumHumidity).toBe(75);
+    expect(details.storage).toContain("влажности воздуха не более 75%");
+  });
   it("uses the product photo for the preview and adds one storage slide", () => {
     const product = getProduct("beer-5");
     if (!product) throw new Error("Missing navaga product");
