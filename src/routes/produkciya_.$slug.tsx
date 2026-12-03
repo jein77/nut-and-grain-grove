@@ -39,6 +39,10 @@ export const Route = createFileRoute("/produkciya_/$slug")({
 
 function ProductPage() {
   const { slug } = Route.useLoaderData();
+  return <ProductDetailView key={slug} slug={slug} />;
+}
+
+function ProductDetailView({ slug }: { slug: string }) {
   const p = getProduct(slug);
   const [active, setActive] = useState(0);
   const [weight, setWeight] = useState(() => {

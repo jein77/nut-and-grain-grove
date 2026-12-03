@@ -19,3 +19,5 @@
 - Optional nut taste, kind and processing specifications live in shared detail records; render only supplied fields and omit absent forms to avoid inventing product attributes.
 - Keep product galleries in shared product image data keyed by stable slug; derive catalog previews from the first gallery image so photo updates cannot diverge.
 - Product search results use stable product hash anchors in the catalog; the catalog handles scrolling and highlighting on each navigation so repeated selections work below the sticky header.
+- Keep unconfirmed storage limits absent in shared product details and display a pending statement instead of borrowing another product's limits.
+- Key the stateful product detail view by slug so gallery and weight selections reset on related-product navigation.

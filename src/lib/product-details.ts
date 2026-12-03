@@ -11,8 +11,8 @@ export type ProductDetails = {
   form?: string;
   units: number;
   minimumTemperature?: number;
-  maximumTemperature: number;
-  maximumHumidity: number;
+  maximumTemperature?: number;
+  maximumHumidity?: number;
   nutrition?: ProductNutrition;
   hashtags: string;
   usage?: string[];
@@ -1167,6 +1167,20 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
     maximumTemperature: 25,
     maximumHumidity: 75,
     nutrition: { protein: 1, fat: 0.1, carbohydrate: 84, kcal: 340 },
+    hashtags: "",
+    usage: [],
+  },
+  "beer-4": {
+    slug: "beer-4",
+    descriptionTitle: "Икра воблы — вяленая рыбная закуска.",
+    description: "Вяленая вобла отличается плотной, упругой консистенцией мяса, мягким вкусом без выраженной рыбной ноты и янтарным оттенком на просвет. Её икра имеет плотную текстуру и желтовато-розовый цвет. Засолка и сушка помогают сохранить питательные вещества, содержащиеся в свежей рыбе. Мясо вяленой воблы богато белком, микро- и макроэлементами, витаминами группы B и другими биологически активными веществами. Икра воблы представлена в прозрачной ПЭТ-банке.",
+    storage: "Условия хранения уточняются. Следуйте информации на этикетке.",
+    composition: "икра воблы, нитритная соль",
+    weights: [100, 150, 200, 350, 500],
+    defaultWeight: 200,
+    type: "Рыбная закуска",
+    units: 1,
+    nutrition: { protein: 46, fat: 3, carbohydrate: 15, kcal: 271 },
     hashtags: "",
     usage: [],
   },
