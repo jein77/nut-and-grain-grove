@@ -19,4 +19,9 @@ describe("Pollock roe confirmed data", () => {
   it("uses the supplied nutrition per 100 grams", () => {
     expect(details.nutrition).toEqual({ protein: 56, fat: 4, carbohydrate: 15, kcal: 320 });
   });
+  it("stores it under the same confirmed limits as vobla roe", () => {
+    expect(details.storage).toBe("При температуре не выше 25°C и относительной влажности воздуха не более 75%");
+    expect(details.maximumTemperature).toBe(25);
+    expect(details.maximumHumidity).toBe(75);
+  });
 });
