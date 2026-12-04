@@ -1,5 +1,5 @@
 import hazelnutProduct from "@/assets/hazelnut-product.jpg.asset.json";
-import driedTurkeyProduct from "@/assets/dried-turkey-orange-product-herring-style.jpg.asset.json";
+import driedTurkeyProduct from "@/assets/dried-turkey-preview-title.png.asset.json";
 import driedTurkeyWeight from "@/assets/dried-turkey-orange-weight.jpg.asset.json";
 import driedTurkeyNutrition from "@/assets/dried-turkey-orange-nutrition.jpg.asset.json";
 import zanderRoeProduct from "@/assets/zander-roe-product.jpg.asset.json";
