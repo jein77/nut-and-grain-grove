@@ -40,6 +40,30 @@ import freezeDriedPassionfruitNutrition from "@/assets/freeze-dried-passionfruit
 import freezeDriedStrawberryProduct from "@/assets/freeze-dried-strawberry-product.png.asset.json";
 import freezeDriedStrawberryWeight from "@/assets/freeze-dried-strawberry-weight.png.asset.json";
 import freezeDriedStrawberryNutrition from "@/assets/freeze-dried-strawberry-nutrition.png.asset.json";
+import freezeDriedAppleProduct from "@/assets/freeze-dried-apple-product.png.asset.json";
+import freezeDriedAppleWeight from "@/assets/freeze-dried-apple-weight.png.asset.json";
+import freezeDriedAppleNutrition from "@/assets/freeze-dried-apple-nutrition.png.asset.json";
+import freezeDriedBlackcurrantProduct from "@/assets/freeze-dried-blackcurrant-product.png.asset.json";
+import freezeDriedBlackcurrantWeight from "@/assets/freeze-dried-blackcurrant-weight.png.asset.json";
+import freezeDriedBlackcurrantNutrition from "@/assets/freeze-dried-blackcurrant-nutrition.png.asset.json";
+import cornFlourProduct from "@/assets/corn-flour-product.png.asset.json";
+import cornFlourWeight from "@/assets/corn-flour-weight.png.asset.json";
+import cornFlourNutrition from "@/assets/corn-flour-nutrition.png.asset.json";
+import riceGlutenFreeProduct from "@/assets/flour-rice-gluten-free-product.png.asset.json";
+import riceGlutenFreeWeight from "@/assets/flour-rice-gluten-free-weight.png.asset.json";
+import riceGlutenFreeNutrition from "@/assets/flour-rice-gluten-free-nutrition.png.asset.json";
+import chickpeaGlutenFreeProduct from "@/assets/flour-chickpea-gluten-free-product.png.asset.json";
+import chickpeaGlutenFreeWeight from "@/assets/flour-chickpea-gluten-free-weight.png.asset.json";
+import chickpeaGlutenFreeNutrition from "@/assets/flour-chickpea-gluten-free-nutrition.png.asset.json";
+import riceFlourProduct from "@/assets/flour-rice-product.png.asset.json";
+import riceFlourWeight from "@/assets/flour-rice-weight.png.asset.json";
+import riceFlourNutrition from "@/assets/flour-rice-nutrition.png.asset.json";
+import chickpeaFlourProduct from "@/assets/flour-chickpea-product.png.asset.json";
+import chickpeaFlourWeight from "@/assets/flour-chickpea-weight.png.asset.json";
+import chickpeaFlourNutrition from "@/assets/flour-chickpea-nutrition.png.asset.json";
+import regularCornProduct from "@/assets/flour-corn-product.png.asset.json";
+import regularCornWeight from "@/assets/flour-corn-weight.png.asset.json";
+import regularCornNutrition from "@/assets/flour-corn-nutrition.png.asset.json";
 import earlGreyProduct from "@/assets/earl-grey-tea-product-sage.jpg.asset.json";
 import earlGreyWeight from "@/assets/earl-grey-tea-weight-sage.jpg.asset.json";
 import earlGreyNutrition from "@/assets/earl-grey-tea-nutrition-sage.jpg.asset.json";
@@ -332,6 +356,14 @@ const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
   "berries-6": [freezeDriedMelonProduct.url, freezeDriedMelonWeight.url, freezeDriedMelonNutrition.url],
   "berries-7": [freezeDriedPassionfruitProduct.url, freezeDriedPassionfruitWeight.url, freezeDriedPassionfruitNutrition.url],
   "bakery-6": [freezeDriedStrawberryProduct.url, freezeDriedStrawberryWeight.url, freezeDriedStrawberryNutrition.url],
+  "berries-9": [freezeDriedAppleProduct.url, freezeDriedAppleWeight.url, freezeDriedAppleNutrition.url],
+  "berries-10": [freezeDriedBlackcurrantProduct.url, freezeDriedBlackcurrantWeight.url, freezeDriedBlackcurrantNutrition.url],
+  "bakery-7": [cornFlourProduct.url, cornFlourWeight.url, cornFlourNutrition.url],
+  "bakery-8": [riceGlutenFreeProduct.url, riceGlutenFreeWeight.url, riceGlutenFreeNutrition.url],
+  "bakery-9": [chickpeaGlutenFreeProduct.url, chickpeaGlutenFreeWeight.url, chickpeaGlutenFreeNutrition.url],
+  "bakery-10": [riceFlourProduct.url, riceFlourWeight.url, riceFlourNutrition.url],
+  "bakery-11": [chickpeaFlourProduct.url, chickpeaFlourWeight.url, chickpeaFlourNutrition.url],
+  "bakery-12": [regularCornProduct.url, regularCornWeight.url, regularCornNutrition.url],
   "bakery-1": [candiedProduct.url, candiedWeight.url, candiedNutrition.url],
   "tea-1": [earlGreyProduct.url, earlGreyWeight.url, earlGreyNutrition.url],
   "tea-3": [ivanChaiProduct.url, ivanChaiWeight.url, ivanChaiNutrition.url],

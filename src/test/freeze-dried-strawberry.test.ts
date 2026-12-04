@@ -13,7 +13,7 @@ describe("Freeze-dried strawberry confirmed data", () => {
   it("moves strawberry to freeze-dried berries while preserving its published URL and search anchor", () => {
     expect(getProduct("bakery-6")?.title).toBe("Клубника сублимированная");
     expect(getProduct("bakery-6")?.category.title).toBe("Сублимированные ягоды");
-    expect(getProduct("berries-1")?.title).toBe("Клубника");
+    expect(getProduct("berries-1")).toBeUndefined();
     expect(getProduct("bakery-5")?.title).toBe("Вишня сублимированная");
     expect(getProduct("berries-6")?.title).toBe("Дыня сублимированная");
     expect(searchSite("Клубника сублимированная").find((item) => item.title === "Клубника сублимированная")?.hash).toBe("product-bakery-6");

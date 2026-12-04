@@ -1,0 +1,49 @@
+import { describe, expect, it } from "vitest";
+import { PRODUCT_DETAILS, getProductComposition } from "@/lib/product-details";
+import { getProductGallery, getProductPreview } from "@/lib/product-images";
+import { getProduct, searchSite } from "@/lib/site";
+
+const confirmed = [
+  { slug: "bakery-8", title: "Мука рисовая без глютена", composition: "рисовая мука", nutrition: { protein: 7, fat: 1, carbohydrate: 79, kcal: 350 } },
+  { slug: "bakery-9", title: "Мука нутовая без глютена", composition: "нутовая мука", nutrition: { protein: 22, fat: 6, carbohydrate: 56, kcal: 350 } },
+  { slug: "bakery-10", title: "Мука рисовая", composition: "рисовая мука", nutrition: { protein: 7, fat: 1, carbohydrate: 79, kcal: 350 } },
+  { slug: "bakery-11", title: "Мука нутовая", composition: "нутовая мука", nutrition: { protein: 22, fat: 7, carbohydrate: 58, kcal: 387 } },
+  { slug: "bakery-12", title: "Мука кукурузная", composition: "кукурузная мука", nutrition: { protein: 7, fat: 1.5, carbohydrate: 72, kcal: 330 } },
+];
+
+describe.each(confirmed)("$title", ({ slug, title, composition, nutrition }) => {
+  it("is a separate bakery product with its own search destination", () => {
+    expect(getProduct(slug)?.title).toBe(title);
+    expect(getProduct(slug)?.category.title).toBe("Кондитерам");
+    expect(searchSite(title).find((item) => item.title === title)?.hash).toBe(`product-${slug}`);
+  });
+  it("uses the supplied composition", () => {
+    expect(getProductComposition(slug)).toBe(composition);
+  });
+  it("offers exactly the six supplied weights", () => {
+    expect(PRODUCT_DETAILS[slug]?.weights).toEqual([200, 350, 500, 750, 1000, 1550]);
+  });
+  it("uses its own supplied nutrition values", () => {
+    expect(PRODUCT_DETAILS[slug]?.nutrition).toEqual(nutrition);
+  });
+  it("does not borrow storage limits from other products", () => {
+    expect(PRODUCT_DETAILS[slug]?.storage).toBe("Условия хранения уточняются.");
+    expect(PRODUCT_DETAILS[slug]?.maximumTemperature).toBeUndefined();
+    expect(PRODUCT_DETAILS[slug]?.maximumHumidity).toBeUndefined();
+  });
+  it("uses three distinct product photos and one storage photo, with the first as preview", () => {
+    const product = getProduct(slug);
+    if (!product) throw new Error(`Missing ${slug}`);
+    const gallery = getProductGallery(product);
+    expect(gallery).toHaveLength(4);
+    expect(new Set(gallery).size).toBe(4);
+    expect(getProductPreview(product)).toBe(gallery[0]);
+  });
+});
+
+it("preserves the existing corn flour and moved berry addresses", () => {
+  expect(getProduct("bakery-7")?.title).toBe("Мука кукурузная без глютена");
+  expect(PRODUCT_DETAILS["bakery-7"]?.nutrition).toEqual({ protein: 8, fat: 1, carbohydrate: 75, kcal: 324 });
+  expect(getProduct("bakery-5")?.title).toBe("Вишня сублимированная");
+  expect(getProduct("bakery-6")?.title).toBe("Клубника сублимированная");
+});
