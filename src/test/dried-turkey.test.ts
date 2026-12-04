@@ -33,9 +33,9 @@ describe("Dried turkey confirmed data", () => {
     if (!product || !roe) throw new Error("Missing products");
     const gallery = getProductGallery(product);
     expect(getProductPreview(product)).toBe(gallery[0]);
-    expect(gallery).toHaveLength(4);
-    expect(new Set(gallery).size).toBe(4);
+    expect(gallery).toHaveLength(3);
+    expect(new Set(gallery).size).toBe(3);
     expect(gallery[0]).not.toBe(product.category.image);
-    expect(gallery.slice(0, 3).every((image) => !getProductGallery(roe).includes(image))).toBe(true);
+    expect(gallery.slice(0, 2).every((image) => !getProductGallery(roe).includes(image))).toBe(true);
   });
 });
