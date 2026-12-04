@@ -28,6 +28,9 @@ import pecanNutrition from "@/assets/pecan-nutrition.jpg.asset.json";
 import candiedProduct from "@/assets/candied-fruit-product.jpg.asset.json";
 import candiedWeight from "@/assets/candied-fruit-weight.jpg.asset.json";
 import candiedNutrition from "@/assets/candied-fruit-nutrition.jpg.asset.json";
+import freezeDriedCherryProduct from "@/assets/freeze-dried-cherry-product.png.asset.json";
+import freezeDriedCherryWeight from "@/assets/freeze-dried-cherry-weight.png.asset.json";
+import freezeDriedCherryNutrition from "@/assets/freeze-dried-cherry-nutrition.png.asset.json";
 import earlGreyProduct from "@/assets/earl-grey-tea-product-sage.jpg.asset.json";
 import earlGreyWeight from "@/assets/earl-grey-tea-weight-sage.jpg.asset.json";
 import earlGreyNutrition from "@/assets/earl-grey-tea-nutrition-sage.jpg.asset.json";
@@ -316,6 +319,7 @@ const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
   "beer-4": [voblaRoeProduct.url, voblaRoeWeight.url, voblaRoeNutrition.url],
   "nuts-5": [hazelnutProduct.url, hazelnutWeight.url, hazelnutNutrition.url],
   "nuts-6": [pecanProduct.url, pecanWeight.url, pecanNutrition.url],
+  "bakery-5": [freezeDriedCherryProduct.url, freezeDriedCherryWeight.url, freezeDriedCherryNutrition.url],
   "bakery-1": [candiedProduct.url, candiedWeight.url, candiedNutrition.url],
   "tea-1": [earlGreyProduct.url, earlGreyWeight.url, earlGreyNutrition.url],
   "tea-3": [ivanChaiProduct.url, ivanChaiWeight.url, ivanChaiNutrition.url],
