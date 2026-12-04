@@ -31,6 +31,15 @@ import candiedNutrition from "@/assets/candied-fruit-nutrition.jpg.asset.json";
 import freezeDriedCherryProduct from "@/assets/freeze-dried-cherry-product.png.asset.json";
 import freezeDriedCherryWeight from "@/assets/freeze-dried-cherry-weight.png.asset.json";
 import freezeDriedCherryNutrition from "@/assets/freeze-dried-cherry-nutrition.png.asset.json";
+import freezeDriedMelonProduct from "@/assets/freeze-dried-melon-product.png.asset.json";
+import freezeDriedMelonWeight from "@/assets/freeze-dried-melon-weight.png.asset.json";
+import freezeDriedMelonNutrition from "@/assets/freeze-dried-melon-nutrition.png.asset.json";
+import freezeDriedPassionfruitProduct from "@/assets/freeze-dried-passionfruit-product.png.asset.json";
+import freezeDriedPassionfruitWeight from "@/assets/freeze-dried-passionfruit-weight.png.asset.json";
+import freezeDriedPassionfruitNutrition from "@/assets/freeze-dried-passionfruit-nutrition.png.asset.json";
+import freezeDriedStrawberryProduct from "@/assets/freeze-dried-strawberry-product.png.asset.json";
+import freezeDriedStrawberryWeight from "@/assets/freeze-dried-strawberry-weight.png.asset.json";
+import freezeDriedStrawberryNutrition from "@/assets/freeze-dried-strawberry-nutrition.png.asset.json";
 import earlGreyProduct from "@/assets/earl-grey-tea-product-sage.jpg.asset.json";
 import earlGreyWeight from "@/assets/earl-grey-tea-weight-sage.jpg.asset.json";
 import earlGreyNutrition from "@/assets/earl-grey-tea-nutrition-sage.jpg.asset.json";
@@ -320,6 +329,9 @@ const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
   "nuts-5": [hazelnutProduct.url, hazelnutWeight.url, hazelnutNutrition.url],
   "nuts-6": [pecanProduct.url, pecanWeight.url, pecanNutrition.url],
   "bakery-5": [freezeDriedCherryProduct.url, freezeDriedCherryWeight.url, freezeDriedCherryNutrition.url],
+  "berries-6": [freezeDriedMelonProduct.url, freezeDriedMelonWeight.url, freezeDriedMelonNutrition.url],
+  "berries-7": [freezeDriedPassionfruitProduct.url, freezeDriedPassionfruitWeight.url, freezeDriedPassionfruitNutrition.url],
+  "bakery-6": [freezeDriedStrawberryProduct.url, freezeDriedStrawberryWeight.url, freezeDriedStrawberryNutrition.url],
   "bakery-1": [candiedProduct.url, candiedWeight.url, candiedNutrition.url],
   "tea-1": [earlGreyProduct.url, earlGreyWeight.url, earlGreyNutrition.url],
   "tea-3": [ivanChaiProduct.url, ivanChaiWeight.url, ivanChaiNutrition.url],
