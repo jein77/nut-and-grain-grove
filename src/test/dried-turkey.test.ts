@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import driedTurkeyClientPreview from "@/assets/dried-turkey-client-preview.png.asset.json";
+import driedTurkeyPreview from "@/assets/dried-turkey-navaga-preview.jpg.asset.json";
 import { PRODUCT_DETAILS, getProductComposition } from "../lib/product-details";
 import { getProduct, searchSite } from "../lib/site";
 import { getProductGallery, getProductPreview } from "../lib/product-images";
@@ -33,8 +33,8 @@ describe("Dried turkey confirmed data", () => {
     const roe = getProduct("beer-5");
     if (!product || !roe) throw new Error("Missing products");
     const gallery = getProductGallery(product);
-    expect(getProductPreview(product)).toBe(driedTurkeyClientPreview.url);
-    expect(gallery[0]).toBe(driedTurkeyClientPreview.url);
+    expect(getProductPreview(product)).toBe(driedTurkeyPreview.url);
+    expect(gallery[0]).toBe(driedTurkeyPreview.url);
     expect(gallery).toHaveLength(3);
     expect(new Set(gallery).size).toBe(3);
     expect(gallery[0]).not.toBe(product.category.image);

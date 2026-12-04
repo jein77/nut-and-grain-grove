@@ -1,5 +1,5 @@
 import hazelnutProduct from "@/assets/hazelnut-product.jpg.asset.json";
-import driedTurkeyClientPreview from "@/assets/dried-turkey-client-preview.png.asset.json";
+import driedTurkeyPreview from "@/assets/dried-turkey-navaga-preview.jpg.asset.json";
 import driedTurkeyNutrition from "@/assets/dried-turkey-orange-nutrition.jpg.asset.json";
 import zanderRoeProduct from "@/assets/zander-roe-product.jpg.asset.json";
 import zanderRoeWeight from "@/assets/zander-roe-weight.jpg.asset.json";
@@ -306,7 +306,7 @@ const LIGHT_STORAGE_SLIDES = new Set<string>([
 ]);
 
 const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
-  "beer-9": [driedTurkeyClientPreview.url, driedTurkeyNutrition.url],
+  "beer-9": [driedTurkeyPreview.url, driedTurkeyNutrition.url],
   "beer-8": [zanderRoeProduct.url, zanderRoeWeight.url, zanderRoeNutrition.url],
   "beer-7": [herringRoeProduct.url, herringRoeWeight.url, herringRoeNutrition.url],
   "beer-6": [perchRoeProduct.url, perchRoeWeight.url, perchRoeNutrition.url],
