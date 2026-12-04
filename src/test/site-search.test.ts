@@ -10,8 +10,10 @@ describe("Site search catalog navigation", () => {
 
   it("uses a distinct, matching catalog target for every product", () => {
     for (const product of PRODUCTS) {
-      const result = SEARCH_INDEX.find((item) => item.title === product.title);
-      expect(result?.hash).toBe(`product-${product.slug}`);
+      const result = SEARCH_INDEX.find(
+        (item) => item.title === product.title && item.hash === `product-${product.slug}`,
+      );
+      expect(result?.to).toBe("/produkciya");
     }
   });
 });

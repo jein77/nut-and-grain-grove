@@ -10,9 +10,9 @@ describe("Freeze-dried strawberry confirmed data", () => {
   const details = PRODUCT_DETAILS["bakery-6"];
   if (!details) throw new Error("Missing freeze-dried strawberry details");
 
-  it("adds a distinct confectionery product without colliding with existing product identities", () => {
+  it("moves strawberry to freeze-dried berries while preserving its published URL and search anchor", () => {
     expect(getProduct("bakery-6")?.title).toBe("Клубника сублимированная");
-    expect(getProduct("bakery-6")?.category.title).toBe("Кондитерам");
+    expect(getProduct("bakery-6")?.category.title).toBe("Сублимированные ягоды");
     expect(getProduct("berries-1")?.title).toBe("Клубника");
     expect(getProduct("bakery-5")?.title).toBe("Вишня сублимированная");
     expect(getProduct("berries-6")?.title).toBe("Дыня сублимированная");

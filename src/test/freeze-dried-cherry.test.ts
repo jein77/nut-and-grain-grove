@@ -13,7 +13,8 @@ describe("Freeze-dried cherry confirmed data", () => {
   it("moves cherry to freeze-dried berries while preserving its published URL and search anchor", () => {
     expect(getProduct("bakery-5")?.title).toBe("Вишня сублимированная");
     expect(getProduct("bakery-5")?.category.title).toBe("Сублимированные ягоды");
-    expect(getProduct("bakery-4")?.title).toBe("Орехи дроблёные");
+    expect(getProduct("bakery-3")?.title).toBe("Кунжутная смесь");
+    expect(getProduct("bakery-4")).toBeUndefined();
     expect(searchSite("Вишня сублимированная").find((item) => item.title === "Вишня сублимированная")?.hash).toBe("product-bakery-5");
   });
 

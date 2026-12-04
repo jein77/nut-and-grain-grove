@@ -389,6 +389,9 @@ const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
   "mushrooms-9": [trametesProduct.url, trametesWeight.url, trametesNutrition.url],
   "mushrooms-10": [shiitakeProduct.url, shiitakeWeight.url, shiitakeNutrition.url],
   "beer-1": [saltedPeanutProduct.url, saltedPeanutWeight.url, saltedPeanutNutrition.url],
+  // Дубликаты карточек в «Орехах, семечках» используют те же фото.
+  "nuts-14": [saltedPeanutProduct.url, saltedPeanutWeight.url, saltedPeanutNutrition.url],
+  "nuts-15": [saltedPistachioProduct.url, saltedPistachioWeight.url, saltedPistachioNutrition.url],
   "nuts-1": [peanutProduct, peanutWeight, peanutNutrition],
   "nuts-2": [walnutProduct.url, walnutWeight.url, walnutNutrition.url],
   "nuts-3": [almondProduct.url, almondWeight.url, almondNutrition.url],

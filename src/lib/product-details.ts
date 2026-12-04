@@ -1816,6 +1816,12 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
   [ROASTED_CASHEW_DETAILS.slug]: ROASTED_CASHEW_DETAILS,
 };
 
+// Дубликаты карточек в «Орехах, семечках» показывают те же подтверждённые данные.
+for (const [duplicate, source] of [["nuts-14", "beer-1"], ["nuts-15", "beer-2"]] as const) {
+  const base = PRODUCT_DETAILS[source];
+  if (base) PRODUCT_DETAILS[duplicate] = { ...base, slug: duplicate };
+}
+
 export function getProductComposition(slug: string): string | undefined {
   return PRODUCT_DETAILS[slug]?.composition.trim() || undefined;
 }
