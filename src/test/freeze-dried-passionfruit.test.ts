@@ -26,11 +26,12 @@ describe("Freeze-dried passionfruit confirmed data", () => {
     expect(details.weights).toEqual([100, 150, 200, 350, 500]);
   });
 
-  it("uses the exact supplied nutrition and does not invent storage limits", () => {
+  it("uses the exact supplied nutrition and the storage pattern of comparable products", () => {
     expect(details.nutrition).toEqual({ protein: 10, fat: 3, carbohydrate: 75, kcal: 371 });
-    expect(details.storage).toBe("Условия хранения уточняются.");
-    expect(details.maximumTemperature).toBeUndefined();
-    expect(details.maximumHumidity).toBeUndefined();
+    expect(details.storage).toBe("При температуре не выше 25°C и относительной влажности воздуха не более 75%");
+    expect(details.maximumTemperature).toBe(25);
+    expect(details.maximumHumidity).toBe(75);
+    expect(details.minimumTemperature).toBeUndefined();
   });
 
   it("uses product-specific photos with a synchronized preview and one storage slide", () => {
