@@ -4,6 +4,7 @@ import { getProductGallery, getProductPreview } from "@/lib/product-images";
 import { getProduct, searchSite } from "@/lib/site";
 
 const confirmed = [
+  { slug: "bakery-19", title: "Мука темный хлеб без глютена", composition: "Мука темный хлеб без глютена", nutrition: { protein: 8, fat: 2, carbohydrate: 72, kcal: 340 } },
   { slug: "bakery-8", title: "Мука рисовая без глютена", composition: "рисовая мука", nutrition: { protein: 7, fat: 1, carbohydrate: 79, kcal: 350 } },
   { slug: "bakery-9", title: "Мука нутовая без глютена", composition: "нутовая мука", nutrition: { protein: 22, fat: 6, carbohydrate: 56, kcal: 350 } },
   { slug: "bakery-10", title: "Мука рисовая", composition: "рисовая мука", nutrition: { protein: 7, fat: 1, carbohydrate: 79, kcal: 350 } },

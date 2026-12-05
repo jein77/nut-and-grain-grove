@@ -82,6 +82,9 @@ import borodinoNutrition from "@/assets/borodino-mix-nutrition.png.asset.json";
 import grayBreadProduct from "@/assets/gray-bread-mix-product.png.asset.json";
 import grayBreadWeight from "@/assets/gray-bread-mix-weight.png.asset.json";
 import grayBreadNutrition from "@/assets/gray-bread-mix-nutrition.png.asset.json";
+import darkBreadProduct from "@/assets/dark-bread-mix-product.png.asset.json";
+import darkBreadWeight from "@/assets/dark-bread-mix-weight.png.asset.json";
+import darkBreadNutrition from "@/assets/dark-bread-mix-nutrition.png.asset.json";
 import earlGreyProduct from "@/assets/earl-grey-tea-product-sage.jpg.asset.json";
 import earlGreyWeight from "@/assets/earl-grey-tea-weight-sage.jpg.asset.json";
 import earlGreyNutrition from "@/assets/earl-grey-tea-nutrition-sage.jpg.asset.json";
@@ -388,6 +391,7 @@ const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
   "bakery-16": [whiteBreadProduct.url, whiteBreadWeight.url, whiteBreadNutrition.url],
   "bakery-17": [borodinoProduct.url, borodinoWeight.url, borodinoNutrition.url],
   "bakery-18": [grayBreadProduct.url, grayBreadWeight.url, grayBreadNutrition.url],
+  "bakery-19": [darkBreadProduct.url, darkBreadWeight.url, darkBreadNutrition.url],
   "bakery-1": [candiedProduct.url, candiedWeight.url, candiedNutrition.url],
   "tea-1": [earlGreyProduct.url, earlGreyWeight.url, earlGreyNutrition.url],
   "tea-3": [ivanChaiProduct.url, ivanChaiWeight.url, ivanChaiNutrition.url],

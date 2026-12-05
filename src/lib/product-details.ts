@@ -1708,6 +1708,22 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
     usage: [],
   },
 
+  "bakery-19": {
+    slug: "bakery-19",
+    descriptionTitle: "Мука темный хлеб без глютена — для домашнего хлеба.",
+    description: "Мука темный хлеб без глютена — порошкообразная смесь с сероватым оттенком и мелкими вкраплениями. Продукт представлен в прозрачной ПЭТ-банке: сквозь её стенки хорошо видны текстура и цвет смеси. Подходит для приготовления тёмного хлеба без глютена.",
+    storage: "Условия хранения уточняются.",
+    composition: "Мука темный хлеб без глютена",
+    weights: [200, 350, 500, 750, 1000, 1550],
+    defaultWeight: 200,
+    type: "Смесь для хлеба",
+    form: "Порошок",
+    units: 1,
+    nutrition: { protein: 8, fat: 2, carbohydrate: 72, kcal: 340 },
+    hashtags: "",
+    usage: [],
+  },
+
   "nuts-10": {
     slug: "nuts-10",
     descriptionTitle: "Фисташка сырая.",
