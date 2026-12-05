@@ -47,7 +47,7 @@ describe("Removed catalog cards", () => {
     expect(getProduct("bakery-2")?.title).toBe("Мак кондитерский");
     expect(getProduct("bakery-3")?.title).toBe("Кунжутная смесь");
     expect(PRODUCTS.filter((p) => p.category.id === "bakery").map((p) => p.slug)).toEqual([
-      "bakery-1", "bakery-2", "bakery-3", "bakery-7", "bakery-8", "bakery-9", "bakery-10", "bakery-11", "bakery-12",
+      "bakery-1", "bakery-2", "bakery-3", "bakery-7", "bakery-8", "bakery-9", "bakery-10", "bakery-11", "bakery-12", "bakery-13", "bakery-14", "bakery-15", "bakery-16", "bakery-17", "bakery-18",
     ]);
   });
 });

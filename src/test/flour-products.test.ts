@@ -9,6 +9,12 @@ const confirmed = [
   { slug: "bakery-10", title: "Мука рисовая", composition: "рисовая мука", nutrition: { protein: 7, fat: 1, carbohydrate: 79, kcal: 350 } },
   { slug: "bakery-11", title: "Мука нутовая", composition: "нутовая мука", nutrition: { protein: 22, fat: 7, carbohydrate: 58, kcal: 387 } },
   { slug: "bakery-12", title: "Мука кукурузная", composition: "кукурузная мука", nutrition: { protein: 7, fat: 1.5, carbohydrate: 72, kcal: 330 } },
+  { slug: "bakery-13", title: "Мука соевая дезодорированная полуобезжиренная", composition: "мука соевая дезодорированная полуобезжиренная", nutrition: { protein: 43, fat: 8, carbohydrate: 22, kcal: 330 } },
+  { slug: "bakery-14", title: "Мука универсальная без глютена", composition: "мука универсальная без глютена", nutrition: { protein: 5, fat: 1, carbohydrate: 83, kcal: 370 } },
+  { slug: "bakery-15", title: "Манка рисовая без глютена", composition: "манка рисовая без глютена", nutrition: { protein: 7, fat: 0.5, carbohydrate: 78, kcal: 340 } },
+  { slug: "bakery-16", title: "Мука смесь белый хлеб без глютена", composition: "Мука смесь белый хлеб без глютена", nutrition: { protein: 4.5, fat: 0.5, carbohydrate: 81, kcal: 350 } },
+  { slug: "bakery-17", title: "Мука смесь бородинский хлеб без глютена", composition: "Мука смесь бородинский хлеб без глютена", nutrition: { protein: 7, fat: 2.5, carbohydrate: 76, kcal: 360 } },
+  { slug: "bakery-18", title: "Мука смесь серый хлеб без глютена", composition: "Мука смесь серый хлеб без глютена", nutrition: { protein: 6, fat: 1, carbohydrate: 75, kcal: 330 } },
 ];
 
 describe.each(confirmed)("$title", ({ slug, title, composition, nutrition }) => {

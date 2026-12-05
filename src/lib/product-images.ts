@@ -64,6 +64,24 @@ import chickpeaFlourNutrition from "@/assets/flour-chickpea-nutrition.png.asset.
 import regularCornProduct from "@/assets/flour-corn-product.png.asset.json";
 import regularCornWeight from "@/assets/flour-corn-weight.png.asset.json";
 import regularCornNutrition from "@/assets/flour-corn-nutrition.png.asset.json";
+import soyFlourProduct from "@/assets/soy-flour-product.png.asset.json";
+import soyFlourWeight from "@/assets/soy-flour-weight.png.asset.json";
+import soyFlourNutrition from "@/assets/soy-flour-nutrition.png.asset.json";
+import universalFlourProduct from "@/assets/universal-flour-product.png.asset.json";
+import universalFlourWeight from "@/assets/universal-flour-weight.png.asset.json";
+import universalFlourNutrition from "@/assets/universal-flour-nutrition.png.asset.json";
+import riceSemolinaProduct from "@/assets/rice-semolina-product.png.asset.json";
+import riceSemolinaWeight from "@/assets/rice-semolina-weight.png.asset.json";
+import riceSemolinaNutrition from "@/assets/rice-semolina-nutrition.png.asset.json";
+import whiteBreadProduct from "@/assets/white-bread-mix-product.png.asset.json";
+import whiteBreadWeight from "@/assets/white-bread-mix-weight.png.asset.json";
+import whiteBreadNutrition from "@/assets/white-bread-mix-nutrition.png.asset.json";
+import borodinoProduct from "@/assets/borodino-mix-product.png.asset.json";
+import borodinoWeight from "@/assets/borodino-mix-weight.png.asset.json";
+import borodinoNutrition from "@/assets/borodino-mix-nutrition.png.asset.json";
+import grayBreadProduct from "@/assets/gray-bread-mix-product.png.asset.json";
+import grayBreadWeight from "@/assets/gray-bread-mix-weight.png.asset.json";
+import grayBreadNutrition from "@/assets/gray-bread-mix-nutrition.png.asset.json";
 import earlGreyProduct from "@/assets/earl-grey-tea-product-sage.jpg.asset.json";
 import earlGreyWeight from "@/assets/earl-grey-tea-weight-sage.jpg.asset.json";
 import earlGreyNutrition from "@/assets/earl-grey-tea-nutrition-sage.jpg.asset.json";
@@ -364,6 +382,12 @@ const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
   "bakery-10": [riceFlourProduct.url, riceFlourWeight.url, riceFlourNutrition.url],
   "bakery-11": [chickpeaFlourProduct.url, chickpeaFlourWeight.url, chickpeaFlourNutrition.url],
   "bakery-12": [regularCornProduct.url, regularCornWeight.url, regularCornNutrition.url],
+  "bakery-13": [soyFlourProduct.url, soyFlourWeight.url, soyFlourNutrition.url],
+  "bakery-14": [universalFlourProduct.url, universalFlourWeight.url, universalFlourNutrition.url],
+  "bakery-15": [riceSemolinaProduct.url, riceSemolinaWeight.url, riceSemolinaNutrition.url],
+  "bakery-16": [whiteBreadProduct.url, whiteBreadWeight.url, whiteBreadNutrition.url],
+  "bakery-17": [borodinoProduct.url, borodinoWeight.url, borodinoNutrition.url],
+  "bakery-18": [grayBreadProduct.url, grayBreadWeight.url, grayBreadNutrition.url],
   "bakery-1": [candiedProduct.url, candiedWeight.url, candiedNutrition.url],
   "tea-1": [earlGreyProduct.url, earlGreyWeight.url, earlGreyNutrition.url],
   "tea-3": [ivanChaiProduct.url, ivanChaiWeight.url, ivanChaiNutrition.url],
