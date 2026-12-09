@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Building2, Camera, CheckCircle2, ClipboardList, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { COMPANY } from "@/lib/site";
 import { PageShell } from "@/components/site/SiteChrome";
+import kontaktyMap from "@/assets/kontakty-map.png.asset.json";
 
 export const Route = createFileRoute("/kontakty")({
   head: () => ({
@@ -130,10 +131,10 @@ function Page() {
         </div>
         <p className="mt-5 text-sm text-muted-foreground">Мы рассмотрим ваше обращение и свяжемся с вами.</p>
       </section>
-      <iframe
-        title="Схема проезда"
-        src="https://yandex.ru/map-widget/v1/?text=%D0%91%D0%BE%D0%B3%D0%BE%D0%BB%D1%8E%D0%B1%D0%BE%D0%B2%D0%BE%2C%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C&z=13"
-        className="h-[420px] w-full rounded-3xl border"
+      <img
+        src={kontaktyMap.url}
+        alt="Схема проезда: Боголюбово, Владимирская область"
+        className="block h-auto w-full rounded-3xl border"
         loading="lazy"
       />
     </PageShell>
