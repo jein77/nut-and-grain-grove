@@ -1,4 +1,7 @@
 import hazelnutProduct from "@/assets/hazelnut-product.jpg.asset.json";
+import perchBacksProduct from "@/assets/perch-backs-product.jpg.asset.json";
+import perchBacksWeight from "@/assets/perch-backs-weight.jpg.asset.json";
+import perchBacksNutrition from "@/assets/perch-backs-nutrition.jpg.asset.json";
 import breamProduct from "@/assets/bream-product.jpg.asset.json";
 import breamWeight from "@/assets/bream-weight.jpg.asset.json";
 import breamNutrition from "@/assets/bream-nutrition.jpg.asset.json";
@@ -373,6 +376,7 @@ const LIGHT_STORAGE_SLIDES = new Set<string>([
 ]);
 
 const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
+  "beer-13": [perchBacksProduct.url, perchBacksWeight.url, perchBacksNutrition.url],
   "beer-12": [breamProduct.url, breamWeight.url, breamNutrition.url],
   "beer-11": [fireChickenProduct.url, fireChickenWeight.url, fireChickenNutrition.url],
   "beer-10": [driedChickenProduct.url, driedChickenWeight.url, driedChickenNutrition.url],
