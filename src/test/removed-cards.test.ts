@@ -1,8 +1,21 @@
 import { describe, expect, it } from "vitest";
-import { PRODUCTS, getProduct, searchSite } from "@/lib/site";
+import { CATEGORIES, PRODUCTS, getProduct, searchSite } from "@/lib/site";
 
 describe("Removed catalog cards", () => {
+  it("removes the salt category and all its search entries", () => {
+    expect(CATEGORIES.some((c) => c.id === "salt")).toBe(false);
+    expect(CATEGORIES).toHaveLength(9);
+    expect(searchSite("соль")).toEqual([]);
+    expect(searchSite("какао")).toEqual([]);
+    expect(searchSite("цикорий")).toEqual([]);
+  });
   it.each([
+    ["Чечевица оранжевая", "salt-1"],
+    ["Соль морская", "salt-2"],
+    ["Соль чёрная", "salt-3"],
+    ["Соль с травами", "salt-4"],
+    ["Какао-порошок", "tea-5"],
+    ["Цикорий растворимый", "tea-6"],
     ["Клюква сушёная", "dried-5"],
     ["Ореховые смеси", "dried-6"],
     ["Клубника", "berries-1"],
@@ -38,8 +51,7 @@ describe("Removed catalog cards", () => {
     expect(getProduct("tea-1")?.title).toBe("Эрл Грей черный чай");
     expect(getProduct("tea-3")?.title).toBe("Иван-чай");
     expect(getProduct("tea-4")?.title).toBe("Зеленый чай с жасмином");
-    expect(getProduct("tea-5")?.title).toBe("Какао-порошок");
-    expect(getProduct("tea-6")?.title).toBe("Цикорий растворимый");
+    expect(PRODUCTS.filter((p) => p.category.id === "tea").map((p) => p.slug)).toEqual(["tea-1", "tea-3", "tea-4"]);
   });
 
   it("keeps the remaining bakery cards and their published URLs", () => {
