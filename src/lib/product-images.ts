@@ -1,4 +1,7 @@
 import hazelnutProduct from "@/assets/hazelnut-product.jpg.asset.json";
+import tarankaProduct from "@/assets/taranka-product.jpg.asset.json";
+import tarankaWeight from "@/assets/taranka-weight.jpg.asset.json";
+import tarankaNutrition from "@/assets/taranka-nutrition.jpg.asset.json";
 import driedPorkProduct from "@/assets/dried-pork-product.jpg.asset.json";
 import driedPorkWeight from "@/assets/dried-pork-weight.jpg.asset.json";
 import driedPorkNutrition from "@/assets/dried-pork-nutrition.jpg.asset.json";
@@ -379,6 +382,7 @@ const LIGHT_STORAGE_SLIDES = new Set<string>([
 ]);
 
 const PRODUCT_GALLERIES: Record<string, [string, ...string[]]> = {
+  "beer-15": [tarankaProduct.url, tarankaWeight.url, tarankaNutrition.url],
   "beer-14": [driedPorkProduct.url, driedPorkWeight.url, driedPorkNutrition.url],
   "beer-13": [perchBacksProduct.url, perchBacksWeight.url, perchBacksNutrition.url],
   "beer-12": [breamProduct.url, breamWeight.url, breamNutrition.url],
